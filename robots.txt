@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /44-indexhtml.txt
+
+Sitemap: https://accahmedmahdy-site.github.io/sitemap.xml
