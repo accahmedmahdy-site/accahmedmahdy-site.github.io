@@ -33,7 +33,7 @@
 /* easy theme edits: change these */
 :root{--navy:#082f48;--blue:#0f6a91;--sky:#39b9e8;--sky2:#8fdcf5;--bg:#f3f8fb;--tx:#16384d;--mu:#5d7a8c;--ln:#d6e5ee}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:clip}section,header,footer{overflow-x:clip}
-body{font-family:Cairo,sans-serif;color:var(--tx);background:#fff;line-height:1.85;overflow-x:hidden}a{color:inherit;text-decoration:none}
+body{font-family:Cairo,sans-serif;color:var(--tx);background:#fff;line-height:1.85;overflow-x:hidden;overflow-x:clip}a{color:inherit;text-decoration:none}
 nav{position:fixed;inset-inline:0;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;color:#fff;transition:.4s}
 nav.s{background:#fffffff2;backdrop-filter:blur(14px);color:var(--navy);box-shadow:0 4px 30px #0a3a5718}
 .logo{display:flex;gap:12px;align-items:center;font-weight:700;font-size:19px}.logo i{font-style:normal;width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--sky),var(--blue));display:grid;place-items:center;color:#fff;font-weight:900}
@@ -179,6 +179,46 @@ h1 .w{background:linear-gradient(100deg,#fff 0%,#fff 35%,var(--sky2) 50%,#fff 65
 .dl li{margin-bottom:10px;list-style:none}.dl{padding:0!important}.dl b{color:var(--navy);display:block}.dl small{display:block;color:var(--mu);font-size:13px}
 details.gd{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:14px 18px;margin-top:12px}details.gd summary{cursor:pointer;font-weight:700;color:var(--navy)}details.gd p,details.gd li{color:var(--mu);font-size:15px;line-height:1.9;margin-top:8px}details.gd ul{padding-inline-start:20px}
 .nw li{list-style:none;border-bottom:1px solid var(--ln);padding:12px 0}.nw{padding:0!important}.nw li:last-child{border:0}.nw time{display:block;font-size:12.5px;color:var(--mu)}.nw a{color:var(--navy);font-weight:700;line-height:1.7}
+
+/* cinematic scroll section (built 2026-11-29) */
+#cine{position:relative;height:440vh;padding:0;margin:0;background:#04141f;color:#eaf6fb;isolation:isolate}
+#cine .stg{position:sticky;top:0;height:100vh;overflow:hidden}
+#cine .sc{position:absolute;inset:0;will-change:opacity,transform;transition:opacity .45s ease}
+#cine .bg{position:absolute;inset:-6%;will-change:transform}
+#cine .bg::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 80px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 80px);opacity:.5}
+#cine .gr{position:absolute;inset:0;pointer-events:none;z-index:20;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.55'/></svg>")}
+#cine .vi{position:absolute;inset:0;pointer-events:none;z-index:12;background:radial-gradient(120% 90% at 50% 50%,transparent 40%,rgba(2,10,16,.55) 100%)}
+#cine .wrap{position:absolute;inset:0;z-index:4;display:flex;align-items:center;padding:calc(64px + 3vh) clamp(20px,6vw,96px) calc(40px + 5vh)}
+#cine .tx{max-width:min(760px,86vw)}
+#cine .kk{display:inline-flex;align-items:center;gap:12px;font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase;color:#a9e8fa;margin-bottom:22px}
+#cine .kk::before{content:"";width:46px;height:1px;background:currentColor;opacity:.7}
+#cine h2{margin:0;font-family:Cairo,sans-serif;font-weight:900;font-size:clamp(34px,6.4vw,86px);line-height:1.04;letter-spacing:-.015em;color:#f4fbfe;text-wrap:balance}
+#cine .tx p{margin:22px 0 0;font-size:clamp(14px,1.5vw,17px);line-height:1.85;color:rgba(234,246,251,.74);max-width:46ch}
+#cine .num{position:absolute;z-index:1;inset-block-start:clamp(60px,12vh,140px);inset-inline-end:clamp(10px,4vw,70px);font:900 clamp(120px,22vw,360px)/.8 Cairo,sans-serif;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);opacity:.9;pointer-events:none}
+#cine .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+#cine .cta a{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:99px;font-weight:800;font-size:15px;text-decoration:none;transition:.3s}
+#cine .cta .p1{background:#39b9e8;color:#03222f}
+#cine .cta .p1:hover{background:#8fdcf5;transform:translateY(-2px)}
+#cine .cta .p2{color:#eaf6fb;border:1px solid rgba(234,246,251,.45)}
+#cine .cta .p2:hover{background:rgba(234,246,251,.12)}
+#cine .rail{position:absolute;z-index:30;inset-block-start:50%;inset-inline-end:clamp(14px,2.4vw,34px);transform:translateY(-50%);display:flex;flex-direction:column;gap:16px}
+#cine .rail button{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;color:rgba(234,246,251,.5);font:600 10px/1 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;transition:.3s}
+#cine .rail button i{display:block;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.5;transition:.3s}
+#cine .rail button span{opacity:0;transform:translateX(-6px);transition:.3s;white-space:nowrap}
+html[dir=rtl] #cine .rail button span{transform:translateX(6px)}
+#cine .rail button.on{color:#8fdcf5}
+#cine .rail button.on i{opacity:1;box-shadow:0 0 0 4px rgba(143,220,245,.18)}
+#cine .rail button.on span{opacity:1;transform:none}
+#cine .sc.lt h2{color:#0b2d42}
+#cine .sc.lt .kk{color:#0f6a91}
+#cine .sc.lt .tx p{color:rgba(11,45,66,.72)}
+#cine .sc.lt .num{-webkit-text-stroke:1px rgba(11,45,66,.18)}
+#cine .sc.lt .bg::after{background-image:repeating-linear-gradient(0deg,rgba(11,45,66,.07) 0 1px,transparent 1px 80px),repeating-linear-gradient(90deg,rgba(11,45,66,.07) 0 1px,transparent 1px 80px)}
+#cine .sc.lt .vi{background:radial-gradient(120% 90% at 50% 50%,transparent 45%,rgba(120,100,70,.28) 100%)}
+@media(max-width:700px){#nv .logo{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}#nv .nr{flex:0 0 auto}#nv .nl{display:none}}
+#cine .wrap{padding-inline-end:calc(clamp(20px,6vw,96px) + 86px)}
+@media(max-width:900px){#cine .wrap{padding-inline-end:clamp(20px,6vw,96px)}#cine{height:360vh}#cine .rail{display:none}#cine .num{font-size:clamp(90px,30vw,180px);inset-block-start:auto;inset-block-end:12vh;opacity:.5}}
+@media(prefers-reduced-motion:reduce){#cine .bg{transform:none!important}#cine .tx{transform:none!important}}
 </style></head><body>
 <nav id="nv"><a class="logo" href="#"><i>AM</i>Ahmed Mahdy, Certified Accountant</a><div class="nl"><a href="#sv">Services</a><a href="#tl">Tax tools</a><a href="#wy">Why us</a><a href="#st">How it works</a><a href="#fq">FAQ</a><a href="#ct" data-open="form">Leave a message</a></div><div class="nr"><button class="lg" id="lg" type="button" aria-label="Language">EN</button><a class="bt bo" href="https://wa.me/201015023275">Consult on WhatsApp</a></div></nav>
 
@@ -186,6 +226,44 @@ details.gd{background:#fff;border:1px solid var(--ln);border-radius:14px;padding
 <div class="hc"><div class="ey">Welcome to Ahmed Mahdy · Remote service from Ismailia</div><h1 id="h1">Complete accounting solutions for your business</h1><div class="ul"></div><p>Financial statements, taxes, Excel and Odoo, budgets and feasibility studies. Accurate, confidential and on time.</p>
 <div class="bn"><a class="bt bs wl" href="https://wa.me/201015023275?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83">Free consultation →</a><a class="bt bo" href="#sv">Explore our services →</a></div></div>
 <div class="cap"><div class="dots" id="dt"></div><div class="cn">Egypt · <b id="cn"></b></div></div></header>
+
+<section id="cine" aria-label="عرض المحاسبة">
+<div class="stg">
+ <div class="sc" data-sc="0"><div class="bg" style="background:radial-gradient(120% 90% at 76% 16%,#12506e 0%,#0a3b56 42%,#04141f 100%)"></div><div class="bg" style="background:radial-gradient(closest-side at 78% 28%,rgba(212,175,55,.5),transparent 72%)"></div><div class="vi"></div><div class="num">01</div>
+  <div class="wrap"><div class="tx">
+   <div class="kk" data-ar="٠١ · المحاسبة" data-en="01 · Accounting">01 · Accounting</div>
+   <h2 data-ar="أرقامك تستحق صورة أوضح" data-en="Your numbers deserve a clearer picture">Your numbers deserve a clearer picture</h2>
+   <p data-ar="من المستندات المتفرقة إلى صورة واحدة مفهومة: قوائم مالية، تسويات، وتقارير تشرح لك أين تقف بالضبط." data-en="From scattered documents to one clear picture: statements, reconciliations and reports that show exactly where you stand.">From scattered documents to one clear picture: statements, reconciliations and reports that show exactly where you stand.</p>
+  </div></div></div>
+ <div class="sc" data-sc="1"><div class="bg" style="background:radial-gradient(120% 95% at 18% 82%,#0f6a91 0%,#073a54 52%,#04141f 100%)"></div><div class="bg" style="background:repeating-radial-gradient(circle at 20% 85%,rgba(143,220,245,.16) 0 1px,transparent 1px 90px)"></div><div class="vi"></div><div class="num">02</div>
+  <div class="wrap"><div class="tx">
+   <div class="kk" data-ar="٠٢ · الضرائب" data-en="02 · Tax">02 · Tax</div>
+   <h2 data-ar="ضرائب بلا مفاجآت" data-en="Tax, without surprises">Tax, without surprises</h2>
+   <p data-ar="تجهيز الإقرار، مراجعة الأرقام قبل التقديم، ومتابعة المواعيد الرسمية قبل أن تصبح متأخرة." data-en="Return preparation, a check of the figures before filing, and deadlines tracked before they turn into penalties.">Return preparation, a check of the figures before filing, and deadlines tracked before they turn into penalties.</p>
+  </div></div></div>
+ <div class="sc lt" data-sc="2"><div class="bg" style="background:linear-gradient(170deg,#f7f2e8 0%,#efe6d6 55%,#e3d6c1 100%)"></div><div class="bg" style="background:radial-gradient(closest-side at 72% 34%,rgba(176,138,60,.28),transparent 70%)"></div><div class="vi"></div><div class="num">03</div>
+  <div class="wrap"><div class="tx">
+   <div class="kk" data-ar="٠٣ · القوائم المالية" data-en="03 · Financial statements">03 · Financial statements</div>
+   <h2 data-ar="قوائم تُقرأ بثقة" data-en="Statements you can read with confidence">Statements you can read with confidence</h2>
+   <p data-ar="ميزانية وقائمة دخل وتدفقات نقدية بأرقام مُراجعة، وشرح بسيط لكل رقم أمامك." data-en="Balance sheet, income statement and cash flow with checked figures, and a plain explanation of every line.">Balance sheet, income statement and cash flow with checked figures, and a plain explanation of every line.</p>
+  </div></div></div>
+ <div class="sc" data-sc="3"><div class="bg" style="background:radial-gradient(120% 90% at 50% 110%,#12506e 0%,#082f48 45%,#03101a 100%)"></div><div class="bg" style="background:radial-gradient(closest-side at 50% 100%,rgba(57,185,232,.35),transparent 70%)"></div><div class="vi"></div><div class="num">04</div>
+  <div class="wrap"><div class="tx">
+   <div class="kk" data-ar="٠٤ · ابدأ" data-en="04 · Start">04 · Start</div>
+   <h2 data-ar="ابدأ بمحادثة" data-en="Start with a conversation">Start with a conversation</h2>
+   <p data-ar="رسالة واحدة على واتساب تكفي. الاستشارة الأولية مجانية، والسعر يُحدد بوضوح قبل أي بدء." data-en="One message on WhatsApp is enough. The first consultation is free, and the price is set clearly before any work starts.">One message on WhatsApp is enough. The first consultation is free, and the price is set clearly before any work starts.</p>
+   <div class="cta"><a class="p1" href="https://wa.me/201015023275" data-ar="تواصل على واتساب" data-en="Talk on WhatsApp">Talk on WhatsApp</a><a class="p2" href="#sv" data-ar="اكتشف الخدمات" data-en="Explore services">Explore services</a></div>
+  </div></div></div>
+ <div class="gr"></div>
+ <div class="rail" role="tablist" aria-label="تنقل العرض">
+  <button type="button" data-go="0"><i></i><span data-ar="المحاسبة" data-en="Accounting">Accounting</span></button>
+  <button type="button" data-go="1"><i></i><span data-ar="الضرائب" data-en="Tax">Tax</span></button>
+  <button type="button" data-go="2"><i></i><span data-ar="القوائم" data-en="Statements">Statements</span></button>
+  <button type="button" data-go="3"><i></i><span data-ar="ابدأ" data-en="Start">Start</span></button>
+ </div>
+</div>
+</section>
+
 
 <section class="ts" id="ts" aria-label="Trust"><div class="tsg rv">
 <a class="tsi" href="#rw"><span class="sr">★★★★★</span><b>5.0</b><small>from 14 Google Maps reviews</small></a>
@@ -440,4 +518,21 @@ applyLang();
 if(!h||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();sp.style.setProperty('--mx',(e.clientX-r.left)+'px');sp.style.setProperty('--my',(e.clientY-r.top)+'px')});
 let t=0;addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;const y=Math.min(scrollY,innerHeight);sl.style.transform='translateY('+(y*.15)+'px)'})},{passive:true})})();
-</script></body></html>
+</script><script>
+/* cinematic scroll engine */
+(function(){var sec=document.getElementById('cine');if(!sec)return;
+var scs=[].slice.call(sec.querySelectorAll('.sc')),txs=scs.map(function(s){return s.querySelector('.tx')}),bgs=scs.map(function(s){return s.querySelector('.bg')}),rbs=[].slice.call(sec.querySelectorAll('.rail button'));
+var lang=document.documentElement.lang==='en'?'en':'ar';
+[].forEach.call(sec.querySelectorAll('[data-ar]'),function(e){e.textContent=e.getAttribute('data-'+lang)});
+scs.forEach(function(s,k){s.style.zIndex=String(10+k)});var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,cur=-1,raf=0;
+function paint(){raf=0;var r=sec.getBoundingClientRect(),total=sec.offsetHeight-innerHeight;if(total<=0)return;
+var p=Math.min(1,Math.max(0,-r.top/total)),n=scs.length,pos=p*(n-1),i=Math.round(pos);
+if(i!==cur){cur=i;scs.forEach(function(s,k){s.classList.toggle('on',k===i)});rbs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i?'true':'false')})}
+scs.forEach(function(s,k){var d=pos-k,a=Math.abs(d),o=a<=.5?1:0;s.style.opacity=String(o);s.style.pointerEvents=a<=.5?'auto':'none';
+if(!reduce){txs[k].style.transform='translateY('+(d*34).toFixed(1)+'px)';bgs[k].style.transform='scale('+(1+a*.05).toFixed(3)+') translateY('+(d*-18).toFixed(1)+'px)'}})}
+addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(paint)},{passive:true});
+addEventListener('resize',paint);paint();
+rbs.forEach(function(b,k){b.addEventListener('click',function(){var top=sec.offsetTop+(sec.offsetHeight-innerHeight)*(k/(scs.length-1));scrollTo({top:top,behavior:reduce?'auto':'smooth'})})});
+})();
+</script>
+</body></html>
