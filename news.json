@@ -7,14 +7,14 @@
  "updated": "2026-12-02",
  "ar": [
   {
+   "title": "بروتوكول تعاون بين وزارتى المالية والتربية والتعليم و«مؤسسة المدارس الدولية فى مصر» لتطوير ورفع كفاءة مدارس التربية الخاصة",
+   "date": "2026-12-02",
+   "url": "https://mof.gov.eg/ar/media/press-releases/news-67"
+  },
+  {
    "title": "وزير المالية.. فى «المنتدى العربي للمالية العامة والموازنة» ببيروت: نعمل على ترجمة تحسن المؤشرات الاقتصادية والمالية إلى واقع أفضل يلمسه الناس",
    "date": "2026-12-01",
    "url": "https://mof.gov.eg/ar/media/press-releases/news-69"
-  },
-  {
-   "title": "وزير المالية.. فى مؤتمر «شكرًا ٢»: التسهيلات الضريبية.. «مسار مستمر ومتواصل» وليس مجرد حزم منفردة تنتهى بإطلاقها وتنفيذها",
-   "date": "2026-12-01",
-   "url": "https://mof.gov.eg/ar/media/press-releases/news-67"
   },
   {
    "title": "وزيرا المالية والصحة.. فى مؤتمر صحفي مشترك: ٦١ مليار جنيه حزمة جديدة لتحسين أجور أعضاء المهن الطبية خلال ٢٠ شهرًا من نوفمبر ٢٠٢٦ حتى يوليو ٢٠٢٨",
@@ -40,14 +40,19 @@
    "title": "وزير المالية.. فى المنتدى الأول للحماية الاجتماعية: نعمل على دمج البعد الاجتماعي والتنموي فى كل مشروعاتنا وبرامجنا لضمان «الحماية والأمان» للفئات الأولى بالرعاية",
    "date": "2026-11-23",
    "url": "https://mof.gov.eg/ar/media/press-releases/news-56"
-  },
-  {
-   "title": "كجوك.. فى لقائه مع وزير التنمية اليوناني على هامش منتدى الدبلوماسية الاقتصادية بأثينا: هناك فرص أكبر للاستثمار والتجارة والتنمية المشتركة بين مصر واليونان",
-   "date": "2026-11-21",
-   "url": "https://mof.gov.eg/ar/media/press-releases/news-55"
   }
  ],
  "en": [
+  {
+   "title": "At Beirut’s Arab Public Finance and Budget Forum, Egypt’s Finance Minister Says Economic Gains Must Improve People’s Lives",
+   "date": "2026-12-01",
+   "url": "https://mof.gov.eg/en/media/press-releases/news-69"
+  },
+  {
+   "title": "Egypt’s Finance, Health Ministers Announce EGP 61 Billion Package to Raise Medical Professionals’ Wages Over 20 Months From November 2026 to July 2028",
+   "date": "2026-11-30",
+   "url": "https://mof.gov.eg/en/media/press-releases/news-64"
+  },
   {
    "title": "Kouchouk at Greek Club Panel Discussion: Egypt Prioritizes Resource Mobilization and Export Growth through Greater Private Sector Participation",
    "date": "2026-11-29",
@@ -74,19 +79,9 @@
    "url": "https://mof.gov.eg/en/media/press-releases/news-55"
   },
   {
-   "title": "Finance Minister Ahmed Kouchouk, During a Meeting with Representatives of the Hellenic Development Bank on the Sidelines of the Economic Diplomacy Forum in Greece: Egypt Seeks Broader Development, Financial Partnership with Greek Institutions to Boost Investment, Exports",
-   "date": "2026-11-20",
-   "url": "https://mof.gov.eg/en/media/press-releases/news-54"
-  },
-  {
    "title": "Kouchouk, During Meeting with Representatives of an AI Company in Greece on Sidelines of First Egyptian-Greek Economic Diplomacy Forum: Artificial Intelligence is the Language of Our Time, with Growing Investment to Build a More Competitive Digital Economy",
    "date": "2026-11-20",
    "url": "https://mof.gov.eg/en/media/press-releases/news-51"
-  },
-  {
-   "title": "Egypt's Tax Media Observatory clarifies referral of company owner, auditor for investigation",
-   "date": "2026-11-19",
-   "url": "https://mof.gov.eg/en/media/press-releases/news-48"
   }
  ]
 }
