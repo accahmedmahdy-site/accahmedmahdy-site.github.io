@@ -702,7 +702,7 @@ window.setDl=()=>{const en=LANG=='en',a=document.getElementById('dlk');if(!a)ret
  a.setAttribute('download',en?'Ahmed-Mahdy-tax-documents-checklist-en.pdf':'Ahmed-Mahdy-tax-documents-checklist-ar.pdf');
  a.setAttribute('type','application/pdf');
  const f='/tax-documents-checklist-'+(en?'en':'ar')+'.b64.txt';
- fetch('/'+f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(b=>{
+ fetch(f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(b=>{
    const x=atob(b.replace(/\s+/g,'')),u=new Uint8Array(x.length);for(let k=0;k<x.length;k++)u[k]=x.charCodeAt(k);
    if(a._bu)URL.revokeObjectURL(a._bu);
    a._bu=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));a.href=a._bu;
