@@ -667,7 +667,7 @@ const SECS=3000;
 const SV=[["محاسبة وقوائم مالية","مسك الدفاتر وإعداد القوائم المالية بدقة ووضوح.","M4 19V5M4 19h16M8 15l3-4 3 3 5-7"],["الضرائب","تجهيز الإقرارات وتنظيم الملف الضريبي ومتابعة المواعيد.","M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"],["Excel","جداول ذكية ومعادلات ولوحات متابعة لعملك اليومي.","M3 5h18v14H3zM3 10h18M9 5v14"],["Odoo","ضبط النظام المحاسبي وربطه بطريقة عمل نشاطك.","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"],["الموازنات","موازنات تقديرية لتخطيط ومتابعة المصروفات.","M4 20h16M7 20V10M12 20V4M17 20v-7"],["دراسات الجدوى","دراسة واضحة لمشروعك قبل أي التزام مالي.","M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"]];
 const OUTS=[["ميزان مراجعة وقيود مرتبة", "قائمة الدخل والمركز المالي", "ملاحظات على النقص أو الأخطاء"], ["إقرار ضريبي جاهز للتقديم", "قائمة بالمستندات الناقصة", "جدول بالالتزامات ومواعيدها"], ["ملف Excel جاهز بمعادلات واضحة", "تقرير أو لوحة متابعة", "شرح بسيط لطريقة الاستخدام"], ["نظام محاسبي مضبوط على نشاطك", "إعدادات الحسابات الأساسية", "شرح عملي للاستخدام"], ["موازنة تقديرية في ملف واضح", "مقارنة بين المخطط والفعلي", "ملاحظات على بنود المصروفات"], ["دراسة جدوى مكتوبة", "تقدير التكاليف والإيرادات المتوقعة", "خلاصة واضحة لقرار البدء"]];
 const NEWV={"s2":"/cairo-sky.b64.txt","s4":"/nile-cairo.b64.txt","s5":"/nile-river.b64.txt"};
-const POSTERS={"s1": "61-s1.jpg", "s3": "56-s3.jpg", "s6": "70-s6.jpg"},FILES={"s1": "71-s1.mp4", "s2": "3-s2.mp4", "s3": "4-s3.mp4", "s4": "5-s4.mp4", "s5": "6-s5.mp4", "s6": "7-s6.mp4"};
+const POSTERS={"s1": "/61-s1.jpg", "s3": "/56-s3.jpg", "s6": "/70-s6.jpg"},FILES={"s1": "/71-s1.mp4", "s3": "/4-s3.mp4", "s6": "/7-s6.mp4"};
 function mk(box,withUI){const vs=SLIDES.map(([f],i)=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='none';if(POSTERS[f])v.poster=POSTERS[f];v.dataset.f=f;v.setAttribute('muted','');box.append(v);return v});
  let cur=-1,tm;const dt=document.getElementById('dt'),cn=document.getElementById('cn');
  if(withUI)SLIDES.forEach((s,i)=>{const d=document.createElement('i');d.onclick=()=>go(i,true);dt.append(d)});
@@ -679,7 +679,7 @@ function mk(box,withUI){const vs=SLIDES.map(([f],i)=>{const v=document.createEle
   setTimeout(()=>{if(cur>=0&&cur!=i)vs[cur].pause()},1300);cur=i;tm=setTimeout(()=>go((i+1)%vs.length),SECS)}
  go(0);return go}
 
-(()=>{const box=document.getElementById('hs');if(!box)return;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.loop=true;v.autoplay=true;v.preload='auto';v.poster='61-s1.jpg';v.src='71-s1.mp4';v.setAttribute('muted','');v.className='on';box.append(v);const pl=()=>v.play().catch(()=>{});pl();document.addEventListener('click',pl,{once:true});})();
+(()=>{const box=document.getElementById('hs');if(!box)return;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.loop=true;v.autoplay=true;v.preload='auto';v.poster='/61-s1.jpg';v.src='/71-s1.mp4';v.setAttribute('muted','');v.className='on';box.append(v);const pl=()=>v.play().catch(()=>{});pl();document.addEventListener('click',pl,{once:true});})();
 let endOn=false;new IntersectionObserver(e=>{if(e[0].isIntersecting&&!endOn){endOn=true;mk(document.getElementById('hs2'),false)}}).observe(document.querySelector('.end'));
 const h1=document.getElementById('h1');h1.innerHTML=h1.textContent.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${.2+i*.14}s">${w}</span>`).join(' ');
 document.getElementById('gr').innerHTML=SV.map((s,i)=>`<div class="cd rv" style="transition-delay:${(i%3)*.1}s"><span class="nm">0${i+1}</span><div class="ic"><svg viewBox="0 0 24 24"><path d="${s[2]}"/></svg></div><h3>${s[0]}</h3><p>${s[1]}</p><h4>ما ستستلمه</h4><ul class="ot">${OUTS[i].map(o=>`<li>${o}</li>`).join('')}</ul><a data-sv="${s[0]}" href="https://wa.me/201015023275?text=${encodeURIComponent('أهلاً أستاذ أحمد، عايز أستفسر عن خدمة: '+s[0])}">اسأل عن الخدمة</a></div>`).join('');
@@ -701,7 +701,7 @@ chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)retur
 window.setDl=()=>{const en=LANG=='en',a=document.getElementById('dlk');if(!a)return;
  a.setAttribute('download',en?'Ahmed-Mahdy-tax-documents-checklist-en.pdf':'Ahmed-Mahdy-tax-documents-checklist-ar.pdf');
  a.setAttribute('type','application/pdf');
- const f='tax-documents-checklist-'+(en?'en':'ar')+'.b64.txt';
+ const f='/tax-documents-checklist-'+(en?'en':'ar')+'.b64.txt';
  fetch('/'+f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(b=>{
    const x=atob(b.replace(/\s+/g,'')),u=new Uint8Array(x.length);for(let k=0;k<x.length;k++)u[k]=x.charCodeAt(k);
    if(a._bu)URL.revokeObjectURL(a._bu);
