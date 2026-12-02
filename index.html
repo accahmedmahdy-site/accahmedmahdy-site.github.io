@@ -581,7 +581,17 @@ h2,h3,h4{color:#0E2A3A}
 .wa{background:#0E2A3A!important;border:1px solid #B08A3E!important;color:#B08A3E!important}
 .wa svg{fill:#B08A3E!important}
 .cbub{background:#FFFFFF!important;border:1px solid #E6EAF0!important;color:#0E2A3A!important}
-</style></head><body>
+</style><style id="svc-contrast">
+.pc h3{color:#FFFFFF!important}
+.pc>p,.pc p{color:#D6DFE8!important}
+.pc h4{color:#E3C27A!important}
+.pc .ot li{color:#F1F4F8!important}
+.pc .ot li:before{color:#E3C27A!important}
+.pc .fn{color:#B8C5D2!important}
+.pc a.bt,.pc .bt.bs{background:transparent!important;color:#FFFFFF!important;border:1px solid #ffffffa6!important}
+.pc a.bt:hover,.pc .bt.bs:hover{background:#ffffff1a!important;border-color:#E3C27A!important;color:#FFFFFF!important}
+</style>
+</head><body>
 <nav id="nv"><a class="logo" href="#"><i>أم</i>محاسب قانوني أحمد مهدي</a><div class="nl"><a href="#sv">الخدمات</a><a href="#tl">أدوات ضريبية</a><a href="#wy">لماذا نحن</a><a href="#st">آلية العمل</a><a href="#fq">أسئلة</a><a href="#ct" data-open="form">اترك رسالتك</a></div><div class="nr"><a class="lg" id="lg" href="/en/" hreflang="en" aria-label="English version">EN</a><a class="bt bo" href="https://wa.me/201015023275">استشارة عبر واتساب</a></div><button class="mnu" id="mnu" type="button" aria-label="فتح قائمة التنقل" aria-controls="mnup" aria-expanded="false"><i></i></button></nav><div class="mnup" id="mnup"><button class="x" type="button" aria-label="إغلاق">&times;</button><a href="#sv">الخدمات</a><a href="#tl">أدوات ضريبية</a><a href="#wy">لماذا نحن</a><a href="#st">آلية العمل</a><a href="#fq">أسئلة</a><a href="#ct">اترك رسالتك</a><a class="cta" href="https://wa.me/201015023275">استشارة عبر واتساب</a></div>
 
 <header class="hero"><div class="sl" id="hs"></div><div class="gl"></div><div class="sp" id="sp"></div>
@@ -679,7 +689,7 @@ function mk(box,withUI){const vs=SLIDES.map(([f],i)=>{const v=document.createEle
   setTimeout(()=>{if(cur>=0&&cur!=i)vs[cur].pause()},1300);cur=i;tm=setTimeout(()=>go((i+1)%vs.length),SECS)}
  go(0);return go}
 
-(()=>{const box=document.getElementById('hs');if(!box)return;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.loop=true;v.autoplay=true;v.preload='auto';v.poster='/61-s1.jpg';v.src='/71-s1.mp4';v.setAttribute('muted','');v.className='on';box.append(v);const pl=()=>v.play().catch(()=>{});pl();document.addEventListener('click',pl,{once:true});})();
+mk(document.getElementById('hs'),true);
 let endOn=false;new IntersectionObserver(e=>{if(e[0].isIntersecting&&!endOn){endOn=true;mk(document.getElementById('hs2'),false)}}).observe(document.querySelector('.end'));
 const h1=document.getElementById('h1');h1.innerHTML=h1.textContent.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${.2+i*.14}s">${w}</span>`).join(' ');
 document.getElementById('gr').innerHTML=SV.map((s,i)=>`<div class="cd rv" style="transition-delay:${(i%3)*.1}s"><span class="nm">0${i+1}</span><div class="ic"><svg viewBox="0 0 24 24"><path d="${s[2]}"/></svg></div><h3>${s[0]}</h3><p>${s[1]}</p><h4>ما ستستلمه</h4><ul class="ot">${OUTS[i].map(o=>`<li>${o}</li>`).join('')}</ul><a data-sv="${s[0]}" href="https://wa.me/201015023275?text=${encodeURIComponent('أهلاً أستاذ أحمد، عايز أستفسر عن خدمة: '+s[0])}">اسأل عن الخدمة</a></div>`).join('');
