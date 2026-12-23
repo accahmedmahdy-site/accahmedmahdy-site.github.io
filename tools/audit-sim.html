@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محاكي المراجعة | محاسب قانوني أحمد مهدي</title>
+<meta name="description" content="تدريب تفاعلي على مراحل المراجعة: ست مراحل وقراران في كل مرحلة، مع شرح لكل إجابة وتقييم نهائي. مناسب للطلاب وحديثي التخرج.">
+<link rel="canonical" href="https://accahmedmahdy-site.github.io/tools/audit-sim.html">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tools.css">
+<style>
+.bar-prog{display:flex;gap:6px;margin:6px 0 22px}
+.bar-prog i{flex:1;height:4px;background:var(--paper2);border-radius:99px}
+.bar-prog i.on{background:var(--gold)}
+.q{background:var(--paper);border:1px solid var(--ln);border-radius:var(--radius);padding:26px 24px;position:relative}
+.q:before{content:"";position:absolute;inset-inline:0;top:0;height:2px;background:var(--gold)}
+.stage{font-size:11.5px;letter-spacing:.18em;color:var(--gold);font-weight:600;margin-bottom:10px}
+.q h3{font-size:22px;line-height:1.4;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:start;font-family:var(--sans);font-size:15px;line-height:1.6;padding:14px 16px;border:1px solid var(--ln);background:#fff;border-radius:var(--radius);cursor:pointer;color:var(--tx)}
+.opt:hover{border-color:var(--gold)}
+.opt.ok{border-color:#1B5E20;background:#F1F7F1}
+.opt.bad{border-color:#8E1B1B;background:#FCF1F1}
+.opt[disabled]{cursor:default;opacity:.95}
+.fb{margin-top:14px;font-size:14.5px;line-height:1.7;color:var(--tx);border-inline-start:3px solid var(--gold);padding-inline-start:12px}
+.fb b{color:var(--ink)}
+.end{text-align:center;padding:26px 0}
+.end .pct{font-family:var(--serif);font-size:64px;color:var(--ink);line-height:1}
+.end p{color:var(--mu);margin-top:8px}
+@media print{.acts,.bar,footer{display:none}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="../"><img src="data:image/png;base64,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" alt="شعار محاسب قانوني أحمد مهدي"><span data-t="brand">محاسب قانوني أحمد مهدي</span></a>
+  <nav>
+    <a href="../" data-t="navHome">الرئيسية</a>
+    <a href="../#cr" data-t="navCourses">الكورسات</a>
+    <a href="index.html" data-t="navTools">الأدوات</a>
+    <a class="cta" href="https://wa.me/201015023275" data-t="navWa">واتساب</a>
+    <button class="lang" id="lang" type="button">EN</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="eb" data-t="eb">تدريب مجاني · يعمل داخل متصفحك</span>
+    <h1 data-t="h1">محاكي المراجعة</h1>
+    <div class="rule"></div>
+    <p data-t="lead">ست مراحل من قبول التكليف حتى تقرير المراجعة، وقراران في كل مرحلة. بعد كل إجابة ترى الشرح، وفي النهاية تقييمك ومراجعة ما أخطأت فيه.</p>
+  </section>
+
+  <section class="block">
+    <div class="bar-prog" id="prog"></div>
+    <div id="app"></div>
+  </section>
+
+  <section class="block notes">
+    <h2 data-t="privH">الخصوصية</h2>
+    <p data-t="privT">لا يجمع هذا الموقع بيانات ولا يرسلها إلى أي خادم. تقدمك في التدريب يبقى داخل متصفحك.</p>
+  </section>
+</main>
+
+<footer>
+  <span data-t="footL">© 2026 محاسب قانوني أحمد مهدي · الإسماعيلية، مصر</span>
+  <span><a href="../" data-t="footHome">الموقع</a> · <a href="https://wa.me/201015023275">01015023275</a></span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var T = {
+    ar:{
+      brand:"محاسب قانوني أحمد مهدي", navHome:"الرئيسية", navCourses:"الكورسات", navTools:"الأدوات", navWa:"واتساب",
+      eb:"تدريب مجاني · يعمل داخل متصفحك", h1:"محاكي المراجعة",
+      lead:"ست مراحل من قبول التكليف حتى تقرير المراجعة، وقراران في كل مرحلة. بعد كل إجابة ترى الشرح، وفي النهاية تقييمك ومراجعة ما أخطأت فيه.",
+      stage:"المرحلة", of:"من", qOf:"السؤال", next:"السؤال التالي", finish:"أنهِ التدريب", again:"أعد التدريب",
+      correct:"إجابة صحيحة", wrong:"إجابة غير صحيحة", score:"نتيجة", yourScore:"نتيجتك", review:"مراجعة الإجابات",
+      good:"ممتاز: أساسيات المراجعة واضحة عندك.", mid:"جيد: راجع المراحل التي أخطأت فيها.", low:"راجع خطوات المراجعة من أولها، والتدريب ده بداية كويسة.",
+      bWa:"اسأل المكتب عن التدريب", privH:"الخصوصية",
+      privT:"لا يجمع هذا الموقع بيانات ولا يرسلها إلى أي خادم. تقدمك في التدريب يبقى داخل متصفحك.",
+      footL:"© 2026 محاسب قانوني أحمد مهدي · الإسماعيلية، مصر", footHome:"الموقع",
+      right:"الصواب:", waIntro:"أهلاً أستاذ أحمد، خلصت محاكي المراجعة على موقعكم:", waAsk:"عايز أعرف رأيكم في المستوى."
+    },
+    en:{
+      brand:"Ahmed Mahdy, Certified Accountant", navHome:"Home", navCourses:"Courses", navTools:"Tools", navWa:"WhatsApp",
+      eb:"Free training · runs in your browser", h1:"Audit simulator",
+      lead:"Six stages from accepting the engagement to the audit report, with two decisions in each. You see the explanation after every answer, and at the end your score and a review of what you missed.",
+      stage:"Stage", of:"of", qOf:"Question", next:"Next question", finish:"Finish", again:"Start again",
+      correct:"Correct", wrong:"Not correct", score:"Score", yourScore:"Your score", review:"Answer review",
+      good:"Excellent: the fundamentals are clear.", mid:"Good: review the stages you missed.", low:"Go through the audit steps again; this is a good place to start.",
+      bWa:"Ask the office about training", privH:"Privacy",
+      privT:"This site collects nothing and sends nothing to a server. Your progress stays in your browser.",
+      footL:"© 2026 Ahmed Mahdy, Certified Accountant · Ismailia, Egypt", footHome:"Website",
+      right:"Correct answer:", waIntro:"Hello Mr Ahmed, I finished the audit simulator on your site:", waAsk:"I would like your view on my level."
+    }
+  };
+  var lang = (new URLSearchParams(location.search).get("lang") || localStorage.getItem("toollang") || "ar") === "en" ? "en" : "ar";
+  function t(k){ return (T[lang][k] !== undefined ? T[lang][k] : k); }
+  var $ = function(s){ return document.querySelector(s); };
+
+  var STAGES = [
+    { ar:{ name:"قبول التكليف", q:[
+      { q:"صاحب المنشأة عرض عليك أتعابًا إضافية مقابل تجاهل ملاحظة جوهرية على المخزون. ما التصرف الصحيح؟",
+        o:["قبول العرض لأنه لا يغيّر رأيك المكتوب","رفض العرض وتوثيق الموقف في أوراق العمل","تأجيل القرار حتى نهاية المراجعة"], a:1,
+        e:"الاستقلالية لا تُساوم عليها. أي عرض يؤثر على الحكم يُرفض ويُوثَّق، وقد يصل الأمر إلى الانسحاب من التكليف." },
+      { q:"قبل قبول عميل جديد، أهم ما تتحقق منه؟",
+        o:["استقلال المكتب وعدم وجود مصالح متعارضة","حجم الأتعاب مقارنة بالمنافسين","عدد عملاء المكتب الحاليين"], a:0,
+        e:"قبول التكليف يبدأ بالاستقلالية والنزاهة والقدرة على أداء العمل، قبل أي اعتبار تجاري." }
+    ]}, en:{ name:"Accepting the engagement", q:[
+      { q:"The owner offers extra fees to ignore a material inventory finding. What is the right response?",
+        o:["Accept it, since it does not change the written opinion","Refuse and document the approach in the working papers","Postpone the decision until the end of the audit"], a:1,
+        e:"Independence is not negotiable. Any offer that could affect judgement is refused and documented, and withdrawal may be the right answer." },
+      { q:"Before accepting a new client, what matters most?",
+        o:["The firm's independence and the absence of conflicting interests","How the fee compares with competitors","How many clients the firm already has"], a:0,
+        e:"Acceptance starts with independence, integrity and the ability to do the work, before any commercial consideration." }
+    ]}},
+    { ar:{ name:"التخطيط", q:[
+      { q:"الأهمية النسبية تُحدد على أي أساس؟",
+        o:["رقم ثابت لكل العملاء","تقدير رقمي مع اعتبارات نوعية خاصة بالعميل","بعد إصدار التقرير فقط"], a:1,
+        e:"تُحدد الأهمية النسبية في التخطيط بأرقام (نسبة من الأرباح أو الإيرادات أو الأصول) مع اعتبارات نوعية مثل مصالح المستخدمين وحساسية البنود." },
+      { q:"فهم المنشأة ونشاطها يحدث في أي مرحلة؟",
+        o:["في التخطيط وقبل تنفيذ الإجراءات","بعد سحب العينة","عند كتابة التقرير"], a:0,
+        e:"فهم المنشأة وبيئتها هو أساس تقييم المخاطر، ويسبق تصميم الإجراءات." }
+    ]}, en:{ name:"Planning", q:[
+      { q:"On what basis is materiality set?",
+        o:["A fixed number for every client","A numeric estimate with qualitative considerations for the client","Only after the report is issued"], a:1,
+        e:"Materiality is set at planning with figures (a percentage of profit, revenue or assets) plus qualitative factors such as users' needs and sensitive items." },
+      { q:"When does understanding the entity happen?",
+        o:["At planning, before the procedures are performed","After the sample is drawn","When the report is written"], a:0,
+        e:"Understanding the entity and its environment underpins the risk assessment and comes before designing procedures." }
+    ]}},
+    { ar:{ name:"تقييم المخاطر", q:[
+      { q:"أي مما يلي مؤشر قوي على مخاطر احتيال؟",
+        o:["معاملات نقدية كبيرة غير مبررة مع ضعف الفصل بين المهام","زيادة المبيعات عن العام السابق","تعيين موظف جديد في الإدارة"], a:0,
+        e:"ضعف الفصل بين المهام مع حركة نقدية غير مبررة من أشهر مؤشرات الاحتيال في المنشآت الصغيرة." },
+      { q:"إذا كانت الرقابة الداخلية ضعيفة، فما الإجراء؟",
+        o:["الاعتماد على الرقابة كما هي","التوسع في الإجراءات الموضوعية وعدم الاعتماد على الرقابة","إلغاء المراجعة"], a:1,
+        e:"حين لا يمكن الاعتماد على الرقابة، يزيد حجم الإجراءات الموضوعية وتنويعها للحصول على دليل كاف." }
+    ]}, en:{ name:"Risk assessment", q:[
+      { q:"Which of these is a strong fraud indicator?",
+        o:["Large unexplained cash transactions with weak segregation of duties","Sales higher than last year","A new hire in administration"], a:0,
+        e:"Weak segregation of duties together with unexplained cash movement is one of the clearest fraud indicators in smaller entities." },
+      { q:"If internal controls are weak, what do you do?",
+        o:["Rely on the controls as they are","Expand substantive procedures and do not rely on the controls","Cancel the audit"], a:1,
+        e:"When controls cannot be relied on, substantive procedures increase in extent and variety to obtain sufficient evidence." }
+    ]}},
+    { ar:{ name:"جمع الأدلة", q:[
+      { q:"أقوى دليل على أرصدة العملاء؟",
+        o:["كشف حساب من داخل المنشأة","تأكيد خارجي مباشر من العملاء","إفادة شفهية من أمين المخزن"], a:1,
+        e:"التأكيد الخارجي من مصدر مستقل أقوى من المستندات الداخلية، لأنه لا يمر بيد المنشأة." },
+      { q:"اختيار العينة يجب أن يكون؟",
+        o:["ممثلًا للمجتمع وبطريقة تتيح التعميم","أصغر عدد ممكن لتوفير الوقت","الأرصدة الكبيرة فقط في كل الحالات"], a:0,
+        e:"العينة غير الممثلة لا تتيح التعميم على المجتمع، ويجب أن تكون طريقة اختيارها موثقة ومبررة." }
+    ]}, en:{ name:"Evidence", q:[
+      { q:"The strongest evidence on receivables?",
+        o:["An internally prepared statement","A direct external confirmation from customers","A verbal statement from the storekeeper"], a:1,
+        e:"External confirmation from an independent source is stronger than internal documents because it does not pass through the entity." },
+      { q:"How should the sample be chosen?",
+        o:["Representative of the population, in a way that allows conclusions","As small as possible to save time","Only the largest balances in all cases"], a:0,
+        e:"An unrepresentative sample supports no conclusion about the population, and the selection method must be documented and justified." }
+    ]}},
+    { ar:{ name:"التقييم", q:[
+      { q:"حدث جوهري بعد نهاية السنة وقبل تاريخ التقرير، ما الإجراء؟",
+        o:["تجاهله لأنه بعد نهاية السنة","تقييمه وتعديل القوائم أو الإفصاح عنه","ذكره شفهيًا للعميل فقط"], a:1,
+        e:"الأحداث اللاحقة الجوهرية تُقيَّم: تعديل إن كانت حالتها قائمة في نهاية السنة، وإفصاح إن نشأت بعدها." },
+      { q:"شك جوهري في قدرة المنشأة على الاستمرار، ما الأثر على التقرير؟",
+        o:["لا تأثير، التقرير كما هو","إفصاح واضح في التقرير وفق الحالة","إلغاء التقرير"], a:1,
+        e:"الاستمرارية تُقيَّم دائمًا، وعند وجود شك جوهري يُفصح عنه في التقرير بالشكل الذي تحدده المعايير." }
+    ]}, en:{ name:"Evaluation", q:[
+      { q:"A material event after year end but before the report date. What do you do?",
+        o:["Ignore it, since it is after year end","Evaluate it and adjust the statements or disclose","Mention it verbally to the client only"], a:1,
+        e:"Material subsequent events are evaluated: adjust when the condition existed at year end, disclose when it arose afterwards." },
+      { q:"A material doubt about going concern. How does the report change?",
+        o:["No effect, the report stays the same","Clear disclosure in the report as the standards require","Cancel the report"], a:1,
+        e:"Going concern is always assessed, and a material uncertainty is disclosed in the report in the form the standards set." }
+    ]}},
+    { ar:{ name:"التقرير", q:[
+      { q:"تحفظ جوهري على بند واحد غير منتشر في القوائم، ما نوع الرأي؟",
+        o:["رأي غير معدل","رأي متحفظ","حجب رأي"], a:1,
+        e:"التحفظ الجوهري غير المنتشر يؤدي إلى رأي متحفظ؛ والحجب يكون عند عدم كفاية الأدلة وانتشار الأثر." },
+      { q:"عدم تمكنك من الحصول على دليل كاف عن بند جوهري، ما الخيار؟",
+        o:["رأي غير معدل مع ملاحظة","رأي متحفظ أو حجب رأي حسب الجوهرية والانتشار","تأجيل التقرير بلا نهاية"], a:1,
+        e:"نقص الأدلة ينتج رأيًا متحفظًا أو حجبًا، ويُحدد ذلك بمدى الجوهرية وانتشار الأثر على القوائم." }
+    ]}, en:{ name:"The report", q:[
+      { q:"A material qualification on one item that is not pervasive. Which opinion?",
+        o:["Unmodified opinion","Qualified opinion","Disclaimer of opinion"], a:1,
+        e:"A material but not pervasive matter leads to a qualified opinion; a disclaimer follows insufficient evidence that is both material and pervasive." },
+      { q:"You cannot obtain sufficient evidence on a material item. What are the options?",
+        o:["Unmodified opinion with a note","A qualified opinion or a disclaimer, depending on materiality and pervasiveness","Postpone the report indefinitely"], a:1,
+        e:"Insufficient evidence produces a qualification or a disclaimer, decided by how material and pervasive the effect is." }
+    ]}}
+  ];
+
+  var idx = 0, answers = [];
+
+  function flat(){
+    var list = [];
+    STAGES.forEach(function(st, si){
+      st[lang].q.forEach(function(q, qi){ list.push({ si: si, qi: qi, stage: st[lang].name, q: q }); });
+    });
+    return list;
+  }
+
+  function renderProg(){
+    var total = flat().length;
+    var p = $("#prog"); p.innerHTML = "";
+    for (var i = 0; i < total; i++){
+      var el = document.createElement("i");
+      if (i < idx) el.className = "on";
+      p.appendChild(el);
+    }
+  }
+
+  function render(){
+    var list = flat(), app = $("#app");
+    renderProg();
+    if (idx >= list.length){ return renderEnd(list); }
+    var item = list[idx], q = item.q;
+    var h = '<div class="q"><div class="stage">' + t("stage") + " " + (item.si + 1) + " " + t("of") + " 6 · " + item.stage + " · " + t("qOf") + " " + (idx + 1) + "</div>" +
+      "<h3>" + q.q + '</h3><div class="opts" id="opts">';
+    q.o.forEach(function(o, i){ h += '<button class="opt" type="button" data-i="' + i + '">' + o + "</button>"; });
+    h += '</div><div id="fb"></div></div>';
+    app.innerHTML = h;
+    app.querySelectorAll(".opt").forEach(function(b){
+      b.addEventListener("click", function(){ pick(item, +b.dataset.i); });
+    });
+  }
+
+  function pick(item, i){
+    var q = item.q;
+    var opts = document.querySelectorAll("#opts .opt");
+    opts.forEach(function(b, k){
+      b.disabled = true;
+      if (k === q.a) b.classList.add("ok");
+      if (k === i && i !== q.a) b.classList.add("bad");
+    });
+    answers[idx] = i;
+    var ok = i === q.a;
+    var fb = $("#fb");
+    fb.innerHTML = '<div class="fb"><b>' + (ok ? t("correct") : t("wrong")) + "</b><br>" + q.e +
+      (ok ? "" : "<br>" + t("right") + " " + q.o[q.a]) + "</div>" +
+      '<div class="acts"><button class="btn" type="button" id="nx">' + (idx === flat().length - 1 ? t("finish") : t("next")) + "</button></div>";
+    $("#nx").addEventListener("click", function(){ idx++; render(); });
+    renderProg();
+  }
+
+  function renderEnd(list){
+    var right = 0;
+    list.forEach(function(it, i){ if (answers[i] === it.q.a) right++; });
+    var pct = Math.round(right / list.length * 100);
+    var msg = pct >= 85 ? t("good") : (pct >= 65 ? t("mid") : t("low"));
+    var h = '<div class="q end"><div class="pct">' + pct + '%</div><p>' + t("yourScore") + ": " + right + " / " + list.length + "</p><p>" + msg + "</p></div>";
+    h += '<div class="acts"><button class="btn" type="button" id="again">' + t("again") + "</button>" +
+      '<a class="btn wa" href="https://wa.me/201015023275?text=' + encodeURIComponent(t("waIntro") + " " + right + "/" + list.length + ". " + t("waAsk")) + '" target="_blank" rel="noopener">' + t("bWa") + "</a></div>";
+    h += '<h2 class="sec" style="margin-top:28px">' + t("review") + "</h2>";
+    list.forEach(function(it, i){
+      var ok = answers[i] === it.q.a;
+      h += '<div style="padding:12px 0;border-bottom:1px solid var(--ln)"><b style="color:' + (ok ? "#1B5E20" : "#8E1B1B") + '">' + (i + 1) + ". " + (ok ? t("correct") : t("wrong")) + "</b> " + it.q.q +
+        (ok ? "" : '<div class="fb">' + t("right") + " " + it.q.o[it.q.a] + "</div>") + "</div>";
+    });
+    $("#app").innerHTML = h;
+    $("#again").addEventListener("click", function(){ idx = 0; answers = []; render(); });
+    $("#prog").innerHTML = "";
+    for (var i = 0; i < list.length; i++){ var el = document.createElement("i"); el.className = "on"; $("#prog").appendChild(el); }
+  }
+
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === "ar" ? "rtl" : "ltr");
+    document.title = t("h1") + " | " + t("brand");
+    document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = t(el.dataset.t); });
+    $("#lang").textContent = (lang === "ar" ? "EN" : "عربي");
+    idx = 0; answers = []; render();
+  }
+  $("#lang").addEventListener("click", function(){
+    lang = (lang === "ar" ? "en" : "ar");
+    localStorage.setItem("toollang", lang);
+    var u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u);
+    applyLang();
+  });
+  applyLang();
+})();
+</script>
+</body>
+</html>
