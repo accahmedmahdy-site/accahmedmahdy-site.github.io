@@ -453,3 +453,95 @@ html,body{max-width:100%;overflow-x:hidden}
 /* legibility over bright hero slides */
 nav:not(.s){background:linear-gradient(180deg,rgba(6,20,28,.55),rgba(6,20,28,0));color:#fff}
 nav:not(.s) .logo{color:#fff}
+
+/* ============================================================
+   v5.2 hardening — the base sheet ships per-section selectors
+   with higher specificity, so the editorial system is enforced
+   here for every section.
+   ============================================================ */
+html body .hd{
+  display:grid!important;
+  grid-template-columns:minmax(0,7fr) minmax(0,4fr)!important;
+  gap:clamp(20px,4vw,64px)!important;
+  align-items:end!important;
+  text-align:start!important;
+  max-width:var(--e-max)!important;
+  margin:0 auto clamp(40px,5vw,72px)!important;
+}
+html body .hd .eb{grid-column:1/-1!important;color:var(--e-gold)!important;font-size:11.5px!important;letter-spacing:.3em!important;margin:0 0 18px!important;display:block!important}
+html body .hd .ul{display:none!important}
+html body .hd h2{
+  font-family:'IBM Plex Sans Arabic',sans-serif!important;
+  font-size:clamp(30px,4.2vw,58px)!important;
+  line-height:1.12!important;font-weight:600!important;letter-spacing:-.02em!important;
+  color:var(--e-ink)!important;
+}
+html body .hd p{font-size:clamp(15px,1.2vw,17.5px)!important;line-height:1.75!important;color:var(--e-muted)!important;max-width:42ch!important;margin:0!important}
+html body .hd:after{grid-column:1/-1!important;height:1px!important;background:var(--e-line)!important;margin-top:clamp(24px,3vw,44px)!important;content:""!important;display:block!important}
+html body .stp .hd h2{color:#fff!important}
+html body .stp .hd p{color:rgba(255,255,255,.62)!important}
+html body .stp .hd:after{background:rgba(255,255,255,.14)!important}
+
+html body .cd,html body .whc,html body .nxc,html body .mc,html body .pc,
+html body .dsi,html body .fci,html body .nxn,html body .doc,html body .tsi,html body .cb3 a{
+  border-radius:0!important;box-shadow:none!important;
+  border-color:var(--e-line)!important;
+  background:#fff!important;
+}
+html body .cd:hover,html body .whc:hover,html body .nxc:hover,html body .mc:hover,
+html body .pc:hover,html body .dsi:hover,html body .fci:hover{
+  transform:none!important;box-shadow:none!important;border-color:var(--e-line-2)!important;background:#FCFCFC!important;
+}
+html body .cd:before,html body .whc:before,html body .nxc:before,html body .mc:before,
+html body .fci:before,html body .dsi:before,html body .cb3 a:before{display:none!important}
+html body .cd h3,html body .whc h3,html body .nxc h3,html body .mc h3{
+  font-family:'IBM Plex Sans Arabic',sans-serif!important;
+  font-size:21px!important;font-weight:600!important;color:var(--e-ink)!important;letter-spacing:-.01em!important;
+}
+html body .cd h4,html body .nxc h4,html body .pc h4{
+  font-size:10.5px!important;letter-spacing:.22em!important;text-transform:uppercase!important;
+  color:var(--e-muted)!important;font-weight:600!important;
+}
+html body .cd>p,html body .whc p,html body .nxc p{font-size:15px!important;line-height:1.7!important;color:var(--e-muted)!important}
+html body .ci,html body .whc .ic,html body .fci .ic{
+  border-radius:0!important;background:transparent!important;border:1px solid var(--e-line-2)!important;color:var(--e-ink)!important;
+}
+html body .chip,html body .chp span{
+  border:0!important;border-bottom:1px solid var(--e-line-2)!important;border-radius:0!important;
+  background:transparent!important;padding:8px 2px!important;color:var(--e-body)!important;font-size:14px!important;
+}
+html body .chip.on{border-color:var(--e-ink)!important;color:var(--e-ink)!important;font-weight:600!important}
+html body .fq button{
+  font-family:'IBM Plex Sans Arabic',sans-serif!important;font-size:18px!important;font-weight:500!important;color:var(--e-ink)!important;
+}
+html body .proof{background:#fff!important;border-top:0!important;border-bottom:1px solid var(--e-line)!important;color:var(--e-ink)!important}
+html body .proof .pf b{font-size:clamp(30px,3vw,44px)!important;font-weight:600!important;letter-spacing:-.03em!important;color:var(--e-ink)!important}
+html body .proof .pf span{font-size:12px!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--e-muted)!important}
+
+/* cards grid rhythm inside sections */
+html body section .cd{padding:clamp(24px,2.4vw,36px)!important}
+
+/* v5.3 — JS-rendered cards and chips */
+html body .cd .ic,html body .whc .ic,html body .fci .ic{
+  width:44px!important;height:44px!important;border-radius:0!important;
+  background:transparent!important;border:1px solid var(--e-line-2)!important;
+  display:grid!important;place-items:center!important;margin:0 0 18px!important;color:var(--e-ink)!important;
+}
+html body .cd .ic svg,html body .whc .ic svg{width:20px!important;height:20px!important;stroke:var(--e-ink)!important;fill:none!important;stroke-width:1.4!important}
+html body .cd .nm{font-size:11px!important;letter-spacing:.24em!important;color:var(--e-muted)!important;font-weight:600!important;display:block!important;margin-bottom:16px!important}
+html body .cd h3{font-size:22px!important;margin:0 0 10px!important}
+html body .cd ul{padding-inline-start:0!important;list-style:none!important;margin:6px 0 18px!important}
+html body .cd ul li{font-size:14.5px!important;line-height:1.9!important;color:var(--e-body)!important;border-bottom:1px solid var(--e-line)!important;padding:6px 0!important}
+html body .cd ul li:before{content:"";display:inline-block;width:6px;height:1px;background:var(--e-gold);vertical-align:middle;margin-inline-end:10px}
+html body .cd a,html body .nxc a{
+  color:var(--e-ink)!important;font-weight:600!important;font-size:13.5px!important;
+  letter-spacing:.02em!important;border-bottom:1px solid var(--e-line-2)!important;
+  display:inline-block!important;padding-bottom:3px!important;
+}
+html body .cd a:hover{color:var(--e-gold)!important;border-color:var(--e-gold)!important}
+html body .chp span,html body .whc .chp span,html body .chip{
+  border:1px solid var(--e-line)!important;border-radius:0!important;background:transparent!important;
+  padding:6px 12px!important;font-size:12.5px!important;color:var(--e-muted)!important;font-weight:500!important;
+}
+html body .whc{background:#fff!important;border:1px solid var(--e-line)!important;padding:clamp(22px,2.2vw,32px)!important}
+html body .whc h3{font-size:20px!important;margin-bottom:8px!important}
