@@ -545,3 +545,9 @@ html body .chp span,html body .whc .chp span,html body .chip{
 }
 html body .whc{background:#fff!important;border:1px solid var(--e-line)!important;padding:clamp(22px,2.2vw,32px)!important}
 html body .whc h3{font-size:20px!important;margin-bottom:8px!important}
+
+/* books: 5 cards, last row centred instead of a hole in the middle */
+#bk .gr{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch}
+#bk .gr>.bkc{flex:0 1 calc((100% - 44px)/3);min-width:min(290px,100%)}
+@media (max-width:900px){#bk .gr>.bkc{flex:0 1 calc((100% - 22px)/2)}}
+@media (max-width:640px){#bk .gr>.bkc{flex:1 1 100%}}
