@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فحص الفواتير الإلكترونية | محاسب قانوني أحمد مهدي</title>
+<meta name="description" content="أداة مجانية تفحص ملف فواتير Excel أو CSV: أرقام مكررة، ضريبة غير مطابقة، إجمالي خطأ، قيم شاذة، وتسلسل ناقص، مع تقرير ودرجة خطر لكل فاتورة.">
+<link rel="canonical" href="https://accahmedmahdy-site.github.io/tools/invoice.html">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tools.css">
+<style>
+.drop{border:2px dashed var(--ln);border-radius:var(--radius);padding:34px 22px;text-align:center;background:#fff;cursor:pointer;transition:border-color .2s,background .2s}
+.drop.on{border-color:var(--gold);background:var(--paper)}
+.drop b{display:block;font-family:var(--serif);font-size:21px;color:var(--ink);margin-bottom:6px}
+.drop span{color:var(--mu);font-size:14px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+.map label{display:block;font-size:13.5px;font-weight:600;color:var(--ink)}
+.map select{width:100%;margin-top:5px;font-family:var(--sans);font-size:14px;padding:9px 10px;border:1px solid var(--ln);border-radius:var(--radius);background:#fff}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:6px 0 14px}
+.big{border:1px solid var(--ln);border-radius:var(--radius);padding:18px 20px;background:var(--paper)}
+.big.hero-b{border-color:var(--gold)}
+.big span{display:block;font-size:13px;color:var(--mu);font-weight:600}
+.big b{display:block;font-family:var(--serif);font-size:29px;color:var(--ink);line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums}
+table.inv{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px}
+table.inv th,table.inv td{padding:9px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+table.inv th{font-size:12px;color:var(--mu);font-weight:600;background:var(--paper2);text-align:start}
+table.inv td.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sc{display:inline-block;min-width:34px;text-align:center;border-radius:99px;padding:1px 8px;font-weight:700;font-size:12.5px}
+.sc.hi{background:#FBEAEA;color:#8E1B1B}
+.sc.md{background:#FFF3D6;color:#6B5322}
+.sc.lo{background:#E9F3E9;color:#1B5E20}
+.rs{color:var(--mu);font-size:12.5px;line-height:1.6}
+.rs i{font-style:normal;display:inline-block;background:var(--paper2);border-radius:99px;padding:0 8px;margin:2px 2px 0 0;color:#6B5322;font-size:11.5px;font-weight:600}
+.msg{color:#8E1B1B;font-size:14px;margin-top:10px}
+@media print{.acts,.bar,footer,.drop{display:none}table.inv{font-size:11px}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="../"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAAB1BAMAAABe/wX9AAAAMFBMVEXZqTrZqTrZqTrZqTrZqTrZqToAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABuWBUJAAAABnRSTlMAM2aZzP8u5ZmoAAAKK0lEQVR42tWaXW/b1hmAn0NqW7ol1iElYyi6WJTsAAXaxJTs3hRDY9nO9dBk+ZW76MWA3sxfyLCr2RaTFtiG2iLdtE2ASuSRU6RGZ/LsgtRnJErpbjZeySLPo/e85/2m4f/8kvMfEQs8YlVBOCeR+m9ZRsMqKlQVouQ0n1aY81Mbjn/mg1klOa19FOfS8lmlerinAGxIwlCsbp4FP5O15h4HAoTGhQj0WdiwWrPVkYeq7AWsmsZDTAkBiHq4X67/HNbayr7CVnWQNdABlBz03mzYbFZ55QDMpnKSJ1UXNCB8G71Xdt6WZd4/RezSRbkrz4EEkM+2XfT+mnw7lmjuKwrqnh0fBycWERGwZJxVbZLD7bdjrXUUq9IvtrRSwtUHKOBEl6NVl/iZ+zYs865HyQqbng8YdAUBQOw/ux3AWVm+hSfvSsrLj2W6ZPmxLPyx/9suwsH8dHG5yteK6H6L1GPca4XO7iQewpHxl86iLLF+BHHQSVGGbFFNRu6aLme1RVnlLiU4zvy4lATIEZ+2rKdSf+EsxhL3PdHYGvzpdEFGw7v14/IOndpiLLOD2SkN1joeMJRLHwcrT6R+5izE2jpC1y77x27GCjG6x4ieo+jWF2GZMct3A7+/uhqC0GMxsHVz2dFfygVYtZa4Vz651d+i64HQY0/ER59c0Hbns8Tdnlg6pB/yjFiBrSeeiTeJzfkss11e+ebWUMoQYIKVfPs7eDbfke5I8cgYPvZAAne2Jn+QXYyteXKJu8p5cm+ganNJwZipphpbFk5izGMZYaHeGS61u0xjEe8pvpBzWLanjfowcbkejJtXeoVaETpzWPdUfFBkfIsT5jU4ASufJZbYXDocShnCG+aV/UxTv8pnmb5YWhv+6bYARDLFkas2gcxlWYFR3B/eXVIAVjRFLkcRObmsFZV8UxneTQWSU9SV9E5I8uVaon48XFnNPGma6v9ubGkzj2VoXm2pYawO+tuZorBtm4tclhLfi9HoM1suIkHg5LCswNgZHlrV79vJNOu6bKNlDquo4qNguEWPmeYFZ95mLqtC6VYwcYqzWL3dYiJy6kJNfWnAsttz6uMul7PlElrcfDo0+ow61VQhiQ16eSz9bWXC6EFOr3dFeDp+wBMsxcnpoIju5rcc+ottlMxhmUtvbHGqCwHUzDwfspQQ7mCLGUsUZ7BihXZmsrTSu8GEReS0ObHSs21CduKTPqveIte8oJ2bOySWn+lAVII3WMbO5DHo2bpXQ30O/BprwNqwXTA25EL1veSyH3Eyvx49RuFgwUZte0bPOKF7zrtqwiKQepCsAdMZXaPz4mpyMay6JuWqQosGiMX6DrHZHE1mMLLScEkCs29QdnVe/2hWMobjDTWiAEStBuf0y9TSNkUvXy4t0lwsVtQYS5R2GhLtGW56RMY2rM6RKz5opPIloydl2TUJEFNCC5BsAIYTkBcLCffGkhlQZ1NIIBLSFy7Hyw6kWnOC8YMsTJ8wuH/K2gLLsrDQkR9Fd9YDU3aCOyBT4e3cPfaVZF6DZUtLKpTFiY4UCDdWD5JDgPJy+pQTaG9wrN1gOssWaw7ab2uFqOp2dkphQX41EL9dg00ClY0xqqxMsLrpxuxqd+nc7287U0mNoJl4a50sobUMB7GZThjs1EULEz5k2VVQyQFv+Imjn3/0lah0lAS6LY6lRKzZkRJVC9D+OMuyqzI6j1Th5qgBpixT6m3tiXMVOKBPQe/vSLBtQPs6itQIy7JrRRUeK6A6knis7HBthOyApAt0FJDs70ggjCJ/7BwtuyqK7eMsEVb20t5WrHtIwLjn4YJugSLx3OQojQN7VbSKxmzCsi0nikK/HxOMJUBUdJBGCJ0KBbEy7l3AWdz3e92esC9j29LtvcwaGgdAKQT0CYSi1nYA6xITaCFqvWiMMJbuCpT08SCE8nXfN7KdJ0ICvVtUIQmIDxqDZ0u3AoR7NBYnOvv+SO0iwahcZCFLZkZ2fYhMja9XTGM10KhPpjtjPMxGEox4LYvoPojBAu2Rqh/TAcM9E2AEOfErcaDuVwIx4u0aICAN2kHm1Bs1P5qsDt6IhSC96HTTHRq9AOi0DweBQRughRFNFsWTLAPzFko4tYlEo096Emv43XFoBXArt76/kHaIXwk/G1QYZNZkNLEc4I6jYyBaUpg6lxVIxyOxosFTp+fZsYuAAFhzZarHiw1EMNHsTiqsfiqq//jpx/4XP75gN7xCONELXitKH6tfXrz/T8wbm+++ttu5culXMebmdm+QTmsYxTqU0rxobsde2m6ZGrUypxet+kBppZ9Sy2loLzfTUquRHLgBCqz1vZPLJH9WK9y/EIdes9MfBEHxMCGby8H+5ZISFjgntJeDfLmMWKH3u0cWYEjMYgKhgiS1JFVb7aJ7EAdQmcOqhSWATg/ETpPq3sFyQ2Jsnae3z0uuBwIOQNyeM1NwAsMBOARUwF2lOm1FKc5yVxJcD0cXrTl1TjHo1FPbFpXTlhAS7YM7yCVO682afQbLTNDPs4+9RtMwdl1AXPfqg0J9I0ujxu059Vc1BC+d06wrqQRiFdDGZi1rQLrlmpN6e6mVzxJOAHEJQNzWe60kixJfOxeAsY2+bGqVdi6fBPksoxiAfuIAhkKT7PuJAci4JUGYUpt0FQoonM+pMe0YoNMYlDyhF25IhIOlgNDlpD9k2/LmsFwfQP/VASvdadOTDuL6qQMQm6nRKknhek7tK7JOsdMAjDrYm7eUFuBfVADks52dbloPbR3NeXdiZp6in7hexFoJS+8RXoLVTGdEXaO4BxSvC515NXm13312S8RgWZwp5KWjy9JPZ0T7xwqQvT94c1hikGT10y3dAs48EOHGKp0gPY4kAOiWz+e9HzKKA5PpFOSZlqEPQiZGPWkBVPuBu7d1MNLHTb2WH46o7lH/w0NKaasnHmeJTuxKWH6UOw01RxvectbMDMeh5f7qj1zgzmauvuJRqTuvXIDSel/LRjNT0tpND9HwV96UZaqE9q+uePGhVqy+e/YyK2s+/tbLXmcdwnLjRvflYq9OHrgbYOzWRwqZ1SwzrW0D4lHh4YJvYcRD87GTwibvbD6SVTCcB1PeUUzf480bLyrBWtd/7/3oamzvv//l51cbPvoXZW9R1stGWAwi+M74oKoGNPuD6nkLCslV6f7n07YzldW4WJFHRZV2J1GID5ZlyfBUAYUPnz3cUwuzzNsXn/75gyBraC2ZVjznaZx3nVffeyzMAjat0/WDYcNAfyRtufxw83C6BLNYL5ZM8R2AYf1WXV1d/bvpA8La+kn8zV9oDjBS8LSUk80rJUASAav2+nMj0bwlC2SQjW9Sta3CmhuWrOtD3p4Vn1zsNqCQAo2ew/pnG6JzODs2zGZFhC9Xa8Xf3AivAF0L1Xu11yc5UcvMdaYfffFe5V9F8c4779z49WvV++GlynO9ub7pfN0EK0Lvjw7Yfv4lrEX+f+J/9foP99T6YXv/n5IAAAAASUVORK5CYII=" alt="شعار محاسب قانوني أحمد مهدي"><span data-t="brand">محاسب قانوني أحمد مهدي</span></a>
+  <nav>
+    <a href="../" data-t="navHome">الرئيسية</a>
+    <a href="../#sv" data-t="navServices">الخدمات</a>
+    <a href="index.html" data-t="navTools">الأدوات</a>
+    <a class="cta" href="https://wa.me/201015023275" data-t="navWa">واتساب</a>
+    <button class="lang" id="lang" type="button">EN</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="eb" data-t="eb">أداة مجانية · الملف لا يخرج من جهازك</span>
+    <h1 data-t="h1">فحص الفواتير الإلكترونية</h1>
+    <div class="rule"></div>
+    <p data-t="lead">ارفع ملف الفواتير (Excel أو CSV)، فتفحصه الأداة بقواعد محاسبية وضريبية وتطلع درجة خطر لكل فاتورة وسبب واضح لكل ملاحظة، قبل أن تصل إلى الفحص الضريبي.</p>
+  </section>
+
+  <section class="block">
+    <div class="panel">
+      <div class="drop" id="drop" tabindex="0" role="button">
+        <b data-t="dropB">اسحب ملف الفواتير هنا أو اضغط لاختياره</b>
+        <span data-t="dropS">Excel أو CSV · الصف الأول عناوين الأعمدة · تتم المعالجة داخل متصفحك</span>
+        <input type="file" id="file" accept=".csv,.xlsx,.xls" hidden>
+      </div>
+      <p class="msg" id="msg"></p>
+      <div id="mapBox"></div>
+      <div class="acts" id="acts" hidden>
+        <button class="btn" id="csv" type="button" data-t="bCsv">تنزيل التقرير CSV</button>
+        <button class="btn ghost" id="pr" type="button" data-t="bPrint">طباعة</button>
+        <a class="btn wa" id="wa" href="https://wa.me/201015023275" target="_blank" rel="noopener" data-t="bWa">راجع نتيجتك مع المكتب</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="outWrap">
+    <h2 class="sec" data-t="secOut">التقرير</h2>
+    <div class="sum" id="sum"></div>
+    <div id="table"></div>
+    <div class="note"><b data-t="noteB">كيف تُحسب درجة الخطر:</b> <span data-t="noteT">لكل ملاحظة وزن، ومجموع الأوزان هو درجة الفاتورة بحد أقصى 100. الدرجة إشارة للمراجعة وليست حكمًا؛ الفاتورة قد تكون سليمة وتحتاج فقط مستندًا يوضح السبب.</span></div>
+  </section>
+
+  <section class="block notes">
+    <h2 data-t="rulesH">القواعد المستخدمة</h2>
+    <ul id="rules"></ul>
+    <h2 style="margin-top:26px" data-t="privH">الخصوصية</h2>
+    <p data-t="privT">الملف يُقرأ ويُحلل داخل متصفحك، ولا يُرفع إلى أي خادم. الأداة تحمّل مكتبة قراءة Excel من شبكة عامة عند الحاجة فقط، ولا ترسل إليها بياناتك.</p>
+  </section>
+</main>
+
+<footer>
+  <span data-t="footL">© 2026 محاسب قانوني أحمد مهدي · الإسماعيلية، مصر</span>
+  <span><a href="../" data-t="footHome">الموقع</a> · <a href="https://wa.me/201015023275">01015023275</a></span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var T = {
+    ar:{
+      brand:"محاسب قانوني أحمد مهدي", navHome:"الرئيسية", navServices:"الخدمات", navTools:"الأدوات", navWa:"واتساب",
+      eb:"أداة مجانية · الملف لا يخرج من جهازك", h1:"فحص الفواتير الإلكترونية",
+      lead:"ارفع ملف الفواتير (Excel أو CSV)، فتفحصه الأداة بقواعد محاسبية وضريبية وتطلع درجة خطر لكل فاتورة وسبب واضح لكل ملاحظة، قبل أن تصل إلى الفحص الضريبي.",
+      dropB:"اسحب ملف الفواتير هنا أو اضغط لاختياره", dropS:"Excel أو CSV · الصف الأول عناوين الأعمدة · تتم المعالجة داخل متصفحك",
+      bCsv:"تنزيل التقرير CSV", bPrint:"طباعة", bWa:"راجع نتيجتك مع المكتب", secOut:"التقرير",
+      noteB:"كيف تُحسب درجة الخطر:", noteT:"لكل ملاحظة وزن، ومجموع الأوزان هو درجة الفاتورة بحد أقصى 100. الدرجة إشارة للمراجعة وليست حكمًا؛ الفاتورة قد تكون سليمة وتحتاج فقط مستندًا يوضح السبب.",
+      rulesH:"القواعد المستخدمة", privH:"الخصوصية",
+      privT:"الملف يُقرأ ويُحلل داخل متصفحك، ولا يُرفع إلى أي خادم. الأداة تحمّل مكتبة قراءة Excel من شبكة عامة عند الحاجة فقط، ولا ترسل إليها بياناتك.",
+      footL:"© 2026 محاسب قانوني أحمد مهدي · الإسماعيلية، مصر", footHome:"الموقع",
+      mapH:"طابق الأعمدة", mapS:"الأداة خمّنت الأعمدة من العناوين. عدّلها لو غلطت.", none:"غير موجود",
+      fNo:"رقم الفاتورة", fDate:"التاريخ", fParty:"العميل أو المورد", fTin:"الرقم الضريبي", fNet:"القيمة قبل الضريبة", fVat:"الضريبة", fTotal:"الإجمالي",
+      run:"افحص الملف", invoices:"فاتورة", flagged:"بها ملاحظات", high:"درجة عالية", clean:"سليمة",
+      thNo:"رقم الفاتورة", thDate:"التاريخ", thParty:"العميل", thTotal:"الإجمالي", thScore:"الخطر", thWhy:"الملاحظات",
+      loading:"جارٍ قراءة الملف...", errFile:"تعذر قراءة الملف. تأكد أنه Excel أو CSV وأن الصف الأول عناوين.", errEmpty:"لم أجد صفوفًا فيها بيانات.", noRows:"لا توجد فواتير للمراجعة.",
+      badExt:"الملف لازم يكون Excel أو CSV.", needCols:"اختر عمود رقم الفاتورة على الأقل.",
+      r1:"رقم فاتورة مكرر", r2:"احتمال فاتورة مكررة (نفس العميل والقيمة والتاريخ)", r3:"الضريبة لا تطابق 14% أو 5% أو صفر",
+      r4:"الإجمالي لا يساوي القيمة قبل الضريبة زائد الضريبة", r5:"قيمة سالبة أو صفرية", r6:"بيانات أساسية ناقصة",
+      r7:"مبلغ كبير مقرّب", r8:"مؤرخة يوم جمعة", r9:"خارج فترة الملف المعتادة", r10:"مبلغ شاذ مقارنة ببقية الملف", r11:"فجوة في تسلسل أرقام الفواتير",
+      waIntro:"أهلاً أستاذ أحمد، فحصت ملف فواتير على أداتكم:", waAsk:"عايز أراجع معاكم النتيجة."
+    },
+    en:{
+      brand:"Ahmed Mahdy, Certified Accountant", navHome:"Home", navServices:"Services", navTools:"Tools", navWa:"WhatsApp",
+      eb:"Free tool · the file never leaves your device", h1:"Invoice checker",
+      lead:"Upload your invoice file (Excel or CSV) and the tool runs accounting and tax checks, giving every invoice a risk score with a clear reason, before the tax audit finds it.",
+      dropB:"Drop the invoice file here or click to choose it", dropS:"Excel or CSV · first row is the header · processed inside your browser",
+      bCsv:"Download the report as CSV", bPrint:"Print", bWa:"Review this with the office", secOut:"Report",
+      noteB:"How the risk score works:", noteT:"Each finding carries a weight and the total is the invoice score, capped at 100. The score flags something for review rather than judging it; a clean invoice may simply need a document explaining the difference.",
+      rulesH:"The rules", privH:"Privacy",
+      privT:"The file is read and analysed in your browser and is never uploaded. The tool loads an Excel reader from a public network only when needed and sends it no data.",
+      footL:"© 2026 Ahmed Mahdy, Certified Accountant · Ismailia, Egypt", footHome:"Website",
+      mapH:"Match the columns", mapS:"Columns were guessed from the headers. Change them if a guess is wrong.", none:"Not in file",
+      fNo:"Invoice number", fDate:"Date", fParty:"Customer or supplier", fTin:"Tax ID", fNet:"Net amount", fVat:"VAT", fTotal:"Total",
+      run:"Check the file", invoices:"invoices", flagged:"with findings", high:"high risk", clean:"clean",
+      thNo:"Invoice", thDate:"Date", thParty:"Customer", thTotal:"Total", thScore:"Risk", thWhy:"Findings",
+      loading:"Reading the file...", errFile:"Could not read the file. Make sure it is Excel or CSV with a header row.", errEmpty:"No rows with data were found.", noRows:"No invoices to review.",
+      badExt:"The file must be Excel or CSV.", needCols:"Choose at least the invoice number column.",
+      r1:"Duplicate invoice number", r2:"Possible duplicate (same customer, amount and date)", r3:"VAT does not match 14%, 5% or zero",
+      r4:"Total does not equal net plus VAT", r5:"Negative or zero amount", r6:"Missing key data",
+      r7:"Large round amount", r8:"Dated on a Friday", r9:"Outside the usual period of the file", r10:"Amount far above the rest of the file", r11:"Gap in the invoice number sequence",
+      waIntro:"Hello Mr Ahmed, I checked an invoice file with your tool:", waAsk:"I would like to review the result with you."
+    }
+  };
+  var lang = (new URLSearchParams(location.search).get("lang") || localStorage.getItem("toollang") || "ar") === "en" ? "en" : "ar";
+  function t(k){ return (T[lang][k] !== undefined ? T[lang][k] : k); }
+  var $ = function(s){ return document.querySelector(s); };
+
+  var RULES = {
+    dupNo:    { w: 35, k: "r1" },
+    dupBill:  { w: 30, k: "r2" },
+    vat:      { w: 30, k: "r3" },
+    sum:      { w: 30, k: "r4" },
+    nonPos:   { w: 25, k: "r5" },
+    missing:  { w: 15, k: "r6" },
+    round:    { w: 10, k: "r7" },
+    friday:   { w: 8,  k: "r8" },
+    out:      { w: 15, k: "r9" },
+    amt:      { w: 30, k: "r10" },
+    seq:      { w: 20, k: "r11" }
+  };
+  var FIELDS = [
+    ["no", "fNo", /(رقم.*فاتور|فاتور.*رقم|invoice.*(no|num|#)|(no|num|number|serial)\b|^#)/i],
+    ["date", "fDate", /(تاريخ|date)/i],
+    ["party", "fParty", /(عميل|مورد|اسم|customer|client|supplier|vendor|party|name)/i],
+    ["tin", "fTin", /(ضريب|tax.*id|\btin\b|\brin\b)/i],
+    ["net", "fNet", /(قبل.*ضريب|صافي|net|subtotal|base)/i],
+    ["vat", "fVat", /(ضريب|vat|tax)/i],
+    ["total", "fTotal", /(اجمالي|إجمالي|total|gross)/i]
+  ];
+
+  var state = { rows: [], heads: [], map: {}, results: [] };
+
+  function norm(s){ return String(s == null ? "" : s).replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase().trim(); }
+  function toNum(v){
+    if (v === null || v === undefined || v === "") return NaN;
+    if (typeof v === "number") return v;
+    var s = String(v).replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/٫/g, ".").replace(/[,\s٬]/g, "").replace(/[^\d.\-]/g, "");
+    var n = parseFloat(s); return isFinite(n) ? n : NaN;
+  }
+  function toDate(v){
+    if (v === null || v === undefined || v === "") return null;
+    if (typeof v === "number" && v > 20000 && v < 80000){ var ms = (v - 25569) * 86400 * 1000; var d = new Date(ms); return isNaN(d) ? null : new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
+    var s = String(v).trim().replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); });
+    var m = s.match(/^(\d{1,4})[\/\-.](\d{1,2})[\/\-.](\d{1,4})$/);
+    if (m){
+      var a = +m[1], b = +m[2], c = +m[3];
+      var y, mo, da;
+      if (a > 31){ y = a; mo = b; da = c; } else { da = a; mo = b; y = c; if (y < 100) y += 2000; }
+      var dd = new Date(y, mo - 1, da);
+      return isNaN(dd) ? null : dd;
+    }
+    var d2 = new Date(s);
+    return isNaN(d2) ? null : new Date(d2.getFullYear(), d2.getMonth(), d2.getDate());
+  }
+  function fmtD(d){ return d ? d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear() : "—"; }
+  function money(v){ return (isFinite(v) ? v : 0).toLocaleString("en-US", { maximumFractionDigits: 0 }); }
+
+  /* ---------- قراءة الملفات ---------- */
+  function parseCSV(text){
+    text = text.replace(/^\ufeff/, "");
+    var first = text.split(/\r?\n/)[0] || "";
+    var delim = (first.split(";").length > first.split(",").length) ? ";" : ",";
+    var rows = [], row = [], cur = "", q = false;
+    for (var i = 0; i < text.length; i++){
+      var ch = text[i];
+      if (q){
+        if (ch === '"'){ if (text[i + 1] === '"'){ cur += '"'; i++; } else q = false; }
+        else cur += ch;
+      } else {
+        if (ch === '"') q = true;
+        else if (ch === delim){ row.push(cur); cur = ""; }
+        else if (ch === "\n"){ row.push(cur); rows.push(row); row = []; cur = ""; }
+        else if (ch === "\r"){ }
+        else cur += ch;
+      }
+    }
+    row.push(cur); rows.push(row);
+    return rows.filter(function(r){ return r.some(function(c){ return String(c).trim() !== ""; }); });
+  }
+
+  var XL = null;
+  function loadXLSX(){
+    if (XL) return Promise.resolve(XL);
+    return new Promise(function(ok, bad){
+      var s = document.createElement("script");
+      s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+      s.onload = function(){ XL = window.XLSX; ok(XL); };
+      s.onerror = function(){ bad(new Error("xlsx")); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function guessMap(heads){
+    var map = {};
+    var used = {};
+    heads.forEach(function(h, i){
+      var hn = norm(h);
+      FIELDS.forEach(function(f){
+        if (map[f[0]] !== undefined) return;
+        if (f[2].test(hn) && !used[i]){ map[f[0]] = i; used[i] = 1; }
+      });
+    });
+    return map;
+  }
+
+  function renderMap(){
+    var box = $("#mapBox");
+    if (!state.heads.length){ box.innerHTML = ""; return; }
+    var h = '<h2 class="sec" style="margin-top:24px;font-size:20px">' + t("mapH") + '</h2><p class="sub">' + t("mapS") + "</p><div class=\"map\">";
+    FIELDS.forEach(function(f){
+      h += '<label>' + t(f[1]) + '<select data-k="' + f[0] + '"><option value="">' + t("none") + "</option>";
+      state.heads.forEach(function(hd, i){ h += '<option value="' + i + '"' + (state.map[f[0]] === i ? " selected" : "") + ">" + hd + "</option>"; });
+      h += "</select></label>";
+    });
+    h += "</div>";
+    box.innerHTML = h;
+    box.querySelectorAll("select[data-k]").forEach(function(sel){
+      sel.addEventListener("change", function(){
+        if (sel.value === "") delete state.map[sel.dataset.k]; else state.map[sel.dataset.k] = +sel.value;
+        analyze();
+      });
+    });
+  }
+
+  /* ---------- التحليل ---------- */
+  function analyze(){
+    var map = state.map, rows = state.rows;
+    var msg = $("#msg");
+    if (map.no === undefined){ msg.textContent = t("needCols"); $("#table").innerHTML = ""; $("#sum").innerHTML = ""; return; }
+    msg.textContent = "";
+    var inv = rows.map(function(r, i){
+      var g = function(k){ return map[k] === undefined ? "" : r[map[k]]; };
+      var o = {
+        i: i,
+        no: String(g("no") || "").trim(),
+        date: toDate(g("date")),
+        party: String(g("party") || "").trim(),
+        tin: String(g("tin") || "").trim(),
+        net: toNum(g("net")), vat: toNum(g("vat")), total: toNum(g("total")),
+        flags: []
+      };
+      return o;
+    }).filter(function(o){ return o.no || o.party || isFinite(o.total) || isFinite(o.net); });
+
+    /* تكرار رقم الفاتورة */
+    var byNo = {};
+    inv.forEach(function(o){ if (o.no){ (byNo[o.no] = byNo[o.no] || []).push(o); } });
+    Object.keys(byNo).forEach(function(k){ if (byNo[k].length > 1) byNo[k].forEach(function(o){ o.flags.push("dupNo"); }); });
+
+    /* تكرار محتمل */
+    var byBill = {};
+    inv.forEach(function(o){
+      if (o.party && o.date && isFinite(o.total)){ var k = norm(o.party) + "|" + o.total.toFixed(2) + "|" + o.date.toDateString(); (byBill[k] = byBill[k] || []).push(o); }
+    });
+    Object.keys(byBill).forEach(function(k){ if (byBill[k].length > 1) byBill[k].forEach(function(o){ o.flags.push("dupBill"); }); });
+
+    /* الضريبة والإجمالي */
+    inv.forEach(function(o){
+      if (isFinite(o.net) && isFinite(o.vat)){
+        var okRate = [0.14, 0.05, 0].some(function(rt){ return Math.abs(o.vat - o.net * rt) <= Math.max(1, Math.abs(o.net) * 0.002); });
+        if (!okRate) o.flags.push("vat");
+      }
+      if (isFinite(o.net) && isFinite(o.vat) && isFinite(o.total)){
+        if (Math.abs(o.total - (o.net + o.vat)) > Math.max(1, Math.abs(o.total) * 0.001)) o.flags.push("sum");
+      }
+      if ((isFinite(o.total) && o.total <= 0) || (isFinite(o.net) && o.net <= 0)) o.flags.push("nonPos");
+      if (!o.no || !o.date || (!isFinite(o.total) && !isFinite(o.net))) o.flags.push("missing");
+      var base = isFinite(o.total) ? o.total : o.net;
+      if (isFinite(base) && base >= 10000 && Math.abs(base % 10000) < 0.01) o.flags.push("round");
+      if (o.date && o.date.getDay() === 5) o.flags.push("friday");
+    });
+
+    /* تاريخ بعيد عن بقية الملف */
+    var dates = inv.filter(function(o){ return o.date; }).map(function(o){ return +o.date; }).sort(function(a, b){ return a - b; });
+    if (dates.length >= 5){
+      var medDate = dates[Math.floor(dates.length / 2)];
+      inv.forEach(function(o){
+        if (o.date && Math.abs(+o.date - medDate) > 45 * 86400000) o.flags.push("out");
+      });
+    }
+
+    /* المبالغ الشاذة */
+    var amounts = inv.filter(function(o){ var b = isFinite(o.total) ? o.total : o.net; return isFinite(b) && b > 0; })
+      .map(function(o){ return Math.log10(isFinite(o.total) ? o.total : o.net); }).sort(function(a, b){ return a - b; });
+    if (amounts.length >= 8){
+      var med = amounts[Math.floor(amounts.length / 2)];
+      var dev = amounts.map(function(x){ return Math.abs(x - med); }).sort(function(a, b){ return a - b; });
+      var mad = (dev[Math.floor(dev.length / 2)] || 0) * 1.4826;
+      var p90 = Math.pow(10, amounts[Math.floor(amounts.length * 0.9)]);
+      inv.forEach(function(o){
+        var b = isFinite(o.total) ? o.total : o.net;
+        if (!isFinite(b) || b <= 0) return;
+        var far = mad > 0 && (Math.log10(b) - med) / mad > 3.5;
+        if (far || b > p90 * 10) o.flags.push("amt");
+      });
+    }
+
+    /* التسلسل */
+    var nums = inv.map(function(o){ var m = String(o.no).match(/(\d{2,})/); return m ? { n: parseInt(m[1], 10), o: o } : null; })
+      .filter(Boolean).sort(function(a, b){ return a.n - b.n; });
+    if (nums.length >= 5){
+      for (var k = 1; k < nums.length; k++){
+        if (nums[k].n - nums[k - 1].n > 1 && nums[k].n - nums[k - 1].n <= 50){ nums[k].o.flags.push("seq"); }
+      }
+    }
+
+    inv.forEach(function(o){
+      var set = {};
+      o.flags.forEach(function(f){ set[f] = 1; });
+      o.flags = Object.keys(set);
+      o.score = Math.min(100, o.flags.reduce(function(a, f){ return a + (RULES[f] ? RULES[f].w : 0); }, 0));
+    });
+
+    state.results = inv;
+    render();
+  }
+
+  function render(){
+    var inv = state.results;
+    var flagged = inv.filter(function(o){ return o.flags.length; });
+    var high = inv.filter(function(o){ return o.score >= 50; });
+    $("#sum").innerHTML =
+      '<div class="big"><span>' + t("invoices") + "</span><b>" + inv.length + "</b></div>" +
+      '<div class="big hero-b"><span>' + t("flagged") + "</span><b>" + flagged.length + "</b></div>" +
+      '<div class="big"><span>' + t("high") + "</span><b>" + high.length + "</b></div>" +
+      '<div class="big"><span>' + t("clean") + "</span><b>" + (inv.length - flagged.length) + "</b></div>";
+
+    var tbl = $("#table");
+    if (!inv.length){ tbl.innerHTML = '<p class="sub">' + t("noRows") + "</p>"; $("#acts").hidden = true; return; }
+    var rows = flagged.slice().sort(function(a, b){ return b.score - a.score; }).slice(0, 200);
+    var h = '<table class="inv"><thead><tr><th>' + t("thNo") + '</th><th>' + t("thDate") + '</th><th>' + t("thParty") + '</th><th class="n">' + t("thTotal") + '</th><th class="n">' + t("thScore") + "</th><th>" + t("thWhy") + "</th></tr></thead><tbody>";
+    rows.forEach(function(o){
+      var cls = o.score >= 50 ? "hi" : (o.score >= 25 ? "md" : "lo");
+      var why = o.flags.map(function(f){ return "<i>" + t(RULES[f].k) + "</i>"; }).join("");
+      h += "<tr><td>" + (o.no || "—") + "</td><td>" + fmtD(o.date) + "</td><td>" + (o.party || "—") + '</td><td class="n">' + (isFinite(o.total) ? money(o.total) : "—") +
+        '</td><td class="n"><span class="sc ' + cls + '">' + o.score + '</span></td><td class="rs">' + why + "</td></tr>";
+    });
+    h += "</tbody></table>";
+    tbl.innerHTML = h;
+    $("#acts").hidden = false;
+
+    var lines = [t("waIntro")];
+    lines.push((lang === "ar" ? "عدد الفواتير: " : "Invoices: ") + inv.length + " · " + (lang === "ar" ? "بها ملاحظات: " : "With findings: ") + flagged.length + " · " + (lang === "ar" ? "درجة عالية: " : "High risk: ") + high.length);
+    if (rows[0]) lines.push((lang === "ar" ? "أعلى فاتورة: " : "Top invoice: ") + (rows[0].no || "-") + " (" + rows[0].score + ")");
+    lines.push(t("waAsk"));
+    $("#wa").href = "https://wa.me/201015023275?text=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  function renderRules(){
+    var ul = $("#rules");
+    ul.innerHTML = "";
+    Object.keys(RULES).forEach(function(k){
+      var li = document.createElement("li");
+      li.textContent = t(RULES[k].k) + " — " + (lang === "ar" ? "وزن " : "weight ") + RULES[k].w;
+      ul.appendChild(li);
+    });
+  }
+
+  /* ---------- رفع الملف ---------- */
+  function handle(file){
+    var msg = $("#msg");
+    msg.textContent = "";
+    if (!file) return;
+    var name = (file.name || "").toLowerCase();
+    if (!/\.(csv|xlsx|xls)$/.test(name)){ msg.textContent = t("badExt"); return; }
+    msg.textContent = t("loading");
+    if (/\.csv$/.test(name)){
+      var fr = new FileReader();
+      fr.onload = function(){ var rows = parseCSV(String(fr.result)); takeRows(rows); };
+      fr.readAsText(file, "utf-8");
+    } else {
+      loadXLSX().then(function(X){
+        var fr = new FileReader();
+        fr.onload = function(){
+          var wb = X.read(new Uint8Array(fr.result), { type: "array" });
+          var ws = wb.Sheets[wb.SheetNames[0]];
+          var aoa = X.utils.sheet_to_json(ws, { header: 1, raw: true, defval: "" });
+          takeRows(aoa);
+        };
+        fr.readAsArrayBuffer(file);
+      }).catch(function(){ msg.textContent = t("errFile"); });
+    }
+  }
+  function takeRows(rows){
+    var msg = $("#msg");
+    rows = (rows || []).filter(function(r){ return r && r.some(function(c){ return String(c).trim() !== ""; }); });
+    if (rows.length < 2){ msg.textContent = t("errEmpty"); return; }
+    state.heads = rows[0].map(function(h, i){ return String(h || "").trim() || ("C" + (i + 1)); });
+    state.rows = rows.slice(1);
+    state.map = guessMap(state.heads);
+    msg.textContent = "";
+    renderMap();
+    analyze();
+  }
+
+  var drop = $("#drop"), fileEl = $("#file");
+  drop.addEventListener("click", function(){ fileEl.click(); });
+  drop.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") fileEl.click(); });
+  ["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("on"); }); });
+  ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("on"); }); });
+  drop.addEventListener("drop", function(e){ if (e.dataTransfer.files && e.dataTransfer.files[0]) handle(e.dataTransfer.files[0]); });
+  fileEl.addEventListener("change", function(){ if (fileEl.files[0]) handle(fileEl.files[0]); });
+
+  $("#csv").addEventListener("click", function(){
+    var inv = state.results;
+    if (!inv.length) return;
+    var head = [t("thNo"), t("thDate"), t("thParty"), t("thTotal"), t("thScore"), t("thWhy")].join(",");
+    var body = inv.slice().sort(function(a, b){ return b.score - a.score; }).map(function(o){
+      var why = o.flags.map(function(f){ return t(RULES[f].k); }).join(" | ");
+      return ['"' + (o.no || "").replace(/"/g, '""') + '"', fmtD(o.date), '"' + (o.party || "").replace(/"/g, '""') + '"', isFinite(o.total) ? o.total : "", o.score, '"' + why.replace(/"/g, '""') + '"'].join(",");
+    }).join("\r\n");
+    var blob = new Blob(["\ufeff" + head + "\r\n" + body], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = (lang === "ar" ? "تقرير-فحص-الفواتير" : "invoice-check-report") + ".csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+  $("#pr").addEventListener("click", function(){ window.print(); });
+
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === "ar" ? "rtl" : "ltr");
+    document.title = t("h1") + " | " + t("brand");
+    document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = t(el.dataset.t); });
+    $("#lang").textContent = (lang === "ar" ? "EN" : "عربي");
+    renderRules();
+    if (state.heads.length) renderMap();
+    render();
+  }
+  $("#lang").addEventListener("click", function(){
+    lang = (lang === "ar" ? "en" : "ar");
+    localStorage.setItem("toollang", lang);
+    var u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u);
+    applyLang();
+  });
+  applyLang();
+})();
+</script>
+</body>
+</html>
