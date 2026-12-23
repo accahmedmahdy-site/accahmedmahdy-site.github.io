@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة الزكاة | محاسب قانوني أحمد مهدي</title>
+<meta name="description" content="حاسبة زكاة المال وعروض التجارة: النقدية والبضاعة والديون المرجو تحصيلها ناقص الالتزامات، والنصاب على أساس سعر جرام الذهب، بنسبة 2.5%.">
+<link rel="canonical" href="https://accahmedmahdy-site.github.io/tools/zakat.html">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tools.css">
+<style>
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:6px 0 8px}
+.big{border:1px solid var(--ln);border-radius:var(--radius);padding:18px 20px;background:var(--paper)}
+.big.hero-b{border-color:var(--gold)}
+.big span{display:block;font-size:13px;color:var(--mu);font-weight:600}
+.big b{display:block;font-family:var(--serif);font-size:29px;color:var(--ink);line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums}
+.big b small{font-family:var(--sans);font-size:13px;color:var(--mu);font-weight:600}
+table.zk{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px}
+table.zk td{padding:9px 8px;border-bottom:1px solid var(--ln);font-variant-numeric:tabular-nums}
+table.zk td.n{text-align:end;white-space:nowrap}
+table.zk tr.tot td{font-weight:700;color:var(--ink);border-top:1px solid var(--gold)}
+@media print{.acts,.bar,footer{display:none}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="../"><img src="data:image/png;base64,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" alt="شعار محاسب قانوني أحمد مهدي"><span data-t="brand">محاسب قانوني أحمد مهدي</span></a>
+  <nav>
+    <a href="../" data-t="navHome">الرئيسية</a>
+    <a href="../#sv" data-t="navServices">الخدمات</a>
+    <a href="index.html" data-t="navTools">الأدوات</a>
+    <a class="cta" href="https://wa.me/201015023275" data-t="navWa">واتساب</a>
+    <button class="lang" id="lang" type="button">EN</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="eb" data-t="eb">أداة مجانية · تعمل داخل متصفحك</span>
+    <h1 data-t="h1">حاسبة الزكاة</h1>
+    <div class="rule"></div>
+    <p data-t="lead">زكاة المال وعروض التجارة: النقدية والبضاعة بسعر السوق والديون المرجو تحصيلها، ناقص الالتزامات الحالة، ويُقارن الوعاء بالنصاب على أساس سعر جرام الذهب.</p>
+  </section>
+
+  <section class="block">
+    <h2 class="sec" data-t="secForm">بيانات المال</h2>
+    <p class="sub" data-t="subForm">لا تُرسل هذه الأرقام إلى أي جهة؛ الحساب كله داخل متصفحك.</p>
+    <div class="panel">
+      <div class="grid">
+        <label class="f"><span data-t="lCash">النقدية والأرصدة البنكية</span><input type="number" id="cash" inputmode="decimal" min="0" step="1000" value="0"></label>
+        <label class="f"><span data-t="lGoods">البضاعة بسعر السوق</span><input type="number" id="goods" inputmode="decimal" min="0" step="1000" value="0"></label>
+        <label class="f"><span data-t="lRec">ديون مرجو تحصيلها</span><input type="number" id="rec" inputmode="decimal" min="0" step="1000" value="0"></label>
+        <label class="f"><span data-t="lLiab">التزامات حالة</span><input type="number" id="liab" inputmode="decimal" min="0" step="1000" value="0"></label>
+        <label class="f"><span data-t="lGold">سعر جرام الذهب عيار 24 اليوم</span><input type="number" id="gold" inputmode="decimal" min="0" step="10" placeholder="0">
+          <span class="hint" data-t="hGold">اكتب سعر الجرام بالجنيه من مصدرك، فالنصاب 85 جرامًا. لا تعرض الأداة سعرًا من عندها.</span>
+        </label>
+      </div>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="hawl" checked><span><b data-t="cHawl">حال عليه الحول</b><small data-t="hHawl">الزكاة تجب بعد مرور سنة قمرية على بلوغ النصاب.</small></span></label>
+      </div>
+      <div class="acts">
+        <button class="btn ghost" id="pr" type="button" data-t="bPrint">طباعة</button>
+        <a class="btn wa" id="wa" href="https://wa.me/201015023275" target="_blank" rel="noopener" data-t="bWa">راجع نتيجتك مع المكتب</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec" data-t="secOut">النتيجة</h2>
+    <div class="res" id="res"></div>
+    <div id="detail"></div>
+    <div class="note"><b data-t="noteB">تنبيه:</b> <span data-t="noteT">الحساب تقديري للأموال النقدية وعروض التجارة. تختلف أحكام الزكاة في الأصول الثابتة والديون المعدومة والمساهمة في الشركات، ويُراجع سعر الذهب يوم الحساب. استشر المكتب في حالتك.</span></div>
+  </section>
+
+  <section class="block notes">
+    <h2 data-t="srcH">القواعد</h2>
+    <ul>
+      <li data-t="s1">الوعاء: النقدية والأرصدة + البضاعة بسعر السوق + الديون المرجو تحصيلها − الالتزامات الحالة.</li>
+      <li data-t="s2">النصاب: قيمة 85 جرامًا من الذهب عيار 24 بسعر يوم الحساب.</li>
+      <li data-t="s3">المقدار: 2.5% من الوعاء إذا بلغ النصاب وحال عليه الحول.</li>
+      <li data-t="s4">الأصول الثابتة والآلات ليست من عروض التجارة، ولا تدخل في الوعاء.</li>
+    </ul>
+    <h2 style="margin-top:26px" data-t="privH">الخصوصية</h2>
+    <p data-t="privT">لا يجمع هذا الموقع بيانات ولا يرسلها إلى أي خادم. كل ما تكتبه يبقى داخل متصفحك.</p>
+  </section>
+</main>
+
+<footer>
+  <span data-t="footL">© 2026 محاسب قانوني أحمد مهدي · الإسماعيلية، مصر</span>
+  <span><a href="../" data-t="footHome">الموقع</a> · <a href="https://wa.me/201015023275">01015023275</a></span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var T = {
+    ar:{
+      brand:"محاسب قانوني أحمد مهدي", navHome:"الرئيسية", navServices:"الخدمات", navTools:"الأدوات", navWa:"واتساب",
+      eb:"أداة مجانية · تعمل داخل متصفحك", h1:"حاسبة الزكاة",
+      lead:"زكاة المال وعروض التجارة: النقدية والبضاعة بسعر السوق والديون المرجو تحصيلها، ناقص الالتزامات الحالة، ويُقارن الوعاء بالنصاب على أساس سعر جرام الذهب.",
+      secForm:"بيانات المال", subForm:"لا تُرسل هذه الأرقام إلى أي جهة؛ الحساب كله داخل متصفحك.",
+      lCash:"النقدية والأرصدة البنكية", lGoods:"البضاعة بسعر السوق", lRec:"ديون مرجو تحصيلها", lLiab:"التزامات حالة",
+      lGold:"سعر جرام الذهب عيار 24 اليوم", hGold:"اكتب سعر الجرام بالجنيه من مصدرك، فالنصاب 85 جرامًا. لا تعرض الأداة سعرًا من عندها.",
+      cHawl:"حال عليه الحول", hHawl:"الزكاة تجب بعد مرور سنة قمرية على بلوغ النصاب.",
+      bPrint:"طباعة", bWa:"راجع نتيجتك مع المكتب", secOut:"النتيجة",
+      noteB:"تنبيه:", noteT:"الحساب تقديري للأموال النقدية وعروض التجارة. تختلف أحكام الزكاة في الأصول الثابتة والديون المعدومة والمساهمة في الشركات، ويُراجع سعر الذهب يوم الحساب. استشر المكتب في حالتك.",
+      srcH:"القواعد",
+      s1:"الوعاء: النقدية والأرصدة + البضاعة بسعر السوق + الديون المرجو تحصيلها − الالتزامات الحالة.",
+      s2:"النصاب: قيمة 85 جرامًا من الذهب عيار 24 بسعر يوم الحساب.",
+      s3:"المقدار: 2.5% من الوعاء إذا بلغ النصاب وحال عليه الحول.",
+      s4:"الأصول الثابتة والآلات ليست من عروض التجارة، ولا تدخل في الوعاء.",
+      privH:"الخصوصية", privT:"لا يجمع هذا الموقع بيانات ولا يرسلها إلى أي خادم. كل ما تكتبه يبقى داخل متصفحك.",
+      footL:"© 2026 محاسب قانوني أحمد مهدي · الإسماعيلية، مصر", footHome:"الموقع",
+      due:"الزكاة المستحقة", base:"وعاء الزكاة", nisab:"النصاب", gap:"الفرق عن النصاب", egp:"جنيه",
+      below:"الوعاء أقل من النصاب، فلا زكاة.", waitHawl:"بلغ النصاب، وتجب الزكاة بعد مرور الحول.", payNow:"بلغ النصاب وحال عليه الحول، فالزكاة مستحقة.",
+      noGold:"اكتب سعر جرام الذهب لحساب النصاب.", tCash:"النقدية والأرصدة", tGoods:"البضاعة", tRec:"الديون المرجو تحصيلها", tLiab:"الالتزامات الحالة",
+      waIntro:"أهلاً أستاذ أحمد، حسبت زكاة على أداتكم:", waAsk:"عايز أراجع معاكم الحساب."
+    },
+    en:{
+      brand:"Ahmed Mahdy, Certified Accountant", navHome:"Home", navServices:"Services", navTools:"Tools", navWa:"WhatsApp",
+      eb:"Free tool · runs in your browser", h1:"Zakat calculator",
+      lead:"Zakat on cash and trading goods: cash, goods at market value and collectible receivables, less due liabilities, compared with the nisab based on the gold price.",
+      secForm:"Your assets", subForm:"Nothing here is sent anywhere; all of it is calculated inside your browser.",
+      lCash:"Cash and bank balances", lGoods:"Goods at market value", lRec:"Collectible receivables", lLiab:"Liabilities due",
+      lGold:"Price of a gram of 24k gold today", hGold:"Enter the gram price in EGP from your own source; the nisab is 85 grams. The tool does not supply a price.",
+      cHawl:"A lunar year has passed", hHawl:"Zakat is due after one lunar year over the nisab.",
+      bPrint:"Print", bWa:"Review this with the office", secOut:"Result",
+      noteB:"Note:", noteT:"This is an estimate for cash and trading goods. The rules differ for fixed assets, bad debts and shareholdings, and the gold price is the one on the day of calculation. Check your case with the office.",
+      srcH:"The rules",
+      s1:"Base: cash and balances + goods at market value + collectible receivables − liabilities due.",
+      s2:"Nisab: the value of 85 grams of 24k gold at the price on the day of calculation.",
+      s3:"Amount: 2.5% of the base once it reaches the nisab and a lunar year has passed.",
+      s4:"Fixed assets and machinery are not trading goods and are not included.",
+      privH:"Privacy", privT:"This site collects nothing and sends nothing to a server. Everything you enter stays in your browser.",
+      footL:"© 2026 Ahmed Mahdy, Certified Accountant · Ismailia, Egypt", footHome:"Website",
+      due:"Zakat due", base:"Zakat base", nisab:"Nisab", gap:"Shortfall against the nisab", egp:"EGP",
+      below:"The base is below the nisab, so no zakat is due.", waitHawl:"It reaches the nisab; zakat becomes due after a lunar year.", payNow:"It reaches the nisab and a year has passed, so zakat is due.",
+      noGold:"Enter the gold gram price to calculate the nisab.", tCash:"Cash and balances", tGoods:"Goods", tRec:"Collectible receivables", tLiab:"Liabilities due",
+      waIntro:"Hello Mr Ahmed, I calculated zakat with your tool:", waAsk:"I would like to review the calculation with you."
+    }
+  };
+  var lang = (new URLSearchParams(location.search).get("lang") || localStorage.getItem("toollang") || "ar") === "en" ? "en" : "ar";
+  function t(k){ return (T[lang][k] !== undefined ? T[lang][k] : k); }
+  var $ = function(s){ return document.querySelector(s); };
+  function money(v){ return (Math.round(v * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 0 }); }
+  function num(id){ var v = parseFloat(String($("#" + id).value).replace(/[^\d.]/g, "")); return isFinite(v) && v > 0 ? v : 0; }
+
+  function render(){
+    var cash = num("cash"), goods = num("goods"), rec = num("rec"), liab = num("liab"), gold = num("gold");
+    var base = Math.max(0, cash + goods + rec - liab);
+    var nisab = gold * 85;
+    var due = (nisab > 0 && base >= nisab) ? base * 0.025 : 0;
+    var hawl = $("#hawl").checked;
+
+    var verdict = "";
+    if (!gold) verdict = t("noGold");
+    else if (base < nisab) verdict = t("below");
+    else verdict = hawl ? t("payNow") : t("waitHawl");
+
+    $("#res").innerHTML =
+      '<div class="big hero-b"><span>' + t("due") + "</span><b>" + money(due) + " <small>" + t("egp") + "</small></b></div>" +
+      '<div class="big"><span>' + t("base") + "</span><b>" + money(base) + " <small>" + t("egp") + "</small></b></div>" +
+      '<div class="big"><span>' + t("nisab") + "</span><b>" + (nisab ? money(nisab) : "—") + " <small>" + (nisab ? t("egp") : "") + "</small></b></div>" +
+      '<div class="big"><span>' + t("gap") + "</span><b>" + (nisab ? money(Math.max(0, nisab - base)) : "—") + " <small>" + (nisab ? t("egp") : "") + "</small></b></div>";
+
+    var rows = [[t("tCash"), cash], [t("tGoods"), goods], [t("tRec"), rec], [t("tLiab"), -liab]];
+    var h = '<table class="zk"><tbody>';
+    rows.forEach(function(r){ h += "<tr><td>" + r[0] + '</td><td class="n">' + money(r[1]) + "</td></tr>"; });
+    h += '<tr class="tot"><td>' + t("base") + '</td><td class="n">' + money(base) + "</td></tr></tbody></table>";
+    h += '<p class="verdict" style="margin-top:12px;font-weight:600;color:' + (base >= nisab && nisab ? "#1B5E20" : "var(--mu)") + '">' + verdict + "</p>";
+    $("#detail").innerHTML = h;
+
+    var lines = [t("waIntro")];
+    lines.push((lang === "ar" ? "الوعاء: " : "Base: ") + money(base) + " · " + (lang === "ar" ? "النصاب: " : "Nisab: ") + (nisab ? money(nisab) : "-"));
+    lines.push((lang === "ar" ? "الزكاة: " : "Zakat: ") + money(due));
+    lines.push(t("waAsk"));
+    $("#wa").href = "https://wa.me/201015023275?text=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === "ar" ? "rtl" : "ltr");
+    document.title = t("h1") + " | " + t("brand");
+    document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = t(el.dataset.t); });
+    $("#lang").textContent = (lang === "ar" ? "EN" : "عربي");
+    render();
+  }
+  $("#lang").addEventListener("click", function(){
+    lang = (lang === "ar" ? "en" : "ar");
+    localStorage.setItem("toollang", lang);
+    var u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u);
+    applyLang();
+  });
+  ["cash","goods","rec","liab","gold"].forEach(function(id){ $("#" + id).addEventListener("input", render); });
+  $("#hawl").addEventListener("change", render);
+  $("#pr").addEventListener("click", function(){ window.print(); });
+  applyLang();
+})();
+</script>
+</body>
+</html>
