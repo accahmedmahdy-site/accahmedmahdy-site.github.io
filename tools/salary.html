@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة المرتب والتأمينات | محاسب قانوني أحمد مهدي</title>
+<meta name="description" content="أداة مجانية تحسب صافي المرتب بعد التأمينات وضريبة كسب العمل وفق شرائح 2026، وتكلفة الموظف على صاحب العمل. تعمل داخل متصفحك.">
+<link rel="canonical" href="https://accahmedmahdy-site.github.io/tools/salary.html">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tools.css">
+<style>
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:6px 0 8px}
+.big{border:1px solid var(--ln);border-radius:var(--radius);padding:20px 22px;background:var(--paper)}
+.big.hero-b{border-color:var(--gold)}
+.big span{display:block;font-size:13px;color:var(--mu);font-weight:600}
+.big b{display:block;font-family:var(--serif);font-size:32px;color:var(--ink);line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums}
+.big b small{font-family:var(--sans);font-size:13px;color:var(--mu);font-weight:600}
+table.br{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+table.br th,table.br td{padding:9px 8px;border-bottom:1px solid var(--ln);text-align:start;font-variant-numeric:tabular-nums}
+table.br th{font-size:12.5px;color:var(--mu);font-weight:600;background:var(--paper2)}
+table.br td.n{text-align:end}
+table.br tr.on td{background:#FFF9EC}
+.legend{font-size:13px;color:var(--mu);margin-top:10px}
+@media print{.acts,.bar,footer{display:none}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="../"><img src="data:image/png;base64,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" alt="شعار محاسب قانوني أحمد مهدي"><span data-t="brand">محاسب قانوني أحمد مهدي</span></a>
+  <nav>
+    <a href="../" data-t="navHome">الرئيسية</a>
+    <a href="../#sv" data-t="navServices">الخدمات</a>
+    <a href="index.html" data-t="navTools">الأدوات</a>
+    <a class="cta" href="https://wa.me/201015023275" data-t="navWa">واتساب</a>
+    <button class="lang" id="lang" type="button">EN</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="eb" data-t="eb">أداة مجانية · تعمل داخل متصفحك</span>
+    <h1 data-t="h1">حاسبة المرتب والتأمينات</h1>
+    <div class="rule"></div>
+    <p data-t="lead">من المرتب الإجمالي إلى الصافي الذي يصله فعلاً، مع حصة التأمينات وضريبة كسب العمل وتكلفة الموظف على صاحب العمل، وفق شرائح 2026.</p>
+  </section>
+
+  <section class="block">
+    <h2 class="sec" data-t="secForm">بيانات المرتب</h2>
+    <p class="sub" data-t="subForm">لا تُرسل هذه الأرقام إلى أي جهة؛ الحساب كله داخل متصفحك.</p>
+    <div class="panel">
+      <div class="grid">
+        <label class="f"><span data-t="lGross">المرتب الإجمالي الشهري</span>
+          <input type="number" id="gross" inputmode="decimal" min="0" step="100" value="20000">
+          <span class="hint" data-t="hGross">بالجنيه، قبل أي خصم.</span>
+        </label>
+        <label class="f"><span data-t="lIns">أجر الاشتراك التأميني (اختياري)</span>
+          <input type="number" id="ins" inputmode="decimal" min="0" step="100" placeholder="">
+          <span class="hint" data-t="hIns">اتركه فارغًا ليُحسب من المرتب. الحدود في 2026: 2,700 إلى 16,700 جنيه شهريًا.</span>
+        </label>
+      </div>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="insured" checked><span><b data-t="cIns">مؤمن عليه في التأمينات الاجتماعية</b><small data-t="hCIns">حصة العامل 11% من أجر الاشتراك.</small></span></label>
+        <label class="chk"><input type="checkbox" id="martyrs" checked><span><b data-t="cMar">خصم صندوق الشهداء 0.05%</b><small data-t="hCMar">يُخصم من إجمالي المرتب شهريًا.</small></span></label>
+      </div>
+      <div class="acts">
+        <button class="btn ghost" id="pr" type="button" data-t="bPrint">طباعة</button>
+        <a class="btn wa" id="wa" href="https://wa.me/201015023275" target="_blank" rel="noopener" data-t="bWa">راجع نتيجتك مع المكتب</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec" data-t="secOut">النتيجة</h2>
+    <div class="res" id="res"></div>
+    <div id="detail"></div>
+    <div class="note"><b data-t="noteB">كيف تُحسب:</b> <span data-t="noteT">تُخصم حصة التأمينات من المرتب، ثم يُحسب الوعاء السنوي بعد استبعاد الإعفاء الشخصي 20,000 جنيه، وتُطبق شرائح قانون 7 لسنة 2024 المعدّل. النتيجة تقديرية لمرتب ثابت شهري، ولا تشمل البدلات المعفاة أو الحالات الخاصة.</span></div>
+  </section>
+
+  <section class="block notes">
+    <h2 data-t="srcH">الأرقام والمصادر</h2>
+    <ul>
+      <li data-t="s1">شرائح ضريبة كسب العمل (قانون 7 لسنة 2024): 0% حتى 40,000، ثم 10% حتى 55,000، ثم 15% حتى 70,000، ثم 20% حتى 200,000، ثم 22.5% حتى 400,000، ثم 25% حتى 1,200,000، ثم 27.5% على ما زاد. والإعفاء الشخصي 20,000 جنيه سنويًا.</li>
+      <li data-t="s2">التأمينات (قانون 148 لسنة 2019): حصة العامل 11% وحصة صاحب العمل 18.75% من أجر الاشتراك، بحد أدنى 2,700 وأقصى 16,700 جنيه شهريًا من 1 يناير 2026.</li>
+      <li data-t="s3">اشتراكات التأمينات التي يخصمها صاحب العمل تُستبعد من الوعاء الخاضع للضريبة.</li>
+      <li data-t="s4">صندوق الشهداء (قانون 4 لسنة 2021): 0.05% من إجمالي المرتب شهريًا.</li>
+      <li data-t="s5">آخر مراجعة للأرقام: ديسمبر 2026.</li>
+    </ul>
+    <h2 style="margin-top:26px" data-t="privH">الخصوصية</h2>
+    <p data-t="privT">لا يجمع هذا الموقع بيانات ولا يرسلها إلى أي خادم. كل ما تكتبه يبقى داخل متصفحك.</p>
+  </section>
+</main>
+
+<footer>
+  <span data-t="footL">© 2026 محاسب قانوني أحمد مهدي · الإسماعيلية، مصر</span>
+  <span><a href="../" data-t="footHome">الموقع</a> · <a href="https://wa.me/201015023275">01015023275</a></span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var T = {
+    ar:{
+      brand:"محاسب قانوني أحمد مهدي", navHome:"الرئيسية", navServices:"الخدمات", navTools:"الأدوات", navWa:"واتساب",
+      eb:"أداة مجانية · تعمل داخل متصفحك", h1:"حاسبة المرتب والتأمينات",
+      lead:"من المرتب الإجمالي إلى الصافي الذي يصله فعلاً، مع حصة التأمينات وضريبة كسب العمل وتكلفة الموظف على صاحب العمل، وفق شرائح 2026.",
+      secForm:"بيانات المرتب", subForm:"لا تُرسل هذه الأرقام إلى أي جهة؛ الحساب كله داخل متصفحك.",
+      lGross:"المرتب الإجمالي الشهري", hGross:"بالجنيه، قبل أي خصم.",
+      lIns:"أجر الاشتراك التأميني (اختياري)", hIns:"اتركه فارغًا ليُحسب من المرتب. الحدود في 2026: 2,700 إلى 16,700 جنيه شهريًا.",
+      cIns:"مؤمن عليه في التأمينات الاجتماعية", hCIns:"حصة العامل 11% من أجر الاشتراك.",
+      cMar:"خصم صندوق الشهداء 0.05%", hCMar:"يُخصم من إجمالي المرتب شهريًا.",
+      bPrint:"طباعة", bWa:"راجع نتيجتك مع المكتب",
+      secOut:"النتيجة",
+      noteB:"كيف تُحسب:", noteT:"تُخصم حصة التأمينات من المرتب، ثم يُحسب الوعاء السنوي بعد استبعاد الإعفاء الشخصي 20,000 جنيه، وتُطبق شرائح قانون 7 لسنة 2024 المعدّل. النتيجة تقديرية لمرتب ثابت شهري، ولا تشمل البدلات المعفاة أو الحالات الخاصة.",
+      srcH:"الأرقام والمصادر", privH:"الخصوصية",
+      s1:"شرائح ضريبة كسب العمل (قانون 7 لسنة 2024): 0% حتى 40,000، ثم 10% حتى 55,000، ثم 15% حتى 70,000، ثم 20% حتى 200,000، ثم 22.5% حتى 400,000، ثم 25% حتى 1,200,000، ثم 27.5% على ما زاد. والإعفاء الشخصي 20,000 جنيه سنويًا.",
+      s2:"التأمينات (قانون 148 لسنة 2019): حصة العامل 11% وحصة صاحب العمل 18.75% من أجر الاشتراك، بحد أدنى 2,700 وأقصى 16,700 جنيه شهريًا من 1 يناير 2026.",
+      s3:"اشتراكات التأمينات التي يخصمها صاحب العمل تُستبعد من الوعاء الخاضع للضريبة.",
+      s4:"صندوق الشهداء (قانون 4 لسنة 2021): 0.05% من إجمالي المرتب شهريًا.",
+      s5:"آخر مراجعة للأرقام: ديسمبر 2026.", privT:"لا يجمع هذا الموقع بيانات ولا يرسلها إلى أي خادم. كل ما تكتبه يبقى داخل متصفحك.",
+      footL:"© 2026 محاسب قانوني أحمد مهدي · الإسماعيلية، مصر", footHome:"الموقع",
+      net:"صافي المرتب شهريًا", gross:"الإجمالي", ee:"حصة التأمينات", tax:"ضريبة كسب العمل", er:"حصة صاحب العمل", cost:"التكلفة الشهرية على صاحب العمل",
+      perMonth:"شهريًا", perYear:"سنويًا", egp:"جنيه",
+      dAnnual:"الوعاء السنوي الخاضع", dRate:"متوسط سعر الضريبة", dAnnualTax:"الضريبة السنوية", dMar:"صندوق الشهداء",
+      bTable:"تفصيل الشرائح", bBracket:"الشريحة", bPart:"الجزء الخاضع", bRate:"السعر", bTax:"الضريبة",
+      bTotal:"الإجمالي", wEmpty:"اكتب المرتب الإجمالي لتظهر النتيجة.",
+      waIntro:"أهلاً أستاذ أحمد، حسبت مرتب على أداتكم:", waAsk:"عايز أراجع معاكم الحساب.",
+      none:"لا يوجد"
+    },
+    en:{
+      brand:"Ahmed Mahdy, Certified Accountant", navHome:"Home", navServices:"Services", navTools:"Tools", navWa:"WhatsApp",
+      eb:"Free tool · runs in your browser", h1:"Payroll and insurance calculator",
+      lead:"From gross salary to what the employee actually receives, with social insurance, payroll tax and the employer's cost, under the 2026 brackets.",
+      secForm:"Salary details", subForm:"Nothing here is sent anywhere; all of it is calculated inside your browser.",
+      lGross:"Gross monthly salary", hGross:"In EGP, before deductions.",
+      lIns:"Insurable wage (optional)", hIns:"Leave it empty to use the salary. 2026 limits: EGP 2,700 to 16,700 a month.",
+      cIns:"Covered by social insurance", hCIns:"Employee share is 11% of the insurable wage.",
+      cMar:"Martyrs Fund deduction 0.05%", hCMar:"Deducted from gross salary every month.",
+      bPrint:"Print", bWa:"Review this with the office",
+      secOut:"Result",
+      noteB:"How it is calculated:", noteT:"The insurance share is deducted, the annual base is taken after the EGP 20,000 personal exemption, and the Law 7 of 2024 brackets are applied. The result is an estimate for a fixed monthly salary and excludes exempt allowances and special cases.",
+      srcH:"Figures and sources", privH:"Privacy",
+      s1:"Payroll tax brackets (Law 7 of 2024): 0% up to 40,000, then 10% to 55,000, then 15% to 70,000, then 20% to 200,000, then 22.5% to 400,000, then 25% to 1,200,000, then 27.5% above that. The personal exemption is EGP 20,000 a year.",
+      s2:"Social insurance (Law 148 of 2019): 11% employee and 18.75% employer of the insurable wage, with a minimum of EGP 2,700 and a maximum of EGP 16,700 a month from 1 January 2026.",
+      s3:"The insurance contributions deducted by the employer are excluded from the taxable base.",
+      s4:"Martyrs Fund (Law 4 of 2021): 0.05% of gross salary each month.",
+      s5:"Figures last reviewed: December 2026.", privT:"This site collects nothing and sends nothing to a server. Everything you enter stays in your browser.",
+      footL:"© 2026 Ahmed Mahdy, Certified Accountant · Ismailia, Egypt", footHome:"Website",
+      net:"Net monthly salary", gross:"Gross", ee:"Insurance share", tax:"Payroll tax", er:"Employer share", cost:"Monthly cost to the employer",
+      perMonth:"per month", perYear:"per year", egp:"EGP",
+      dAnnual:"Annual taxable base", dRate:"Average tax rate", dAnnualTax:"Annual tax", dMar:"Martyrs Fund",
+      bTable:"Bracket breakdown", bBracket:"Bracket", bPart:"Taxed part", bRate:"Rate", bTax:"Tax",
+      bTotal:"Total", wEmpty:"Enter the gross salary to see the result.",
+      waIntro:"Hello Mr Ahmed, I calculated a salary with your tool:", waAsk:"I would like to review the calculation with you.",
+      none:"None"
+    }
+  };
+  var lang = (new URLSearchParams(location.search).get("lang") || localStorage.getItem("toollang") || "ar") === "en" ? "en" : "ar";
+  function t(k){ return (T[lang][k] !== undefined ? T[lang][k] : k); }
+  var $ = function(s){ return document.querySelector(s); };
+
+  var MIN = 2700, MAX = 16700, EE = 0.11, ER = 0.1875, EXEMPT = 20000, MAR = 0.0005;
+  var BR = [[40000,0],[55000,0.10],[70000,0.15],[200000,0.20],[400000,0.225],[1200000,0.25],[Infinity,0.275]];
+
+  function money(v){ return (Math.round(v * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 0 }); }
+  function money2(v){ return (Math.round(v * 100) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function num(el){ var v = parseFloat(String(el.value).replace(/[^\d.]/g, "")); return isFinite(v) && v > 0 ? v : 0; }
+
+  function calc(){
+    var gross = num($("#gross"));
+    var insured = $("#insured").checked, mar = $("#martyrs").checked;
+    var insRaw = num($("#ins")) || gross;
+    var insWage = insured ? Math.min(MAX, Math.max(MIN, insRaw)) : 0;
+    var ee = insWage * EE, er = insWage * ER, mf = mar ? gross * MAR : 0;
+    var annualGross = gross * 12, annualEE = ee * 12, annualMF = mf * 12;
+    var base = Math.max(0, annualGross - annualEE - annualMF - EXEMPT);
+    var tax = 0, lo = 0, rows = [];
+    for (var i = 0; i < BR.length; i++){
+      var hi = BR[i][0], rate = BR[i][1];
+      if (base <= lo) break;
+      var part = Math.min(base, hi) - lo;
+      if (part > 0){ tax += part * rate; rows.push({ lo: lo, hi: Math.min(base, hi), part: part, rate: rate, tax: part * rate }); }
+      lo = hi;
+      if (lo === Infinity) break;
+    }
+    var monthlyTax = tax / 12;
+    var net = gross - ee - mf - monthlyTax;
+    var cost = gross + er;
+    return { gross: gross, insWage: insWage, ee: ee, er: er, mf: mf, base: base, tax: tax, monthlyTax: monthlyTax, net: net, cost: cost, rows: rows, annualGross: annualGross, annualEE: annualEE };
+  }
+
+  function render(){
+    var r = calc(), out = $("#res"), det = $("#detail");
+    if (!r.gross){
+      out.innerHTML = '<p class="sub">' + t("wEmpty") + "</p>";
+      det.innerHTML = "";
+      $("#wa").href = "https://wa.me/201015023275";
+      return;
+    }
+    out.innerHTML =
+      '<div class="big hero-b"><span>' + t("net") + "</span><b>" + money(Math.round(r.net)) + " <small>" + t("egp") + "</small></b><span style=\'margin-top:6px\'>" + t("perMonth") + " · " + money(Math.round(r.net) * 12) + " " + t("perYear") + "</span></div>" +
+      '<div class="big"><span>' + t("ee") + "</span><b>" + money(r.ee) + " <small>" + t("egp") + "</small></b><span style=\'margin-top:6px\'>" + t("tax") + ": " + money(r.monthlyTax) + "</span></div>" +
+      '<div class="big"><span>' + t("er") + "</span><b>" + money(r.er) + " <small>" + t("egp") + "</small></b><span style=\'margin-top:6px\'>" + t("cost") + ": " + money(r.cost) + "</span></div>";
+
+    var rate = r.base > 0 ? (r.tax / r.base * 100) : 0;
+    var html = '<div class="res" style="margin-top:16px">' +
+      '<div class="big"><span>' + t("dAnnual") + "</span><b>" + money(r.base) + " <small>" + t("egp") + "</small></b></div>" +
+      '<div class="big"><span>' + t("dAnnualTax") + "</span><b>" + money(r.tax) + " <small>" + t("egp") + "</small></b></div>" +
+      '<div class="big"><span>' + t("dRate") + "</span><b>" + money2(rate) + " <small>%</small></b></div>" +
+      "</div>";
+    html += '<table class="br"><thead><tr><th>' + t("bBracket") + '</th><th class="n">' + t("bPart") + '</th><th class="n">' + t("bRate") + '</th><th class="n">' + t("bTax") + "</th></tr></thead><tbody>";
+    if (!r.rows.length){
+      html += '<tr><td colspan="4">' + t("none") + " (0%)</td></tr>";
+    } else {
+      r.rows.forEach(function(row){
+        var rng = (lang === "ar" ? money(row.lo) + " حتى " + (row.hi === Infinity ? "ما فوق" : money(row.hi)) : money(row.lo) + " – " + (row.hi === Infinity ? "and above" : money(row.hi)));
+        html += '<tr><td>' + rng + '</td><td class="n">' + money(row.part) + '</td><td class="n">' + (row.rate * 100).toFixed(1).replace(/\.0$/, "") + '%</td><td class="n">' + money(row.tax) + "</td></tr>";
+      });
+      html += '<tr class="on"><td><b>' + t("bTotal") + '</b></td><td class="n"></td><td class="n"></td><td class="n"><b>' + money(r.tax) + "</b></td></tr>";
+    }
+    html += "</tbody></table>";
+    html += '<p class="legend">' + t("gross") + ": " + money(r.gross) + " · " + t("dMar") + ": " + money2(r.mf) + " · " + (lang === "ar" ? "أجر الاشتراك" : "Insurable wage") + ": " + money(r.insWage) + "</p>";
+    det.innerHTML = html;
+
+    var lines = [t("waIntro")];
+    lines.push((lang === "ar" ? "المرتب الإجمالي: " : "Gross salary: ") + money(r.gross));
+    lines.push((lang === "ar" ? "الصافي: " : "Net: ") + money(r.net) + " · " + (lang === "ar" ? "الضريبة: " : "Tax: ") + money(r.monthlyTax) + " · " + (lang === "ar" ? "التأمينات: " : "Insurance: ") + money(r.ee));
+    lines.push((lang === "ar" ? "تكلفة صاحب العمل: " : "Employer cost: ") + money(r.cost));
+    lines.push(t("waAsk"));
+    $("#wa").href = "https://wa.me/201015023275?text=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === "ar" ? "rtl" : "ltr");
+    document.title = t("h1") + " | " + t("brand");
+    document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = t(el.dataset.t); });
+    $("#lang").textContent = (lang === "ar" ? "EN" : "عربي");
+    render();
+  }
+  $("#lang").addEventListener("click", function(){
+    lang = (lang === "ar" ? "en" : "ar");
+    localStorage.setItem("toollang", lang);
+    var u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u);
+    applyLang();
+  });
+  ["gross","ins"].forEach(function(id){ $("#" + id).addEventListener("input", render); });
+  ["insured","martyrs"].forEach(function(id){ $("#" + id).addEventListener("change", render); });
+  $("#pr").addEventListener("click", function(){ window.print(); });
+  applyLang();
+})();
+</script>
+</body>
+</html>
