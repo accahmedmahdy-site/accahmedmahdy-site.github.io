@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بحث المكتبة المحاسبية | محاسب قانوني أحمد مهدي</title>
+<meta name="description" content="ابحث في أكثر من 10,500 مادة محاسبية وضريبية: قوانين وقرارات، فتاوى، شيتات Excel، دراسات جدوى ونماذج. بحث فوري داخل متصفحك مع روابط مباشرة.">
+<link rel="canonical" href="https://accahmedmahdy-site.github.io/tools/library.html">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tools.css">
+<style>
+.search{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.search input[type=search]{flex:1;min-width:220px;font-family:var(--sans);font-size:16px;padding:14px 16px;border:1px solid var(--ln);border-radius:var(--radius);background:#fff}
+.search select{font-family:var(--sans);font-size:14px;padding:12px 10px;border:1px solid var(--ln);border-radius:var(--radius);background:#fff;color:var(--tx);max-width:210px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;max-height:132px;overflow:auto}
+.chip{font-size:13px;font-weight:600;border:1px solid var(--ln);background:#fff;color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer;font-family:var(--sans);white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:hover{border-color:var(--gold)}
+.chip b{font-weight:600;color:var(--mu);font-size:11.5px;margin-inline-start:4px}
+.chip[aria-pressed=true] b{color:#D9C79A}
+.count{color:var(--mu);font-size:13.5px;margin:16px 0 4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.count b{color:var(--ink)}
+ul.res{list-style:none;border-top:1px solid var(--ln)}
+ul.res li{display:grid;grid-template-columns:1fr auto;gap:8px 14px;padding:13px 0;border-bottom:1px solid var(--ln);align-items:start}
+ul.res .nm{font-weight:700;color:var(--ink);font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ul.res a.nm{text-decoration:none}
+ul.res a.nm:hover{color:var(--blue)}
+ul.res .meta{font-size:12px;color:var(--mu);display:flex;gap:8px;align-items:center;margin-top:4px;flex-wrap:wrap}
+ul.res .meta i{font-style:normal;background:var(--paper2);border-radius:99px;padding:1px 8px;font-weight:600;color:#6B5322;font-size:11px;white-space:nowrap}
+ul.res .meta i.of{background:#E9F3E9;color:#1B5E20}
+ul.res a.open{white-space:nowrap;font-size:13px;font-weight:700;color:var(--ink);border:1px solid var(--ln);border-radius:var(--radius);padding:7px 12px;align-self:center}
+ul.res a.open:hover{border-color:var(--gold);background:var(--paper)}
+.more{display:flex;justify-content:center;margin-top:20px}
+.empty{color:var(--mu);padding:24px 0}
+.loader{margin-top:14px}
+.track{height:4px;background:var(--paper2);border-radius:99px;overflow:hidden;margin-top:8px}
+.track i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.hintline{font-size:12.5px;color:var(--mu);margin-top:6px}
+@media(max-width:600px){ul.res li{grid-template-columns:1fr}ul.res a.open{justify-self:start}.search select{max-width:none;width:100%}
+ .chips{flex-wrap:nowrap;overflow-x:auto;max-height:none;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+ .chips::-webkit-scrollbar{height:4px}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="../"><img src="data:image/png;base64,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" alt="شعار محاسب قانوني أحمد مهدي"><span data-t="brand">محاسب قانوني أحمد مهدي</span></a>
+  <nav>
+    <a href="../" data-t="navHome">الرئيسية</a>
+    <a href="../#cr" data-t="navLib">المكتبة</a>
+    <a href="index.html" data-t="navTools">الأدوات</a>
+    <a class="cta" href="https://wa.me/201015023275" data-t="navWa">واتساب</a>
+    <button class="lang" id="lang" type="button">EN</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="eb" data-t="eb">أداة مجانية · البحث داخل متصفحك</span>
+    <h1 data-t="h1">بحث المكتبة المحاسبية</h1>
+    <div class="rule"></div>
+    <p data-t="lead">قوانين وقرارات، فتاوى ومبادئ قضائية، شيتات Excel، دراسات جدوى ونماذج. اكتب كلمة وافتح المادة مباشرة من مصدرها.</p>
+  </section>
+
+  <section class="block">
+    <div class="panel">
+      <div class="search">
+        <input type="search" id="q" placeholder="ابحث: القيمة المضافة، إهلاك، فتوى..." autocomplete="off" data-t-ph="phSearch">
+        <select id="kind"><option value="" data-t="allKinds">كل الأنواع</option></select>
+        <select id="sort">
+          <option value="rel" data-t="sRel">الأكثر صلة</option>
+          <option value="new" data-t="sNew">الأحدث</option>
+        </select>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="count" id="count"></div>
+      <div id="loadBox"></div>
+      <ul class="res" id="res"></ul>
+      <div class="more" id="moreBox"></div>
+      <div class="acts">
+        <a class="btn wa" id="wa" href="https://wa.me/201015023275" target="_blank" rel="noopener" data-t="bWa">اطلب مادة من المكتب</a>
+      </div>
+    </div>
+    <div class="note" style="margin-top:18px"><b data-t="noteB">ملاحظة:</b> <span data-t="noteT">الفهرس يُحمَّل مرة واحدة (نحو نصف ميجابايت مضغوط) ويبقى في المتصفح، والبحث بعده فوري وبدون إنترنت. لا يُرسل ما تكتبه إلى أي جهة.</span></div>
+  </section>
+
+  <section class="block notes">
+    <h2 data-t="privH">الخصوصية</h2>
+    <p data-t="privT">لا يجمع هذا الموقع بيانات ولا يرسلها إلى أي خادم. كل ما تكتبه يبقى داخل متصفحك.</p>
+  </section>
+</main>
+
+<footer>
+  <span data-t="footL">© 2026 محاسب قانوني أحمد مهدي · الإسماعيلية، مصر</span>
+  <span><a href="../" data-t="footHome">الموقع</a> · <a href="https://wa.me/201015023275">01015023275</a></span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var T = {
+    ar:{
+      brand:"محاسب قانوني أحمد مهدي", navHome:"الرئيسية", navLib:"المكتبة", navTools:"الأدوات", navWa:"واتساب",
+      eb:"أداة مجانية · البحث داخل متصفحك", h1:"بحث المكتبة المحاسبية",
+      lead:"قوانين وقرارات، فتاوى ومبادئ قضائية، شيتات Excel، دراسات جدوى ونماذج. اكتب كلمة وافتح المادة مباشرة من مصدرها.",
+      phSearch:"ابحث: القيمة المضافة، إهلاك، فتوى...", allKinds:"كل الأنواع", sRel:"الأكثر صلة", sNew:"الأحدث", all:"كل الأقسام",
+      bWa:"اطلب مادة من المكتب",
+      noteB:"ملاحظة:", noteT:"الفهرس يُحمَّل مرة واحدة (نحو نصف ميجابايت مضغوط) ويبقى في المتصفح، والبحث بعده فوري وبدون إنترنت. لا يُرسل ما تكتبه إلى أي جهة.",
+      privH:"الخصوصية", privT:"لا يجمع هذا الموقع بيانات ولا يرسلها إلى أي خادم. كل ما تكتبه يبقى داخل متصفحك.",
+      footL:"© 2026 محاسب قانوني أحمد مهدي · الإسماعيلية، مصر", footHome:"الموقع",
+      load:"تحميل المكتبة والبحث فيها", loading:"جارٍ تحميل الفهرس...", ready:"الفهرس جاهز، اكتب كلمة للبحث.", err:"تعذر تحميل الفهرس. تأكد من اتصال الإنترنت وحاول مرة أخرى.",
+      total:"مادة في المكتبة", results:"نتيجة", of:"من", showMore:"عرض المزيد", open:"فتح ←", official:"رسمي",
+      noRes:"لا توجد نتيجة مطابقة. جرّب كلمة أقصر أو قسمًا آخر.", allCats:"الكل", searching:"جارٍ البحث...",
+      hint:"التحميل مرة واحدة، وبعدها البحث يعمل بسرعة وبدون إنترنت.", size:"الحجم نحو 0.5 ميجابايت.",
+      waIntro:"أهلاً أستاذ أحمد، بدوّر على مادة في المكتبة:", waAsk:"ممكن تدلّوني عليها؟", cached:"محفوظ في المتصفح"
+    },
+    en:{
+      brand:"Ahmed Mahdy, Certified Accountant", navHome:"Home", navLib:"Library", navTools:"Tools", navWa:"WhatsApp",
+      eb:"Free tool · search in your browser", h1:"Accounting library search",
+      lead:"Laws and decrees, fatwas and court principles, Excel sheets, feasibility studies and forms. Type a word and open the item at its source.",
+      phSearch:"Search: VAT, depreciation, fatwa...", allKinds:"All types", sRel:"Most relevant", sNew:"Newest", all:"All sections",
+      bWa:"Ask the office for an item",
+      noteB:"Note:", noteT:"The index downloads once (about half a megabyte compressed) and stays in the browser; after that search is instant and works offline. Nothing you type is sent anywhere.",
+      privH:"Privacy", privT:"This site collects nothing and sends nothing to a server. Everything you type stays in your browser.",
+      footL:"© 2026 Ahmed Mahdy, Certified Accountant · Ismailia, Egypt", footHome:"Website",
+      load:"Load the library and search", loading:"Loading the index...", ready:"The index is ready. Type a word to search.", err:"Could not load the index. Check your connection and try again.",
+      total:"items in the library", results:"results", of:"of", showMore:"Show more", open:"Open →", official:"Official",
+      noRes:"No match. Try a shorter word or another section.", allCats:"All", searching:"Searching...",
+      hint:"Downloads once, then search is fast and works offline.", size:"About 0.5 MB.",
+      waIntro:"Hello Mr Ahmed, I am looking for an item in the library:", waAsk:"Could you point me to it?", cached:"Saved in your browser"
+    }
+  };
+  var lang = (new URLSearchParams(location.search).get("lang") || localStorage.getItem("toollang") || "ar") === "en" ? "en" : "ar";
+  function t(k){ return (T[lang][k] !== undefined ? T[lang][k] : k); }
+  var $ = function(s){ return document.querySelector(s); };
+
+  var DATA = null, CATS = [], KINDS = [], FOLDS = [], MANIFEST = null;
+  var curCat = "", curKind = "", curSort = "rel", q = "", page = 30, hits = [], busy = false;
+
+  function norm(s){
+    return String(s || "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase();
+  }
+
+  /* ---------- التحميل ---------- */
+  function loadManifest(){
+    fetch("assets/lib/manifest.json").then(function(r){ return r.json(); }).then(function(m){
+      MANIFEST = m;
+      renderChips();
+      $("#count").innerHTML = "<b>" + m.count.toLocaleString("en-US") + "</b> " + t("total");
+      $("#loadBox").innerHTML = '<div class="acts" style="margin-top:6px"><button class="btn" type="button" id="loadBtn">' + t("load") + '</button></div>' +
+        '<p class="hintline">' + t("hint") + " " + t("size") + "</p>";
+      $("#loadBtn").addEventListener("click", loadIndex);
+    }).catch(function(){
+      $("#count").textContent = t("err");
+    });
+  }
+
+  function loadIndex(){
+    if (DATA || busy) return;
+    busy = true;
+    $("#loadBox").innerHTML = '<div class="loader"><div style="font-size:13.5px;color:var(--mu)" id="prog">' + t("loading") + ' 0%</div><div class="track"><i id="bar"></i></div></div>';
+    var useGz = (typeof DecompressionStream !== "undefined");
+    var url = useGz ? "assets/lib/index.tsv.gz" : "assets/lib/index.tsv";
+    fetch(url).then(function(resp){
+      if (!resp.ok) throw new Error("http " + resp.status);
+      var total = +(resp.headers.get("content-length") || 0);
+      if (!resp.body || !resp.body.getReader){
+        return resp.arrayBuffer();
+      }
+      var reader = resp.body.getReader(), chunks = [], got = 0;
+      return (function pump(){
+        return reader.read().then(function(step){
+          if (step.done){
+            var all = new Uint8Array(got), off = 0;
+            chunks.forEach(function(c){ all.set(c, off); off += c.length; });
+            return all.buffer;
+          }
+          chunks.push(step.value); got += step.value.length;
+          if (total){ var pct = Math.min(99, Math.round(got / total * 100)); $("#prog").textContent = t("loading") + " " + pct + "%"; $("#bar").style.width = pct + "%"; }
+          return pump();
+        });
+      })();
+    }).then(function(buf){
+      if (!useGz) return new TextDecoder("utf-8").decode(buf);
+      var ds = new DecompressionStream("gzip");
+      var stream = new Blob([buf]).stream().pipeThrough(ds);
+      return new Response(stream).text();
+    }).then(function(text){
+      parse(text);
+      busy = false;
+      $("#loadBox").innerHTML = '<p class="hintline">' + t("ready") + "</p>";
+      runSearch();
+    }).catch(function(e){
+      busy = false;
+      $("#loadBox").innerHTML = '<p class="msg" style="color:#8E1B1B;font-size:14px">' + t("err") + '</p><div class="acts"><button class="btn ghost" type="button" id="retry">' + t("load") + "</button></div>";
+      var r = $("#retry"); if (r) r.addEventListener("click", loadIndex);
+    });
+  }
+
+  function parse(text){
+    var lines = text.split("\n");
+    var head = lines[0].split("\t");
+    var parts = head.slice(1).join("\t").split("\x01");
+    CATS = parts[0] ? parts[0].split("\x02") : [];
+    KINDS = parts[1] ? parts[1].split("\x02") : [];
+    FOLDS = parts[2] ? parts[2].split("\x02") : [];
+    var out = [];
+    for (var i = 1; i < lines.length; i++){
+      var line = lines[i];
+      if (!line) continue;
+      var c = line.split("\t");
+      if (c.length < 7) continue;
+      var o = { n: c[0], c: +c[1], k: +c[2], f: +c[3], d: c[4], o: c[5] === "1", u: c[6] };
+      o.s = norm(o.n + " " + (CATS[o.c] || "") + " " + (KINDS[o.k] || "") + " " + (FOLDS[o.f] || ""));
+      out.push(o);
+    }
+    DATA = out;
+    renderKinds();
+    renderChips();
+  }
+
+  /* ---------- الواجهة ---------- */
+  function renderChips(){
+    var box = $("#chips");
+    if (!MANIFEST) return;
+    var list = MANIFEST.categories;
+    var h = '<button class="chip" type="button" data-c="" aria-pressed="' + (curCat === "" ? "true" : "false") + '">' + t("allCats") + "<b>" + MANIFEST.count.toLocaleString("en-US") + "</b></button>";
+    list.forEach(function(c){
+      h += '<button class="chip" type="button" data-c="' + c.name.replace(/"/g, "&quot;") + '" aria-pressed="' + (curCat === c.name ? "true" : "false") + '">' + c.name + "<b>" + c.count.toLocaleString("en-US") + "</b></button>";
+    });
+    box.innerHTML = h;
+    box.querySelectorAll(".chip").forEach(function(b){
+      b.addEventListener("click", function(){
+        curCat = b.dataset.c; page = 30;
+        if (!DATA){ loadIndex(); renderChips(); return; }
+        runSearch();
+      });
+    });
+  }
+
+  function renderKinds(){
+    var sel = $("#kind"), cur = sel.value;
+    var counts = {};
+    DATA.forEach(function(o){ counts[o.k] = (counts[o.k] || 0) + 1; });
+    var idx = Object.keys(counts).sort(function(a, b){ return counts[b] - counts[a]; });
+    var h = '<option value="">' + t("allKinds") + "</option>";
+    idx.forEach(function(k){ if (counts[k] >= 5) h += '<option value="' + k + '">' + KINDS[k] + " (" + counts[k] + ")</option>"; });
+    sel.innerHTML = h;
+    sel.value = cur;
+  }
+
+  function runSearch(){
+    if (!DATA){ return; }
+    var words = norm(q).split(/\s+/).filter(Boolean);
+    var list = DATA.filter(function(o){
+      if (curCat && CATS[o.c] !== curCat) return false;
+      if (curKind && String(o.k) !== curKind) return false;
+      if (!words.length) return true;
+      return words.every(function(w){ return o.s.indexOf(w) > -1; });
+    });
+    if (words.length && curSort === "rel"){
+      list = list.map(function(o){
+        var score = 0;
+        var nm = norm(o.n);
+        words.forEach(function(w){ if (nm.indexOf(w) === 0) score += 4; else if (nm.indexOf(w) > -1) score += 3; else score += 1; });
+        if (o.o) score += 1;
+        return { o: o, s: score };
+      }).sort(function(a, b){ return b.s - a.s || (b.o.d > a.o.d ? 1 : -1); }).map(function(x){ return x.o; });
+    } else {
+      list = list.slice().sort(function(a, b){ return a.d < b.d ? 1 : (a.d > b.d ? -1 : 0); });
+    }
+    hits = list;
+    page = 30;
+    render();
+  }
+
+  function rowHTML(o){
+    var meta = '<i>' + (CATS[o.c] || "") + "</i><span>" + (KINDS[o.k] || "") + "</span>";
+    if (o.f !== undefined && FOLDS[o.f]) meta += "<span>· " + FOLDS[o.f] + "</span>";
+    if (o.d) meta += "<span>· " + o.d + "</span>";
+    if (o.o) meta += '<i class="of">' + t("official") + "</i>";
+    return '<div><a class="nm" href="' + o.u + '" target="_blank" rel="noopener">' + o.n + '</a><div class="meta">' + meta + "</div></div>" +
+      '<a class="open" href="' + o.u + '" target="_blank" rel="noopener">' + t("open") + "</a>";
+  }
+
+  function render(){
+    var ul = $("#res"), cnt = $("#count"), more = $("#moreBox");
+    if (!DATA){
+      ul.innerHTML = "";
+      more.innerHTML = "";
+      return;
+    }
+    var lb = $("#loadBox");
+    if (lb && lb.querySelector('.hintline') && hits.length) lb.innerHTML = "";
+    var shown = hits.slice(0, page);
+    cnt.innerHTML = "<b>" + hits.length.toLocaleString("en-US") + "</b> " + t("results") +
+      (q ? ' <span style="color:var(--mu)">· "' + q + '"</span>' : "");
+    if (!hits.length){ ul.innerHTML = '<li class="empty">' + t("noRes") + "</li>"; more.innerHTML = ""; }
+    else {
+      ul.innerHTML = shown.map(function(o){ return "<li>" + rowHTML(o) + "</li>"; }).join("");
+      more.innerHTML = hits.length > page ? '<button class="btn ghost" type="button" id="more">' + t("showMore") + " (" + (hits.length - page) + ")</button>" : "";
+      var mb = $("#more"); if (mb) mb.addEventListener("click", function(){ page += 30; render(); });
+    }
+    var lines = [t("waIntro")];
+    if (q) lines.push(q);
+    if (curCat) lines.push((lang === "ar" ? "القسم: " : "Section: ") + curCat);
+    lines.push(t("waAsk"));
+    $("#wa").href = "https://wa.me/201015023275?text=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === "ar" ? "rtl" : "ltr");
+    document.title = t("h1") + " | " + t("brand");
+    document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = t(el.dataset.t); });
+    document.querySelectorAll("[data-t-ph]").forEach(function(el){ el.placeholder = t(el.dataset.tPh); });
+    $("#lang").textContent = (lang === "ar" ? "EN" : "عربي");
+    renderChips();
+    if (DATA){ renderKinds(); render(); }
+    else if (MANIFEST){ $("#count").innerHTML = "<b>" + MANIFEST.count.toLocaleString("en-US") + "</b> " + t("total"); }
+  }
+  $("#lang").addEventListener("click", function(){
+    lang = (lang === "ar" ? "en" : "ar");
+    localStorage.setItem("toollang", lang);
+    var u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u);
+    applyLang();
+  });
+
+  var timer = null;
+  $("#q").addEventListener("input", function(){
+    q = $("#q").value;
+    if (!DATA){ loadIndex(); return; }
+    clearTimeout(timer);
+    timer = setTimeout(function(){ page = 30; runSearch(); }, 120);
+  });
+  $("#kind").addEventListener("change", function(){ curKind = $("#kind").value; page = 30; runSearch(); });
+  $("#sort").addEventListener("change", function(){ curSort = $("#sort").value; page = 30; runSearch(); });
+
+  applyLang();
+  loadManifest();
+})();
+</script>
+</body>
+</html>
