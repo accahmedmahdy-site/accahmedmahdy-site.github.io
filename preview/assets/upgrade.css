@@ -562,3 +562,13 @@ html body .whc h3{font-size:20px!important;margin-bottom:8px!important}
 #sv .u-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.16,1,.3,1)}
 #sv .cd:hover .u-thumb img{transform:scale(1.05)}
 #sv .cd .nm{color:#ffffff40}
+
+/* english nav + headline fit on desktop */
+#h1,h1,h2,h3{hyphens:none;-webkit-hyphens:none}
+@media (max-width:1600px){
+  nav{padding-inline:2.2vw}
+  nav .nl{gap:10px;font-size:12px}
+  nav .logo{font-size:14px;gap:8px}
+  nav .logo i{width:32px;height:32px}
+  nav .bt{padding:9px 15px;font-size:13px}
+}
