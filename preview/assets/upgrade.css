@@ -551,3 +551,14 @@ html body .whc h3{font-size:20px!important;margin-bottom:8px!important}
 #bk .gr>.bkc{flex:0 1 calc((100% - 44px)/3);min-width:min(290px,100%)}
 @media (max-width:900px){#bk .gr>.bkc{flex:0 1 calc((100% - 22px)/2)}}
 @media (max-width:640px){#bk .gr>.bkc{flex:1 1 100%}}
+
+/* ---------- brand imagery: hero + service cards ---------- */
+.u-hero{position:absolute;inset:0;z-index:0;overflow:hidden;background:#0b2233}
+.u-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block;transform:scale(1.04);animation:uKen 26s ease-out both}
+@keyframes uKen{to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.u-hero img{animation:none;transform:none}}
+@media (max-width:860px){.u-hero img{object-position:50% 45%}}
+#sv .u-thumb{margin:calc(-1 * clamp(24px,2.4vw,36px)) calc(-1 * clamp(24px,2.4vw,36px)) 24px;aspect-ratio:16/10;overflow:hidden;background:#0b2233}
+#sv .u-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+#sv .cd:hover .u-thumb img{transform:scale(1.05)}
+#sv .cd .nm{color:#ffffff40}
