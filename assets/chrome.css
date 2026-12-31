@@ -167,3 +167,10 @@ html,body{overflow-x:hidden}
  #nv.site-header .nl a{padding:7px 8px;font-size:14px}
  #nv.site-header .brand-tx strong{font-size:16px}
 }
+
+/* footer: one link per line */
+footer.site-ft ul{display:grid!important;grid-auto-flow:row!important;gap:8px!important;padding-inline-start:0!important}
+footer.site-ft ul li{display:block!important;margin:0!important}
+footer.site-ft ul li a{display:block!important;line-height:1.8!important}
+footer.site-ft .ft-g>div{min-width:0}
+@media(max-width:640px){footer.site-ft .ft-g{grid-template-columns:1fr!important;gap:26px!important}}
