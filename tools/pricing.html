@@ -23,6 +23,10 @@ table.zk tr.tot td{font-weight:700;border-top:1px solid var(--gold)}
 textarea.ta{width:100%;min-height:130px;padding:10px;border:1px solid var(--ln);border-radius:8px;font-family:inherit;font-size:14.5px;line-height:1.8}
 @media print{.acts,.bar,footer,.topbar{display:none}}
 </style>
+<style>.dlbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--paper,#fffdf8);border:1px solid var(--ln,#e6ddc9);border-inline-start:4px solid var(--gold,#B08A3E);border-radius:12px;padding:14px 18px;margin:18px 0 4px}
+.dlbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold,#B08A3E);color:#1a1206;font-weight:700;text-decoration:none;border-radius:10px;padding:11px 20px;font-size:15px}
+.dlbar small{color:var(--mu,#6b7a84);font-size:13px;line-height:1.7}
+</style>
 </head>
 <body>
 
@@ -37,6 +41,11 @@ textarea.ta{width:100%;min-height:130px;padding:10px;border:1px solid var(--ln);
     <div class="rule"></div>
     <p>طلّع سعر البيع من التكلفة والهامش، وشوف الربح الفعلي بعد الخصم.</p>
   </section>
+  <div class="dlbar">
+    <a class="dlbtn" href="downloads/pricing.html" download>تحميل الأداة (نسخة أوفلاين)</a>
+    <small>ملف HTML واحد يفتح على جهازك بالدبل كليك ويشتغل بدون إنترنت، بدون أي بيانات تطلع من جهازك.</small>
+  </div>
+
   <section class="block">
     <div class="panel"><div class="grid"><label class="f"><span>التكلفة</span><input type="number" id="cost" step="100" value="0"></label><label class="f"><span>هامش الربح المطلوب % (على سعر البيع)</span><input type="number" id="mk" step="1" value="0"></label><label class="f"><span>الخصم الممنوح للعميل %</span><input type="number" id="disc" step="1" value="0"></label></div></div>
   </section>
