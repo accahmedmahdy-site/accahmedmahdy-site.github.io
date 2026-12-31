@@ -1,0 +1,169 @@
+/* هيدر وفوتر ومسار صفحات — نفس نظام موقع المرجع، بهوية المكتب */
+:root{--wrap:1240px}
+.wrap{width:min(var(--wrap),100% - 48px);margin-inline:auto}
+
+/* الشريط العلوي */
+.topbar{background:var(--ink);color:#B9C6CF;font-size:13.5px;border-bottom:1px solid #ffffff14}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:40px;gap:18px;flex-wrap:wrap}
+.tb-g{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.tb-g a{color:#E6EDF2}
+.tb-g a:hover{color:var(--gold-soft)}
+.tb-sep{width:1px;height:14px;background:#ffffff26}
+.tb-lang{display:flex;align-items:center;gap:10px}
+.tb-lang a{color:#9FB0BB}
+.tb-lang a.on{color:var(--gold-soft);font-weight:700}
+
+/* الهيدر */
+#nv.site-header{position:sticky;top:0;inset-inline:auto;z-index:900;display:block;background:#fff;color:var(--ink);border-bottom:1px solid var(--ln);padding:0;transition:none}
+#nv.site-header .hdr-in{display:flex;align-items:center;justify-content:space-between;gap:26px;min-height:88px}
+#nv.site-header .brand{display:flex;align-items:center;gap:14px;flex:none}
+#nv.site-header .brand-logo{height:54px;width:auto;display:block}
+#nv.site-header .brand-tx{display:flex;flex-direction:column;line-height:1.35;padding-inline-start:14px;border-inline-start:1px solid var(--ln)}
+#nv.site-header .brand-tx strong{font-family:var(--font-serif);font-size:18px;font-weight:700;color:var(--ink)}
+#nv.site-header .brand-tx span{font-size:12.5px;font-weight:500;color:var(--gold)}
+#nv.site-header .nl{display:flex;align-items:center;gap:2px;font-size:15.5px;font-weight:500;margin-inline-start:auto}
+#nv.site-header .nl a{padding:8px 13px;color:var(--tx);border-radius:4px}
+#nv.site-header .nl a:hover{color:var(--gold)}
+#nv.site-header .nl a:after{display:none}
+#nv.site-header .nr{display:flex;align-items:center;gap:10px;flex:none}
+#nv.site-header .find{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid var(--ln);border-radius:var(--radius);color:var(--mu);font-size:14px;font-weight:500}
+#nv.site-header .find:hover{border-color:var(--gold);color:var(--ink)}
+#nv.site-header .find svg{width:18px;height:18px}
+#nv.site-header .bt.bo{background:var(--ink);border:1px solid var(--ink);color:#fff;min-height:44px;padding:0 20px;border-radius:var(--radius);font-weight:600;font-size:14.5px}
+#nv.site-header .bt.bo:hover{background:var(--gold);border-color:var(--gold);color:#1a1206}
+#nv.site-header .lg{display:none}
+#nv.site-header .mnu{display:none;width:44px;height:44px;border:1px solid var(--ln);border-radius:var(--radius);color:var(--ink);background:#fff}
+
+/* هيرو الصفحات الداخلية */
+.ph{position:relative;background:var(--ink);color:#fff;padding:52px 0 76px;overflow:hidden}
+.ph .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.30}
+.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0A1C26ee,#0A1C26aa)}
+.ph .wrap{position:relative;z-index:2}
+.crumbs{display:flex;gap:10px;align-items:center;font-size:13.5px;color:#A9B8C2;margin-bottom:22px;flex-wrap:wrap}
+.crumbs a{color:#A9B8C2}
+.crumbs a:hover{color:var(--gold-soft)}
+.crumbs .cur{color:var(--gold-soft)}
+.ph h1{font-size:clamp(30px,3.6vw,46px);line-height:1.35;margin:0 0 14px;color:#fff;max-width:900px}
+.ph p{color:#C6D2DA;font-size:17px;line-height:1.85;max-width:780px;margin:0}
+
+/* الفوتر */
+footer.site-ft{display:block;background:var(--ink);color:#9FB0BB;font-size:14.5px;padding:64px 0 0;border-top:3px solid var(--gold)}
+footer.site-ft .ft-g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:44px}
+footer.site-ft h4{color:#fff;font-size:15px;font-weight:600;margin-bottom:14px}
+footer.site-ft a{color:#C6D2DA}
+footer.site-ft a:hover{color:var(--gold-soft)}
+footer.site-ft ul{list-style:none;display:grid;gap:9px}
+footer.site-ft .ft-bot{border-top:1px solid #ffffff1f;padding:18px 0 26px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:#8FA1AC}
+
+@media(max-width:1100px){
+ #nv.site-header .nl{display:none}
+ #nv.site-header .mnu{display:grid;place-items:center}
+ #nv.site-header .find span{display:none}
+}
+@media(max-width:720px){
+ .topbar .wrap{justify-content:center;gap:10px;padding:6px 0}
+ .tb-hide{display:none}
+ #nv.site-header .hdr-in{min-height:72px;gap:12px}
+ #nv.site-header .brand-logo{height:42px}
+ #nv.site-header .brand-tx strong{font-size:15.5px}
+ #nv.site-header .brand-tx span{display:none}
+ #nv.site-header .bt.bo{padding:0 14px;font-size:13.5px;min-height:40px}
+ .ph{padding:34px 0 52px}
+ .ph h1{font-size:28px}
+ .ph p{font-size:15.5px}
+ footer.site-ft .ft-g{grid-template-columns:1fr;gap:26px}
+}
+
+/* تثبيت الموبايل */
+@media(max-width:720px){
+ .tb-hide-s{display:none}
+ #nv.site-header .hdr-in{flex-wrap:nowrap;gap:8px}
+ #nv.site-header .brand{min-width:0;gap:8px;flex:1 1 auto}
+ #nv.site-header .brand-logo{height:40px;width:auto;flex:none}
+ #nv.site-header .brand-tx{min-width:0;padding-inline-start:8px}
+ #nv.site-header .brand-tx strong{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+ #nv.site-header .find{display:none}
+ #nv.site-header .nr{flex:none}
+ #nv.site-header .bt.bo{white-space:nowrap}
+}
+
+/* أولوية الهيدر الأبيض فوق قواعد الموقع القديمة */
+#nv.site-header{background:#fff!important;color:var(--ink)!important;border-bottom:1px solid var(--ln)!important}
+#nv.site-header .nl a{color:var(--tx)!important}
+#nv.site-header .nl a:hover{color:var(--gold)!important}
+#nv.site-header .brand-tx strong{color:var(--ink)!important}
+#nv.site-header .mnu{background:#fff!important;border:1px solid var(--ln)!important}
+#nv.site-header .mnu i,#nv.site-header .mnu i::after,#nv.site-header .mnu i::before{background:var(--ink)!important}
+.mnup{display:none}
+.mnup.on{display:flex}
+
+/* تصحيحات الهيدر */
+.tb-g{gap:16px}
+.tb-g a{white-space:nowrap}
+.tb-lang{margin-inline-start:2px;padding-inline-start:14px;border-inline-start:1px solid #ffffff2e}
+#nv.site-header .bt.bo{background:var(--ink)!important;color:#fff!important;border:1px solid var(--ink)!important;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:var(--radius);font-weight:600;font-size:14.5px}
+#nv.site-header .bt.bo:hover{background:var(--gold)!important;border-color:var(--gold)!important;color:#1a1206!important}
+#nv.site-header .find{display:inline-flex;align-items:center;gap:9px;height:44px;min-width:230px;padding:0 15px;border:1px solid var(--ln)!important;border-radius:8px;background:#FAFBFC;color:#7B8C97!important;font-size:14px;font-weight:500}
+#nv.site-header .find svg{width:17px;height:17px;flex:none;opacity:.75}
+#nv.site-header .find:hover{border-color:var(--gold)!important;color:var(--ink)!important;background:#fff}
+@media(max-width:1100px){#nv.site-header .find{min-width:0}}
+/* منع تعارض قواعد nav القديمة */
+.crumbs{position:static!important;display:flex!important;background:none!important;box-shadow:none!important;min-height:0!important;height:auto!important;padding:0!important;z-index:auto!important}
+#nv.site-header .nl a{white-space:nowrap}
+@media(max-width:1330px){#nv.site-header .hdr-in{gap:14px}#nv.site-header .nl a{padding:8px 9px;font-size:14.5px}#nv.site-header .find{min-width:180px}}
+/* ضبط نهائي للهيدر */
+@media(min-width:1101px){
+ #nv.site-header .find{min-width:190px}
+ #nv.site-header .nl a{padding:8px 11px}
+ #nv.site-header .bt.bo{padding:0 17px;font-size:14px}
+ #nv.site-header .hdr-in{gap:18px}
+}
+@media(max-width:720px){
+ #nv.site-header .find{display:none!important}
+ #nv.site-header .hdr-in{gap:8px;flex-wrap:nowrap}
+ #nv.site-header .brand{flex:1 1 auto;min-width:0;overflow:hidden}
+ #nv.site-header .bt.bo{padding:0 12px;font-size:13px;min-height:38px}
+}
+@media(max-width:1360px) and (min-width:721px){
+ #nv.site-header .brand-tx strong{font-size:16px}
+ #nv.site-header .nl a{padding:8px 8px;font-size:14.5px}
+ #nv.site-header .find{min-width:160px}
+ #nv.site-header .bt.bo{padding:0 14px;font-size:13.5px}
+ #nv.site-header .hdr-in{gap:12px}
+}
+@media(max-width:720px){#nv.site-header .lang{display:none!important}}
+/* قائمة الموبايل وأيقونة الهمبرجر — مستقلة عن site.css */
+#nv.site-header .mnu i{display:block;width:20px;height:2px;border-radius:2px;position:relative;background:var(--ink)}
+#nv.site-header .mnu i::before,#nv.site-header .mnu i::after{content:"";position:absolute;inset-inline-start:0;width:20px;height:2px;border-radius:2px;background:var(--ink)}
+#nv.site-header .mnu i::before{top:-6px}
+#nv.site-header .mnu i::after{top:6px}
+.mnup{position:fixed;top:0;inset-inline:0;z-index:130;background:var(--ink);color:#fff;padding:84px 20px 26px;display:none;flex-direction:column;max-height:100vh;overflow:auto}
+.mnup.on{display:flex!important}
+.mnup a{display:flex;align-items:center;min-height:54px;padding:0 4px;border-bottom:1px solid #ffffff1f;font-size:17px;color:#fff;text-decoration:none}
+.mnup a.cta{margin-top:18px;border:0;background:var(--gold);color:#1a1206!important;border-radius:10px;justify-content:center;font-weight:700}
+.mnup .x{position:absolute;top:18px;inset-inline-end:20px;width:46px;height:46px;border-radius:10px;border:1px solid #ffffff66;background:#ffffff14;color:#fff;font-size:22px;cursor:pointer}
+.mnup{z-index:1000!important;background:var(--ink)!important}
+.mnup a{color:#fff!important}
+/* هيرو صفحات الأدوات بعرض الشاشة الكامل */
+main > .ph{margin-inline:calc(50% - 50vw);max-width:none!important;width:auto;padding:52px 0 76px}
+main > .ph > .wrap{max-width:1080px;margin-inline:auto;padding:0 5vw;width:auto}
+/* اسم المكتب كامل على الموبايل */
+@media(max-width:720px){
+ #nv.site-header .brand-tx strong{font-size:12.5px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.3;display:block}
+ #nv.site-header .brand{gap:6px;min-width:0}
+ #nv.site-header .brand-tx{padding-inline-start:6px}
+ #nv.site-header .bt.bo{padding:0 10px!important;font-size:12.5px!important}
+}
+/* منع أي تمرير أفقي من الهيرو العريض */
+html,body{overflow-x:hidden}
+@media(max-width:1500px){
+ #nv.site-header .nl a{padding:8px 9px;font-size:14.5px}
+ #nv.site-header .find{min-width:170px}
+ #nv.site-header .hdr-in{gap:14px}
+ #nv.site-header .bt.bo{padding:0 15px;font-size:14px}
+}
+@media(max-width:1400px){
+ #nv.site-header .find{display:none!important}
+ #nv.site-header .nl a{padding:7px 8px;font-size:14px}
+ #nv.site-header .brand-tx strong{font-size:16px}
+}
