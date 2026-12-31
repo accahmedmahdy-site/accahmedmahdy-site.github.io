@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/tools.css">
+<link rel="stylesheet" href="../assets/chrome.css?v=2">
 <style>
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px}
 .cards .card{display:block;max-width:520px;background:var(--paper);border:1px solid var(--ln);border-radius:var(--radius);padding:30px 28px;position:relative;transition:border-color .3s}
@@ -22,79 +23,194 @@
 </head>
 <body>
 
-<header class="bar">
-  <a class="brand" href="../"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAAB1BAMAAABe/wX9AAAAMFBMVEXZqTrZqTrZqTrZqTrZqTrZqToAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABuWBUJAAAABnRSTlMAM2aZzP8u5ZmoAAAKK0lEQVR42tWaXW/b1hmAn0NqW7ol1iElYyi6WJTsAAXaxJTs3hRDY9nO9dBk+ZW76MWA3sxfyLCr2RaTFtiG2iLdtE2ASuSRU6RGZ/LsgtRnJErpbjZeySLPo/e85/2m4f/8kvMfEQs8YlVBOCeR+m9ZRsMqKlQVouQ0n1aY81Mbjn/mg1klOa19FOfS8lmlerinAGxIwlCsbp4FP5O15h4HAoTGhQj0WdiwWrPVkYeq7AWsmsZDTAkBiHq4X67/HNbayr7CVnWQNdABlBz03mzYbFZ55QDMpnKSJ1UXNCB8G71Xdt6WZd4/RezSRbkrz4EEkM+2XfT+mnw7lmjuKwrqnh0fBycWERGwZJxVbZLD7bdjrXUUq9IvtrRSwtUHKOBEl6NVl/iZ+zYs865HyQqbng8YdAUBQOw/ux3AWVm+hSfvSsrLj2W6ZPmxLPyx/9suwsH8dHG5yteK6H6L1GPca4XO7iQewpHxl86iLLF+BHHQSVGGbFFNRu6aLme1RVnlLiU4zvy4lATIEZ+2rKdSf+EsxhL3PdHYGvzpdEFGw7v14/IOndpiLLOD2SkN1joeMJRLHwcrT6R+5izE2jpC1y77x27GCjG6x4ieo+jWF2GZMct3A7+/uhqC0GMxsHVz2dFfygVYtZa4Vz651d+i64HQY0/ER59c0Hbns8Tdnlg6pB/yjFiBrSeeiTeJzfkss11e+ebWUMoQYIKVfPs7eDbfke5I8cgYPvZAAne2Jn+QXYyteXKJu8p5cm+ganNJwZipphpbFk5izGMZYaHeGS61u0xjEe8pvpBzWLanjfowcbkejJtXeoVaETpzWPdUfFBkfIsT5jU4ASufJZbYXDocShnCG+aV/UxTv8pnmb5YWhv+6bYARDLFkas2gcxlWYFR3B/eXVIAVjRFLkcRObmsFZV8UxneTQWSU9SV9E5I8uVaon48XFnNPGma6v9ubGkzj2VoXm2pYawO+tuZorBtm4tclhLfi9HoM1suIkHg5LCswNgZHlrV79vJNOu6bKNlDquo4qNguEWPmeYFZ95mLqtC6VYwcYqzWL3dYiJy6kJNfWnAsttz6uMul7PlElrcfDo0+ow61VQhiQ16eSz9bWXC6EFOr3dFeDp+wBMsxcnpoIju5rcc+ottlMxhmUtvbHGqCwHUzDwfspQQ7mCLGUsUZ7BihXZmsrTSu8GEReS0ObHSs21CduKTPqveIte8oJ2bOySWn+lAVII3WMbO5DHo2bpXQ30O/BprwNqwXTA25EL1veSyH3Eyvx49RuFgwUZte0bPOKF7zrtqwiKQepCsAdMZXaPz4mpyMay6JuWqQosGiMX6DrHZHE1mMLLScEkCs29QdnVe/2hWMobjDTWiAEStBuf0y9TSNkUvXy4t0lwsVtQYS5R2GhLtGW56RMY2rM6RKz5opPIloydl2TUJEFNCC5BsAIYTkBcLCffGkhlQZ1NIIBLSFy7Hyw6kWnOC8YMsTJ8wuH/K2gLLsrDQkR9Fd9YDU3aCOyBT4e3cPfaVZF6DZUtLKpTFiY4UCDdWD5JDgPJy+pQTaG9wrN1gOssWaw7ab2uFqOp2dkphQX41EL9dg00ClY0xqqxMsLrpxuxqd+nc7287U0mNoJl4a50sobUMB7GZThjs1EULEz5k2VVQyQFv+Imjn3/0lah0lAS6LY6lRKzZkRJVC9D+OMuyqzI6j1Th5qgBpixT6m3tiXMVOKBPQe/vSLBtQPs6itQIy7JrRRUeK6A6knis7HBthOyApAt0FJDs70ggjCJ/7BwtuyqK7eMsEVb20t5WrHtIwLjn4YJugSLx3OQojQN7VbSKxmzCsi0nikK/HxOMJUBUdJBGCJ0KBbEy7l3AWdz3e92esC9j29LtvcwaGgdAKQT0CYSi1nYA6xITaCFqvWiMMJbuCpT08SCE8nXfN7KdJ0ICvVtUIQmIDxqDZ0u3AoR7NBYnOvv+SO0iwahcZCFLZkZ2fYhMja9XTGM10KhPpjtjPMxGEox4LYvoPojBAu2Rqh/TAcM9E2AEOfErcaDuVwIx4u0aICAN2kHm1Bs1P5qsDt6IhSC96HTTHRq9AOi0DweBQRughRFNFsWTLAPzFko4tYlEo096Emv43XFoBXArt76/kHaIXwk/G1QYZNZkNLEc4I6jYyBaUpg6lxVIxyOxosFTp+fZsYuAAFhzZarHiw1EMNHsTiqsfiqq//jpx/4XP75gN7xCONELXitKH6tfXrz/T8wbm+++ttu5culXMebmdm+QTmsYxTqU0rxobsde2m6ZGrUypxet+kBppZ9Sy2loLzfTUquRHLgBCqz1vZPLJH9WK9y/EIdes9MfBEHxMCGby8H+5ZISFjgntJeDfLmMWKH3u0cWYEjMYgKhgiS1JFVb7aJ7EAdQmcOqhSWATg/ETpPq3sFyQ2Jsnae3z0uuBwIOQNyeM1NwAsMBOARUwF2lOm1FKc5yVxJcD0cXrTl1TjHo1FPbFpXTlhAS7YM7yCVO682afQbLTNDPs4+9RtMwdl1AXPfqg0J9I0ujxu059Vc1BC+d06wrqQRiFdDGZi1rQLrlmpN6e6mVzxJOAHEJQNzWe60kixJfOxeAsY2+bGqVdi6fBPksoxiAfuIAhkKT7PuJAci4JUGYUpt0FQoonM+pMe0YoNMYlDyhF25IhIOlgNDlpD9k2/LmsFwfQP/VASvdadOTDuL6qQMQm6nRKknhek7tK7JOsdMAjDrYm7eUFuBfVADks52dbloPbR3NeXdiZp6in7hexFoJS+8RXoLVTGdEXaO4BxSvC515NXm13312S8RgWZwp5KWjy9JPZ0T7xwqQvT94c1hikGT10y3dAs48EOHGKp0gPY4kAOiWz+e9HzKKA5PpFOSZlqEPQiZGPWkBVPuBu7d1MNLHTb2WH46o7lH/w0NKaasnHmeJTuxKWH6UOw01RxvectbMDMeh5f7qj1zgzmauvuJRqTuvXIDSel/LRjNT0tpND9HwV96UZaqE9q+uePGhVqy+e/YyK2s+/tbLXmcdwnLjRvflYq9OHrgbYOzWRwqZ1SwzrW0D4lHh4YJvYcRD87GTwibvbD6SVTCcB1PeUUzf480bLyrBWtd/7/3oamzvv//l51cbPvoXZW9R1stGWAwi+M74oKoGNPuD6nkLCslV6f7n07YzldW4WJFHRZV2J1GID5ZlyfBUAYUPnz3cUwuzzNsXn/75gyBraC2ZVjznaZx3nVffeyzMAjat0/WDYcNAfyRtufxw83C6BLNYL5ZM8R2AYf1WXV1d/bvpA8La+kn8zV9oDjBS8LSUk80rJUASAav2+nMj0bwlC2SQjW9Sta3CmhuWrOtD3p4Vn1zsNqCQAo2ew/pnG6JzODs2zGZFhC9Xa8Xf3AivAF0L1Xu11yc5UcvMdaYfffFe5V9F8c4779z49WvV++GlynO9ub7pfN0EK0Lvjw7Yfv4lrEX+f+J/9foP99T6YXv/n5IAAAAASUVORK5CYII=" alt="شعار محاسب قانوني أحمد مهدي"><span data-t="brand">محاسب قانوني أحمد مهدي</span></a>
-  <nav>
-    <a href="../" data-t="navHome">الرئيسية</a>
-    <a href="../#sv" data-t="navServices">الخدمات</a>
-    <a class="cta" href="https://wa.me/201015023275" data-t="navWa">واتساب</a>
-    <button class="lang" id="lang" type="button">EN</button>
-  </nav>
-</header>
+<div class="topbar"><div class="wrap"><div class="tb-g"><span class="tb-hide-s">مكتب الإسماعيلية · خدمة عن بُعد داخل مصر ودولياً</span><span class="tb-hide">السبت إلى الخميس، 9 ص إلى 5 م</span></div><div class="tb-g"><a href="tel:+201015023275" dir="ltr">01015023275</a><a href="https://wa.me/201015023275">واتساب</a><span class="tb-lang"><a class="on" href="../">العربية</a><a href="../en/">English</a></span></div></div></div>
+<nav id="nv" class="site-header"><div class="wrap hdr-in"><a class="brand" href="../"><img class="brand-logo" src="../logo.png" alt="" width="25" height="54"><span class="brand-tx"><strong>محاسب قانوني أحمد مهدي</strong><span>حلول محاسبية متكاملة</span></span></a><div class="nl"><a href="../">الرئيسية</a><a href="../#sv">الخدمات</a><a href="./">الأدوات</a><a href="library.html">المكتبة</a><a href="../books/">الكتب</a><a href="../courses/">الكورسات</a><a href="../articles/">المقالات</a><a href="../nizam/">البرامج</a><a href="../#ct">تواصل</a></div><div class="nr"><a class="find" href="library.html" aria-label="بحث في المكتبة"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></svg><span>ابحث في المكتبة</span></a><button class="lang" id="lang" type="button">EN</button><a class="bt bo" href="https://wa.me/201015023275">استشارة مجانية</a></div><button class="mnu" id="mnu" type="button" aria-label="فتح قائمة التنقل" aria-controls="mnup" aria-expanded="false"><i></i></button></div></nav>
+<div class="mnup" id="mnup"><button class="x" type="button" aria-label="إغلاق">&times;</button><a href="../">الرئيسية</a><a href="../#sv">الخدمات</a><a href="./">الأدوات</a><a href="library.html">المكتبة</a><a href="../books/">الكتب</a><a href="../courses/">الكورسات</a><a href="../articles/">المقالات</a><a href="../nizam/">البرامج</a><a href="../#ct">تواصل</a><a class="cta" href="https://wa.me/201015023275">استشارة مجانية</a></div>
 
 <main>
-  <section class="hero">
-    <span class="eb" data-t="eb">أدوات مجانية · بدون تسجيل</span>
-    <h1 data-t="h1">أدوات المكتب</h1>
-    <div class="rule"></div>
-    <p data-t="lead">أدوات عملية للمحاسبين وأصحاب المنشآت، تعمل داخل متصفحك ولا تجمع بيانات. تُضاف أداة جديدة كل فترة.</p>
-  </section>
+  <section class="ph"><img class="bg" src="../61-s1.webp" alt="" width="1280" height="720"><div class="wrap"><div class="crumbs" aria-label="مسار الصفحة"><a href="../">الرئيسية</a><span>/</span><span class="cur" data-t="h1">أدوات المكتب</span></div><span class="eb" data-t="eb" style="display:block;color:#E9DCC0;font-size:13.5px;font-weight:600;margin-bottom:10px">أدوات مجانية · بدون تسجيل</span><h1 data-t="h1">أدوات المكتب</h1><p data-t="lead">أدوات عملية للمحاسبين وأصحاب المنشآت، تعمل داخل متصفحك ولا تجمع بيانات. تُضاف أداة جديدة كل فترة.</p></div></section>
 
   <section class="block">
     <div class="cards">
       <a class="card" href="deadlines.html">
-        <span class="eb" data-t="c1eb">أداة</span>
+        <span class="eb" data-t="c1eb">أداة 1</span>
         <h2 data-t="c1h"></h2>
         <p data-t="c1p"></p>
         <span class="go" data-t="open">افتح الأداة ←</span>
       </a>
       <a class="card" href="salary.html">
-        <span class="eb" data-t="c2eb">أداة</span>
+        <span class="eb" data-t="c2eb">أداة 2</span>
         <h2 data-t="c2h"></h2>
         <p data-t="c2p"></p>
         <span class="go" data-t="open">افتح الأداة ←</span>
       </a>
       <a class="card" href="project.html">
-        <span class="eb" data-t="c3eb">أداة</span>
+        <span class="eb" data-t="c3eb">أداة 3</span>
         <h2 data-t="c3h"></h2>
         <p data-t="c3p"></p>
         <span class="go" data-t="open">افتح الأداة ←</span>
       </a>
       <a class="card" href="depreciation.html">
-        <span class="eb" data-t="c4eb">أداة</span>
+        <span class="eb" data-t="c4eb">أداة 4</span>
         <h2 data-t="c4h"></h2>
         <p data-t="c4p"></p>
         <span class="go" data-t="open">افتح الأداة ←</span>
       </a>
       <a class="card" href="taxes.html">
-        <span class="eb" data-t="c5eb">أداة</span>
+        <span class="eb" data-t="c5eb">أداة 5</span>
         <h2 data-t="c5h"></h2>
         <p data-t="c5p"></p>
         <span class="go" data-t="open">افتح الأداة ←</span>
       </a>
       <a class="card" href="library.html">
-        <span class="eb" data-t="c6eb">أداة</span>
+        <span class="eb" data-t="c6eb">أداة 6</span>
         <h2 data-t="c6h"></h2>
         <p data-t="c6p"></p>
         <span class="go" data-t="open">افتح الأداة ←</span>
       </a>
       <a class="card" href="invoice.html">
-        <span class="eb" data-t="c7eb">أداة</span>
+        <span class="eb" data-t="c7eb">أداة 7</span>
         <h2 data-t="c7h"></h2>
         <p data-t="c7p"></p>
         <span class="go" data-t="open">افتح الأداة ←</span>
       </a>
       <a class="card" href="zakat.html">
-        <span class="eb" data-t="c8eb">أداة</span>
+        <span class="eb" data-t="c8eb">أداة 8</span>
         <h2 data-t="c8h"></h2>
         <p data-t="c8p"></p>
         <span class="go" data-t="open">افتح الأداة ←</span>
       </a>
       <a class="card" href="audit-sim.html">
-        <span class="eb" data-t="c9eb">أداة</span>
+        <span class="eb" data-t="c9eb">أداة 9</span>
         <h2 data-t="c9h"></h2>
         <p data-t="c9p"></p>
         <span class="go" data-t="open">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="taqfeet.html">
+        <span class="eb" data-t="c10eb">أداة 10</span>
+        <h2>تفقيط المبالغ</h2>
+        <p>تحويل المبلغ من رقم إلى كلام بالجنيه والقرش، جاهز للشيك والإيصال.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="loan.html">
+        <span class="eb" data-t="c11eb">أداة 11</span>
+        <h2>حاسبة القروض والأقساط</h2>
+        <p>القسط الشهري وإجمالي الفائدة وجدول سداد كامل على الرصيد المتناقص.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="breakeven.html">
+        <span class="eb" data-t="c12eb">أداة 12</span>
+        <h2>نقطة التعادل</h2>
+        <p>كام وحدة وإيراد تغطي التكاليف الثابتة، وهامش الأمان عندك.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="journal.html">
+        <span class="eb" data-t="c13eb">أداة 13</span>
+        <h2>مساعد القيود</h2>
+        <p>شكل القيد المزدوج المقترح للبيع والشراء والمصروف والمرتب، مع الضريبة.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="aging.html">
+        <span class="eb" data-t="c14eb">أداة 14</span>
+        <h2>أعمار الديون</h2>
+        <p>مديونية العملاء بفئات 1–30 و31–60 و61–90 وأكثر، ونسب كل فئة.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="landed-cost.html">
+        <span class="eb" data-t="c15eb">أداة 15</span>
+        <h2>تكلفة الشحنة المستوردة</h2>
+        <p>البضاعة والشحن والجمارك والتخليص، وتكلفة الوحدة الحقيقية.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="materiality.html">
+        <span class="eb" data-t="c16eb">أداة 16</span>
+        <h2>الأهمية النسبية</h2>
+        <p>الأهمية النسبية وأهمية الأداء وحد التحريف التافه على أساس تختاره.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="ratios.html">
+        <span class="eb" data-t="c17eb">أداة 17</span>
+        <h2>تحليل النسب المالية</h2>
+        <p>ثمانية مؤشرات مالية من المركز المالي وقائمة الدخل، مع قراءة لكل واحد.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="feasibility.html">
+        <span class="eb" data-t="c18eb">أداة 18</span>
+        <h2>مؤشرات دراسة الجدوى</h2>
+        <p>الاسترداد والعائد وصافي القيمة الحالية ومؤشر الربحية للمشروع.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="pricing.html">
+        <span class="eb" data-t="c19eb">أداة 19</span>
+        <h2>التسعير والخصم</h2>
+        <p>سعر البيع من التكلفة والهامش، وأثر الخصم على الربح الفعلي.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="sampling.html">
+        <span class="eb" data-t="c20eb">أداة 20</span>
+        <h2>عينات المراجعة</h2>
+        <p>حجم عينة تقديري وخطوة اختيار من قيمة المجتمع والتحريف المقبول.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="compare-offers.html">
+        <span class="eb" data-t="c21eb">أداة 21</span>
+        <h2>مقارنة عرضين</h2>
+        <p>قارن عرضين بدفعات مختلفة بالقيمة الحالية مش بالرقم الظاهر.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="journal-check.html">
+        <span class="eb" data-t="c22eb">أداة 22</span>
+        <h2>فحص قيود اليومية</h2>
+        <p>القيود غير المتوازنة والمشتبهة في دفتر اليومية قبل الترحيل.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="benford.html">
+        <span class="eb" data-t="c23eb">أداة 23</span>
+        <h2>تحليل بنفورد</h2>
+        <p>توزيع الأرقام الأولى في مبالغك مقارنة بالتوزيع الطبيعي.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="reconcile.html">
+        <span class="eb" data-t="c24eb">أداة 24</span>
+        <h2>مطابقة ملفين</h2>
+        <p>المتطابق والفروق والبنود المعلقة بين الدفاتر وكشف البنك.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="clean-data.html">
+        <span class="eb" data-t="c25eb">أداة 25</span>
+        <h2>تنظيف البيانات</h2>
+        <p>إزالة التكرار والمسافات وتجهيز نسخة نظيفة جاهزة.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="vendors.html">
+        <span class="eb" data-t="c26eb">أداة 26</span>
+        <h2>فحص الموردين</h2>
+        <p>تكرار الأرقام الضريبية والحسابات والموبايلات بين الموردين.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="trial-balance.html">
+        <span class="eb" data-t="c27eb">أداة 27</span>
+        <h2>تحليل الميزان</h2>
+        <p>توازن ميزان المراجعة وأكبر الحسابات حركة.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="audit-opinion.html">
+        <span class="eb" data-t="c28eb">أداة 28</span>
+        <h2>مساعد رأي المراجع</h2>
+        <p>نوع الرأي وصياغة مبدئية حسب طبيعة المسألة وأثرها.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="interest.html">
+        <span class="eb" data-t="c29eb">أداة 29</span>
+        <h2>الفائدة البسيطة والمركبة</h2>
+        <p>مقارنة الفائدة البسيطة بالمركبة على نفس المبلغ والمدة.</p>
+        <span class="go">افتح الأداة ←</span>
+      </a>
+      <a class="card" href="percent-change.html">
+        <span class="eb" data-t="c30eb">أداة 30</span>
+        <h2>نسبة التغير</h2>
+        <p>التغير بين رقمين بالقيمة والنسبة.</p>
+        <span class="go">افتح الأداة ←</span>
       </a>
     </section>
 
@@ -122,7 +238,7 @@
       c6eb:"أداة 6", c6h:"بحث المكتبة المحاسبية", c6p:"أكثر من 10,500 مادة: قوانين وقرارات وفتاوى وشيتات ودراسات جدوى، ببحث فوري داخل متصفحك وروابط مباشرة.",
       c7eb:"أداة 7", c7h:"فحص الفواتير الإلكترونية", c7p:"ارفع ملف Excel أو CSV، فتظهر الأرقام المكررة والضريبة غير المطابقة والقيم الشاذة ودرجة خطر لكل فاتورة.",
       c8eb:"أداة 8", c8h:"حاسبة الزكاة", c8p:"زكاة المال وعروض التجارة، ومقارنة الوعاء بالنصاب على أساس سعر جرام الذهب.",
-      c9eb:"أداة 9", c9h:"محاكي المراجعة", c9p:"ست مراحل وقراران في كل مرحلة، بشرح بعد كل إجابة وتقييم نهائي. للطلاب وحديثي التخرج.",
+      c9eb:"أداة 9", c10eb:"أداة 10", c11eb:"أداة 11", c12eb:"أداة 12", c13eb:"أداة 13", c14eb:"أداة 14", c15eb:"أداة 15", c16eb:"أداة 16", c17eb:"أداة 17", c18eb:"أداة 18", c19eb:"أداة 19", c20eb:"أداة 20", c21eb:"أداة 21", c22eb:"أداة 22", c23eb:"أداة 23", c24eb:"أداة 24", c25eb:"أداة 25", c26eb:"أداة 26", c27eb:"أداة 27", c28eb:"أداة 28", c29eb:"أداة 29", c30eb:"أداة 30", c9h:"محاكي المراجعة", c9p:"ست مراحل وقراران في كل مرحلة، بشرح بعد كل إجابة وتقييم نهائي. للطلاب وحديثي التخرج.",
       c1p:"تقويم بالشهر عن الإقرارات والتوريد والتأمينات حسب نشاطك، مع ملف تقويم ينبّهك قبل كل ميعاد.",
       open:"افتح الأداة", privH:"الخصوصية",
       privT:"لا تجمع الأدوات بيانات ولا ترسلها إلى أي خادم. كل ما تكتبه يبقى داخل متصفحك.",
@@ -137,7 +253,7 @@
       c6eb:"Tool 6", c6h:"Accounting library search", c6p:"Over 10,500 items: laws, decrees, fatwas, sheets and feasibility studies, with instant in-browser search and direct links.",
       c7eb:"Tool 7", c7h:"Invoice checker", c7p:"Upload Excel or CSV to see duplicate numbers, VAT mismatches, odd amounts and a risk score for every invoice.",
       c8eb:"Tool 8", c8h:"Zakat calculator", c8p:"Zakat on cash and trading goods, compared with the nisab based on the gold price.",
-      c9eb:"Tool 9", c9h:"Audit simulator", c9p:"Six stages with two decisions each, an explanation after every answer and a final score. For students and graduates.",
+      c9eb:"Tool 9", c10eb:"Tool 10", c11eb:"Tool 11", c12eb:"Tool 12", c13eb:"Tool 13", c14eb:"Tool 14", c15eb:"Tool 15", c16eb:"Tool 16", c17eb:"Tool 17", c18eb:"Tool 18", c19eb:"Tool 19", c20eb:"Tool 20", c21eb:"Tool 21", c22eb:"Tool 22", c23eb:"Tool 23", c24eb:"Tool 24", c25eb:"Tool 25", c26eb:"Tool 26", c27eb:"Tool 27", c28eb:"Tool 28", c29eb:"Tool 29", c30eb:"Tool 30", c9h:"Audit simulator", c9p:"Six stages with two decisions each, an explanation after every answer and a final score. For students and graduates.",
       c1p:"A month-by-month calendar of returns, remittances and insurance for your case, with a calendar file that reminds you before each date.",
       open:"Open the tool", privH:"Privacy",
       privT:"The tools collect nothing and send nothing to a server. Everything you enter stays in your browser.",
@@ -160,5 +276,6 @@
   apply();
 })();
 </script>
+<script>(function(){var b=document.getElementById("mnu"),p=document.getElementById("mnup");if(!b||!p)return;function set(o){p.classList.toggle("on",o);b.setAttribute("aria-expanded",o?"true":"false");document.body.classList.toggle("mnu-open",o)}b.addEventListener("click",function(){set(!p.classList.contains("on"))});var x=p.querySelector(".x");if(x)x.addEventListener("click",function(){set(false)});p.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){set(false)})})})();</script>
 </body>
 </html>
