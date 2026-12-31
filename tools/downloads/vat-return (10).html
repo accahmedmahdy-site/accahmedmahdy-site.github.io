@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إقرار القيمة المضافة الشهري — أدوات المهدي (نسخة أوفلاين)</title>
+<style>
+:root{--navy:#082f48;--gold:#B08A3E;--paper:#fffdf8;--ln:#e6ddc9;--tx:#1f2c34;--mu:#6b7a84}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f2e9;color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.8}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header.top{background:var(--navy);color:#fff;padding:24px 0 20px;border-bottom:3px solid var(--gold)}
+header.top .brand{font-weight:700;font-size:14px;color:#E9DCC0}
+h1{font-size:27px;line-height:1.5;margin:8px 0 6px;color:#fff}
+header.top p{margin:0;color:#cfe0ea;font-size:15px}
+main{padding:22px 0 40px}
+h2.sec{font-size:20px;color:var(--navy);margin:24px 0 6px;padding-inline-start:10px;border-inline-start:4px solid var(--gold)}
+.sub{color:var(--mu);font-size:13.5px;margin:0 0 10px}
+.panel{background:var(--paper);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-top:8px}
+.grid{display:grid;gap:12px}
+label.f span{display:block;font-weight:600;font-size:14px;margin-bottom:5px;color:var(--navy)}
+input,textarea{width:100%;padding:9px 11px;border:1px solid var(--ln);border-radius:8px;background:#fff;font:inherit;font-size:14.5px;color:var(--tx)}
+.hint{display:block;color:var(--mu);font-size:12px;margin-top:4px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{padding:10px 18px;border-radius:8px;border:1px solid var(--gold);background:var(--gold);color:#1a1206;font-weight:700;font-size:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--navy);border-color:var(--ln)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0}
+.big{background:var(--paper);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
+.big.hl{border-color:var(--gold);background:#fffaf0}
+.big span{display:block;font-size:12.5px;color:var(--mu)}
+.big b{display:block;font-size:21px;color:var(--navy);margin-top:3px;font-variant-numeric:tabular-nums}
+table.zk{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px;background:var(--paper)}
+table.zk th,table.zk td{border-bottom:1px solid var(--ln);padding:7px 9px;text-align:start}
+table.zk th{background:#f1ead9;color:var(--navy);font-weight:700}
+table.zk td.n,table.zk th.n{text-align:end;font-variant-numeric:tabular-nums}
+table.zk.vat td.i,table.zk.vat th.i{width:38px;color:var(--mu)}
+table.zk.vat input.vi{width:100%;min-width:92px;padding:6px 8px;border:1px solid var(--ln);border-radius:6px;font:inherit;font-size:13.5px;text-align:end}
+.note{background:#fffaf0;border:1px solid var(--ln);border-inline-start:4px solid var(--gold);border-radius:8px;padding:11px 13px;font-size:13.5px;color:#3a4a54;margin-top:14px}
+.notes ul{padding-inline-start:18px;font-size:13px;color:#3a4a54;line-height:1.9}
+footer{background:var(--navy);color:#cfe0ea;padding:14px 0;font-size:12.5px;text-align:center}
+@media print{header.top,footer,.acts{display:none}body{background:#fff}table.zk.vat input.vi{border:0;padding:0}}
+@media(max-width:640px){h1{font-size:22px}table.zk.vat{font-size:12.5px}table.zk.vat input.vi{min-width:64px;padding:5px}table.zk.vat td,table.zk.vat th{padding:5px 4px}.big b{font-size:18px}}
+</style></head>
+<body>
+<header class="top"><div class="wrap"><span class="brand">محاسب قانوني أحمد مهدي · أدوات المهدي</span>
+<h1 data-t="h1">إقرار القيمة المضافة الشهري</h1>
+<p data-t="lead">بنود الإقرار واحدة واحدة: كل بند ليه خانة مبلغ وخانة ضريبة تتوفر تلقائي وتقدر تعدّلها، وإجمالي البند، وفي الآخر جدول نتائج بند بند وصافي الضريبة المستحقة.</p></div></header>
+<div class="wrap"><main>
+  
+
+  <section class="block">
+    <h2 class="sec" data-t="secMonth">الفترة الضريبية</h2>
+    <div class="panel">
+      <div class="grid">
+        <label class="f"><span data-t="lMonth">الشهر</span>
+          <input type="month" id="month" value="2026-12">
+          <span class="hint" data-t="hMonth">الإقرار الشهري يُقدم خلال الشهر التالي لانتهاء الفترة الضريبية.</span>
+        </label>
+      </div>
+      <p class="sub" style="margin:6px 0 0" data-t="dueLine">آخر ميعاد للتقديم: <b id="due">—</b></p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec" data-t="secSales">المبيعات</h2>
+    <p class="sub" data-t="subSales">المبلغ قبل الضريبة. الضريبة بتتحسب تلقائي حسب النسبة، وتقدر تعدّلها لو عندك بند مختلف.</p>
+    <div class="panel"><div id="salesBox"></div></div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec" data-t="secPurch">المشتريات والمصروفات</h2>
+    <p class="sub" data-t="subPurch">المدخلات بتتخصم بس لو ليها فاتورة إلكترونية سليمة. البند رقم 10 بيتسجل للعلم ومش بيتخصم.</p>
+    <div class="panel"><div id="purchBox"></div></div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec" data-t="secOut">النتيجة بند بند</h2>
+    <div class="res" id="res"></div>
+    <div id="detail"></div>
+    <div class="acts">
+      <button class="btn ghost" id="pr" type="button" data-t="bPrint">طباعة</button>
+      
+    </div>
+    <div class="note"><b data-t="noteB">كيف تُحسب:</b> <span data-t="noteT">ضريبة المخرجات = مجموع ضريبة بنود المبيعات (1 إلى 3) وضريبة الجدول. ضريبة المدخلات القابلة للخصم = بنود 6 إلى 9. الصافي = المخرجات ناقص المدخلات. لو الناتج سالب يبقى رصيد دائن يُرحّل. البنود 4 و5 و10 و11 للعلم ولا تدخل في الخصم. النتيجة تقديرية ومراجعتها مع المكتب تضبطها على مستنداتك.</span></div>
+  </section>
+
+  <section class="block notes">
+    <h2 data-t="srcH">الأرقام والمصادر</h2>
+    <ul>
+      <li data-t="s1">السعر العام 14%، و5% على الآلات والمعدات والأجهزة الطبية المستخدمة في الإنتاج، وسعر صفر على التصدير: قانون 67 لسنة 2016، المادة 3 المعدلة بالقانون 149 لسنة 2026 (الوقائع المصرية، العدد 30 مكرر أ، 28 يوليو 2026).</li>
+      <li data-t="s2">بنود الإقرار مقسمة على مجموعات نموذج 10 ض.ق.م (إقرار الضريبة على القيمة المضافة) الصادر بقرار وزير المالية 403 لسنة 2023: مبيعات السعر العام، والجدول، والصادرات، والمعفاة، والمشتريات القابلة وغير القابلة للخصم.</li>
+      <li data-t="s3">الإقرار الشهري يُقدم خلال الشهر التالي للفترة الضريبية ولو بدون مبيعات: المادة 31 من قانون الإجراءات الضريبية الموحد 206 لسنة 2020.</li>
+      <li data-t="s4">من 1 يوليو 2023 لا يُعتد بغير الفواتير الإلكترونية في خصم الضريبة أو ردها: مصلحة الضرائب المصرية.</li>
+      <li data-t="s5">آخر مراجعة للأرقام: ديسمبر 2026.</li>
+    </ul>
+    <h2 style="margin-top:26px" data-t="privH">الخصوصية</h2>
+    <p data-t="privT">لا يجمع هذا الموقع بيانات ولا يرسلها إلى أي خادم. كل ما تكتبه يبقى داخل متصفحك.</p>
+  </section>
+</main></div>
+<footer>نسخة أوفلاين تعمل بدون إنترنت · لا تجمع أي بيانات · © 2026 محاسب قانوني أحمد مهدي</footer>
+<script>
+(function(){
+  "use strict";
+  var T = {
+    ar:{ brand:"محاسب قانوني أحمد مهدي", eb:"أداة مجانية · تعمل داخل متصفحك", h1:"إقرار القيمة المضافة الشهري",
+      lead:"بنود الإقرار واحدة واحدة: كل بند ليه خانة مبلغ وخانة ضريبة تتوفر تلقائي وتقدر تعدّلها، وإجمالي البند، وفي الآخر جدول نتائج بند بند وصافي الضريبة المستحقة.",
+      secMonth:"الفترة الضريبية", lMonth:"الشهر", hMonth:"الإقرار الشهري يُقدم خلال الشهر التالي لانتهاء الفترة الضريبية.", dueLine:"آخر ميعاد للتقديم:",
+      secSales:"المبيعات", subSales:"المبلغ قبل الضريبة. الضريبة بتتحسب تلقائي حسب النسبة، وتقدر تعدّلها لو عندك بند مختلف.",
+      secPurch:"المشتريات والمصروفات", subPurch:"المدخلات بتتخصم بس لو ليها فاتورة إلكترونية سليمة. البند 10 بيتسجل للعلم ومش بيتخصم.",
+      secOut:"النتيجة بند بند", bPrint:"طباعة", bWa:"راجع إقرارك مع المكتب",
+      noteB:"كيف تُحسب:", noteT:"ضريبة المخرجات = مجموع ضريبة بنود المبيعات (1 إلى 3) وضريبة الجدول. ضريبة المدخلات القابلة للخصم = بنود 6 إلى 9. الصافي = المخرجات ناقص المدخلات. لو الناتج سالب يبقى رصيد دائن يُرحّل. البنود 4 و5 و10 و11 للعلم ولا تدخل في الخصم. النتيجة تقديرية ومراجعتها مع المكتب تضبطها على مستنداتك.",
+      srcH:"الأرقام والمصادر", privH:"الخصوصية", privT:"لا يجمع هذا الموقع بيانات ولا يرسلها إلى أي خادم. كل ما تكتبه يبقى داخل متصفحك.",
+      s1:"السعر العام 14%، و5% على الآلات والمعدات والأجهزة الطبية المستخدمة في الإنتاج، وسعر صفر على التصدير: قانون 67 لسنة 2016، المادة 3 المعدلة بالقانون 149 لسنة 2026 (الوقائع المصرية، العدد 30 مكرر أ، 28 يوليو 2026).",
+      s2:"بنود الإقرار مقسمة على مجموعات نموذج 10 ض.ق.م (إقرار الضريبة على القيمة المضافة) الصادر بقرار وزير المالية 403 لسنة 2023: مبيعات السعر العام، والجدول، والصادرات، والمعفاة، والمشتريات القابلة وغير القابلة للخصم.",
+      s3:"الإقرار الشهري يُقدم خلال الشهر التالي للفترة الضريبية ولو بدون مبيعات: المادة 31 من قانون الإجراءات الضريبية الموحد 206 لسنة 2020.",
+      s4:"من 1 يوليو 2023 لا يُعتد بغير الفواتير الإلكترونية في خصم الضريبة أو ردها: مصلحة الضرائب المصرية.",
+      s5:"آخر مراجعة للأرقام: ديسمبر 2026.",
+      thItem:"البند", thBase:"المبلغ قبل الضريبة", thTax:"الضريبة", thTotal:"إجمالي البند",
+      kOut:"إجمالي ضريبة المخرجات", kIn:"إجمالي المدخلات القابلة للخصم", kNet:"الصافي المستحق", kCredit:"رصيد دائن يُرحّل",
+      kSales:"إجمالي المبيعات", kPurch:"إجمالي المشتريات والمصروفات", kRej:"مدخلات غير قابلة للخصم",
+      totSales:"إجمالي المبيعات", totPurch:"إجمالي المشتريات والمصروفات",
+      footL:"© 2026 محاسب قانوني أحمد مهدي · الإسماعيلية، مصر", footHome:"الموقع" },
+    en:{ brand:"Ahmed Mahdy, Certified Accountant", eb:"Free tool · runs in your browser", h1:"Monthly VAT return",
+      lead:"Every return line on its own: a base amount, an auto-filled tax you can override, and a line total, then a line-by-line result and the net VAT due.",
+      secMonth:"Tax period", lMonth:"Month", hMonth:"The return is filed during the month after the tax period.", dueLine:"Filing deadline:",
+      secSales:"Sales", subSales:"Amount before tax. Tax fills in at the line's rate; override it if yours differs.",
+      secPurch:"Purchases and expenses", subPurch:"Input tax is deductible only with a valid e-invoice. Line 10 is recorded for information and not deducted.",
+      secOut:"Result line by line", bPrint:"Print", bWa:"Review your return with the office",
+      noteB:"How it is calculated:", noteT:"Output tax = lines 1-3 plus schedule tax. Deductible input = lines 6-9. Net = output minus input; a negative figure is a credit carried forward. Lines 4, 5, 10 and 11 are informational. Estimate only.",
+      srcH:"Figures and sources", privH:"Privacy", privT:"This site collects nothing and sends nothing to a server.",
+      s1:"General rate 14%; 5% on machinery, equipment and medical devices used in production; zero on exports: Law 67/2016 Article 3 as amended by Law 149/2026 (Official Gazette 30 bis A, 28 July 2026).",
+      s2:"Return lines follow Form 10 VAT (VAT return) issued by Minister of Finance Decision 403/2023: general-rate sales, schedule goods, exports, exempt sales, deductible and non-deductible purchases.",
+      s3:"The monthly return is filed during the following month, even with no sales: Article 31, Law 206/2020.",
+      s4:"From 1 July 2023 only e-invoices count for deducting or refunding VAT: Egyptian Tax Authority.",
+      s5:"Figures last reviewed: December 2026.",
+      thItem:"Line", thBase:"Amount before tax", thTax:"Tax", thTotal:"Line total",
+      kOut:"Total output tax", kIn:"Total deductible input", kNet:"Net due", kCredit:"Credit carried forward",
+      kSales:"Total sales", kPurch:"Total purchases and expenses", kRej:"Non-deductible input",
+      totSales:"Total sales", totPurch:"Total purchases and expenses",
+      footL:"© 2026 Ahmed Mahdy, Certified Accountant · Ismailia, Egypt", footHome:"Website" }
+  };
+  var lang = (new URLSearchParams(location.search).get("lang") || localStorage.getItem("toollang") || "ar") === "en" ? "en" : "ar";
+  function t(k){ return (T[lang][k] !== undefined ? T[lang][k] : k); }
+  var $ = function(s){ return document.querySelector(s); };
+  var MONTHS = { ar:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
+                 en:["January","February","March","April","May","June","July","August","September","October","November","December"] };
+
+  var ROWS = {
+    sales:[
+      {id:"s1", rate:14, ar:"مبيعات محلية خاضعة 14%", en:"Domestic sales, 14%", kind:"out"},
+      {id:"s2", rate:5,  ar:"مبيعات محلية بجدول 5%", en:"Domestic sales, schedule 5%", kind:"out"},
+      {id:"s3", rate:14, ar:"مبيعات خدمات خاضعة", en:"Taxable services", kind:"out"},
+      {id:"s4", rate:0,  ar:"تصدير / معدل صفر", en:"Exports / zero rate", kind:"zero"},
+      {id:"s5", rate:0,  ar:"مبيعات معفاة", en:"Exempt sales", kind:"exempt"}
+    ],
+    purch:[
+      {id:"p6", rate:14, ar:"مشتريات بضاعة بفاتورة إلكترونية", en:"Goods purchases, valid e-invoice", kind:"in"},
+      {id:"p7", rate:14, ar:"مشتريات خدمات بفاتورة إلكترونية", en:"Services purchases, valid e-invoice", kind:"in"},
+      {id:"p8", rate:14, ar:"مصروفات بفاتورة إلكترونية", en:"Expenses, valid e-invoice", kind:"in"},
+      {id:"p9", rate:5,  ar:"مشتريات / مصروفات بجدول 5%", en:"Purchases / expenses, schedule 5%", kind:"in"},
+      {id:"p10", rate:14, ar:"مدخلات غير قابلة للخصم (بدون فاتورة إلكترونية سليمة)", en:"Non-deductible input (no valid e-invoice)", kind:"rej"},
+      {id:"p11", rate:0, ar:"مصروفات نثرية / غير ضريبية", en:"Petty / non-taxable expenses", kind:"none"}
+    ]
+  };
+
+  function money(v){ if(!isFinite(v)) v=0; return (Math.round(v*100)/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function num(el){ var v = parseFloat(String(el.value||"").replace(/[^\d.-]/g,"")); return isFinite(v) ? v : 0; }
+  function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}); }
+
+  function tableHtml(list, tag){
+    var h = '<table class="zk vat"><thead><tr><th class="i">#</th><th>' + t("thItem") + '</th><th class="n">' + t("thBase") + '</th><th class="n">' + t("thTax") + '</th><th class="n">' + t("thTotal") + '</th></tr></thead><tbody>';
+    list.forEach(function(r,i){
+      h += '<tr><td class="i">' + (tag==="sales" ? i+1 : i+6) + '</td><td>' + esc(lang==="ar"?r.ar:r.en) +
+           '</td><td class="n"><input class="vi" id="a_' + r.id + '" inputmode="decimal" placeholder="0.00" value="' + (r.def||"") + '"></td>' +
+           '<td class="n"><input class="vi" id="x_' + r.id + '" inputmode="decimal" placeholder="0.00"></td>' +
+           '<td class="n" id="t_' + r.id + '">0.00</td></tr>';
+    });
+    return h + '</tbody></table>';
+  }
+
+  function buildTables(){
+    $("#salesBox").innerHTML = tableHtml(ROWS.sales, "sales");
+    $("#purchBox").innerHTML = tableHtml(ROWS.purch, "purch");
+    bind();
+  }
+  function bind(){
+    Object.keys(ROWS).forEach(function(k){
+      ROWS[k].forEach(function(r){
+        var a = document.getElementById("a_"+r.id), x = document.getElementById("x_"+r.id);
+        if(!a || !x) return;
+        a.addEventListener("input", function(){
+          if(!x.dataset.edited){ x.value = r.rate ? (Math.round(num(a)*r.rate)/100).toFixed(2) : "0.00"; }
+          calc();
+        });
+        x.addEventListener("input", function(){ x.dataset.edited = "1"; calc(); });
+      });
+    });
+  }
+  function dueDate(){
+    var v = $("#month").value; if(!v) return "—";
+    var y = parseInt(v.slice(0,4),10), m = parseInt(v.slice(5,7),10);
+    if(!isFinite(y) || !isFinite(m)) return "—";
+    var d = new Date(y, m, 0);
+    return d.getDate() + " " + MONTHS[lang][d.getMonth()] + " " + d.getFullYear();
+  }
+  function calc(){
+    var tot = {out:0, inTax:0, rej:0, sales:0, purch:0, sched:0};
+    var lines = [];
+    ROWS.sales.forEach(function(r){
+      var base = num(document.getElementById("a_"+r.id)), tax = num(document.getElementById("x_"+r.id));
+      document.getElementById("t_"+r.id).textContent = money(base + tax);
+      tot.sales += base;
+      if(r.kind === "out"){ tot.out += tax; if(r.rate === 5) tot.sched += tax; }
+      lines.push({r:r, base:base, tax:tax});
+    });
+    ROWS.purch.forEach(function(r){
+      var base = num(document.getElementById("a_"+r.id)), tax = num(document.getElementById("x_"+r.id));
+      document.getElementById("t_"+r.id).textContent = money(base + tax);
+      tot.purch += base;
+      if(r.kind === "in") tot.inTax += tax;
+      if(r.kind === "rej") tot.rej += tax;
+      lines.push({r:r, base:base, tax:tax});
+    });
+    var net = tot.out - tot.inTax;
+    $("#res").innerHTML =
+      '<div class="big hl"><span>' + (net >= 0 ? t("kNet") : t("kCredit")) + '</span><b>' + money(Math.abs(net)) + '</b></div>' +
+      '<div class="big"><span>' + t("kOut") + '</span><b>' + money(tot.out) + '</b></div>' +
+      '<div class="big"><span>' + t("kIn") + '</span><b>' + money(tot.inTax) + '</b></div>' +
+      '<div class="big"><span>' + t("kRej") + '</span><b>' + money(tot.rej) + '</b></div>' +
+      '<div class="big"><span>' + t("totSales") + '</span><b>' + money(tot.sales) + '</b></div>' +
+      '<div class="big"><span>' + t("totPurch") + '</span><b>' + money(tot.purch) + '</b></div>';
+    var h = '<table class="zk vat"><thead><tr><th class="i">#</th><th>' + t("thItem") + '</th><th class="n">' + t("thBase") + '</th><th class="n">' + t("thTax") + '</th><th class="n">' + t("thTotal") + '</th></tr></thead><tbody>';
+    lines.forEach(function(l, i){
+      h += '<tr><td class="i">' + (i+1) + '</td><td>' + esc(lang==="ar"?l.r.ar:l.r.en) + '</td><td class="n">' + money(l.base) + '</td><td class="n">' + money(l.tax) + '</td><td class="n">' + money(l.base + l.tax) + '</td></tr>';
+    });
+    h += '</tbody></table>';
+    $("#detail").innerHTML = h;
+    $("#due").textContent = dueDate();
+  }
+  function applyText(){
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === "ar" ? "rtl" : "ltr");
+    document.title = t("h1") + " | " + T[lang].brand;
+    document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = t(el.dataset.t); });
+    var lb = $("#lang"); if(lb) lb.textContent = (lang === "ar" ? "EN" : "عربي");
+    var keep = {};
+    Object.keys(ROWS).forEach(function(k){ ROWS[k].forEach(function(r){ var a=document.getElementById("a_"+r.id), x=document.getElementById("x_"+r.id); if(a){keep["a_"+r.id]=a.value; keep["x_"+r.id]=x.value;} }); });
+    buildTables();
+    Object.keys(keep).forEach(function(id){ var el=document.getElementById(id); if(el){ el.value = keep[id]; if(id.indexOf("x_")===0) el.dataset.edited="1"; } });
+    calc();
+  }
+  $("#month").addEventListener("input", calc);
+  $("#pr").addEventListener("click", function(){ window.print(); });
+  var lb = $("#lang");
+  if(lb) lb.addEventListener("click", function(){
+    lang = (lang === "ar" ? "en" : "ar");
+    localStorage.setItem("toollang", lang);
+    var u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u);
+    applyText();
+  });
+  applyText();
+})();
+</script>
+</body></html>
