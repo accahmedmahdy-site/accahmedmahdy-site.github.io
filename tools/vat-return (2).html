@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إقرار القيمة المضافة الشهري | محاسب قانوني أحمد مهدي</title>
+<meta name="description" content="أداة مجانية تحسب صافي ضريبة القيمة المضافة الشهرية من مبيعاتك ومشترياتك، وتفرز المدخلات المرفوضة لغياب الفاتورة الإلكترونية، وتحدد آخر ميعاد لتقديم الإقرار.">
+<link rel="canonical" href="https://accahmedmahdy-site.github.io/tools/vat-return.html">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tools.css">
+<link rel="stylesheet" href="../assets/chrome.css?v=2">
+<style>
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:6px 0 8px}
+.big{border:1px solid var(--ln);border-radius:var(--radius);padding:20px 22px;background:var(--paper)}
+.big.hero-b{border-color:var(--gold)}
+.big span{display:block;font-size:13px;color:var(--mu);font-weight:600}
+.big b{display:block;font-family:var(--serif);font-size:32px;color:var(--ink);line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums}
+.big b small{font-family:var(--sans);font-size:13px;color:var(--mu);font-weight:600}
+table.br{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+table.br th,table.br td{padding:9px 8px;border-bottom:1px solid var(--ln);text-align:start;font-variant-numeric:tabular-nums}
+table.br th{font-size:12.5px;color:var(--mu);font-weight:600;background:var(--paper2)}
+table.br td.n{text-align:end}
+table.br tr.on td{background:#FFF9EC}
+.legend{font-size:13px;color:var(--mu);margin-top:10px}
+@media print{.acts,.bar,footer{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap"><div class="tb-g"><span class="tb-hide-s">مكتب الإسماعيلية · خدمة عن بُعد داخل مصر ودولياً</span><span class="tb-hide">السبت إلى الخميس، 9 ص إلى 5 م</span></div><div class="tb-g"><a href="tel:+201015023275" dir="ltr">01015023275</a><a href="https://wa.me/201015023275">واتساب</a><span class="tb-lang"><a class="on" href="../">العربية</a><a href="../en/">English</a></span></div></div></div>
+<nav id="nv" class="site-header"><div class="wrap hdr-in"><a class="brand" href="../"><img class="brand-logo" src="../logo.png" alt="" width="25" height="54"><span class="brand-tx"><strong>محاسب قانوني أحمد مهدي</strong><span>حلول محاسبية متكاملة</span></span></a><div class="nl"><a href="../">الرئيسية</a><a href="../#sv">الخدمات</a><a href="./">الأدوات</a><a href="library.html">المكتبة</a><a href="../books/">الكتب</a><a href="../courses/">الكورسات</a><a href="../articles/">المقالات</a><a href="../nizam/">البرامج</a><a href="../#ct">تواصل</a></div><div class="nr"><a class="find" href="library.html" aria-label="بحث في المكتبة"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></svg><span>ابحث في المكتبة</span></a><button class="lang" id="lang" type="button">EN</button><a class="bt bo" href="https://wa.me/201015023275">استشارة مجانية</a></div><button class="mnu" id="mnu" type="button" aria-label="فتح قائمة التنقل" aria-controls="mnup" aria-expanded="false"><i></i></button></div></nav>
+<div class="mnup" id="mnup"><button class="x" type="button" aria-label="إغلاق">&times;</button><a href="../">الرئيسية</a><a href="../#sv">الخدمات</a><a href="./">الأدوات</a><a href="library.html">المكتبة</a><a href="../books/">الكتب</a><a href="../courses/">الكورسات</a><a href="../articles/">المقالات</a><a href="../nizam/">البرامج</a><a href="../#ct">تواصل</a><a class="cta" href="https://wa.me/201015023275">استشارة مجانية</a></div>
+
+<main>
+  <section class="hero">
+    <span class="eb" data-t="eb">أداة مجانية · تعمل داخل متصفحك</span>
+    <h1 data-t="h1">إقرار القيمة المضافة الشهري</h1>
+    <div class="rule"></div>
+    <p data-t="lead">من مبيعاتك ومشترياتك إلى صافي الضريبة المستحقة عن الشهر، مع فرز المدخلات المرفوضة لغياب فاتورة إلكترونية سليمة، وتاريخ آخر ميعاد لتقديم الإقرار.</p>
+  </section>
+
+  <section class="block">
+    <h2 class="sec" data-t="secIn">بيانات الشهر</h2>
+    <p class="sub" data-t="subIn">اكتب سطر لكل بند. الأرقام والحساب كله داخل متصفحك، ومفيش أي بيانات بتترفع لأي جهة.</p>
+    <div class="panel">
+      <div class="grid">
+        <label class="f"><span data-t="lMonth">الفترة الضريبية (الشهر)</span>
+          <input type="month" id="month" value="2026-12">
+          <span class="hint" data-t="hMonth">الإقرار الشهري بيتقدم خلال الشهر اللي بعده.</span>
+        </label>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr">
+        <label class="f"><span data-t="lSales">المبيعات والخدمات</span>
+          <textarea id="sales" class="ta" rows="4" placeholder="مبيعات محلية, 200000, 14&#10;تصدير, 50000, 0">مبيعات محلية, 200000, 14
+تصدير, 50000, 0</textarea>
+          <span class="hint" data-t="hSales">البيان, القيمة, السعر. السعر: 14 أو 5 أو 0 أو معفى.</span>
+        </label>
+        <label class="f"><span data-t="lPurch">المشتريات والمصروفات</span>
+          <textarea id="purch" class="ta" rows="4" placeholder="مشتريات بضاعة, 120000, 14, نعم&#10;مصروفات نثرية, 20000, 14, لا">مشتريات بضاعة, 120000, 14, نعم
+مصروفات نثرية, 20000, 14, لا</textarea>
+          <span class="hint" data-t="hPurch">البيان, القيمة, السعر, فاتورة إلكترونية سليمة (نعم/لا). لو سيبتها فاضية بتتحسب نعم.</span>
+        </label>
+      </div>
+      <div class="acts">
+        <button class="btn ghost" id="pr" type="button" data-t="bPrint">طباعة</button>
+        <a class="btn wa" href="https://wa.me/201015023275" target="_blank" rel="noopener" data-t="bWa">راجع نتيجتك مع المكتب</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec" data-t="secOut">النتيجة</h2>
+    <div class="res" id="res"></div>
+    <div id="detail"></div>
+    <div class="note"><b data-t="noteB">كيف تُحسب:</b> <span data-t="noteT">ضريبة المخرجات على المبيعات بسعر كل بند، وضريبة المدخلات على المشتريات اللي ليها فاتورة إلكترونية سليمة بس. الصافي = المخرجات ناقص المدخلات. لو الناتج سالب يبقى رصيد دائن يُرحّل للشهر اللي بعده. الأداة تقديرية، ومش بديل عن مراجعة مستنداتك.</span></div>
+  </section>
+
+  <section class="block notes">
+    <h2 data-t="srcH">الأرقام والمصادر</h2>
+    <ul>
+      <li data-t="s1">السعر العام لضريبة القيمة المضافة 14%، و5% على الآلات والمعدات والأجهزة الطبية المستخدمة في الإنتاج، وسعر صفر على التصدير: قانون 67 لسنة 2016 بالمادة 3 المعدلة بالقانون 149 لسنة 2026 (الجريدة الرسمية، العدد 30 مكرر أ، 28 يوليو 2026).</li>
+      <li data-t="s2">الإقرار الشهري يُقدم خلال الشهر التالي لانتهاء الفترة الضريبية، ويُقدم حتى لو لم تكن هناك مبيعات: المادة 31 من قانون الإجراءات الضريبية الموحد 206 لسنة 2020.</li>
+      <li data-t="s3">من 1 يوليو 2023 لا يُعتد بغير الفواتير الإلكترونية في خصم الضريبة على القيمة المضافة أو ردها: مصلحة الضرائب المصرية.</li>
+      <li data-t="s4">آخر مراجعة للأرقام: ديسمبر 2026.</li>
+    </ul>
+    <h2 style="margin-top:26px" data-t="privH">الخصوصية</h2>
+    <p data-t="privT">لا يجمع هذا الموقع بيانات ولا يرسلها إلى أي خادم. كل ما تكتبه يبقى داخل متصفحك.</p>
+  </section>
+</main>
+<footer>
+  <span data-t="footL">© 2026 محاسب قانوني أحمد مهدي · الإسماعيلية، مصر</span>
+  <span><a href="../" data-t="footHome">الموقع</a> · <a href="https://wa.me/201015023275">01015023275</a></span>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var T = {
+    ar:{ brand:"محاسب قانوني أحمد مهدي", navHome:"الرئيسية", navServices:"الخدمات", navTools:"الأدوات", navWa:"واتساب",
+      eb:"أداة مجانية · تعمل داخل متصفحك", h1:"إقرار القيمة المضافة الشهري",
+      lead:"من مبيعاتك ومشترياتك إلى صافي الضريبة المستحقة عن الشهر، مع فرز المدخلات المرفوضة لغياب فاتورة إلكترونية سليمة، وتاريخ آخر ميعاد لتقديم الإقرار.",
+      secIn:"بيانات الشهر", subIn:"اكتب سطر لكل بند. الأرقام والحساب كله داخل متصفحك، ومفيش أي بيانات بتترفع لأي جهة.",
+      lMonth:"الفترة الضريبية (الشهر)", hMonth:"الإقرار الشهري بيتقدم خلال الشهر اللي بعده.",
+      lSales:"المبيعات والخدمات", hSales:"البيان, القيمة, السعر. السعر: 14 أو 5 أو 0 أو معفى.",
+      lPurch:"المشتريات والمصروفات", hPurch:"البيان, القيمة, السعر, فاتورة إلكترونية سليمة (نعم/لا). لو سيبتها فاضية بتتحسب نعم.",
+      bPrint:"طباعة", bWa:"راجع نتيجتك مع المكتب", secOut:"النتيجة",
+      noteB:"كيف تُحسب:", noteT:"ضريبة المخرجات على المبيعات بسعر كل بند، وضريبة المدخلات على المشتريات اللي ليها فاتورة إلكترونية سليمة بس. الصافي = المخرجات ناقص المدخلات. لو الناتج سالب يبقى رصيد دائن يُرحّل للشهر اللي بعده. الأداة تقديرية، ومش بديل عن مراجعة مستنداتك.",
+      srcH:"الأرقام والمصادر", privH:"الخصوصية", privT:"لا يجمع هذا الموقع بيانات ولا يرسلها إلى أي خادم. كل ما تكتبه يبقى داخل متصفحك.",
+      s1:"السعر العام لضريبة القيمة المضافة 14%، و5% على الآلات والمعدات والأجهزة الطبية المستخدمة في الإنتاج، وسعر صفر على التصدير: قانون 67 لسنة 2016 بالمادة 3 المعدلة بالقانون 149 لسنة 2026 (الجريدة الرسمية، العدد 30 مكرر أ، 28 يوليو 2026).",
+      s2:"الإقرار الشهري يُقدم خلال الشهر التالي لانتهاء الفترة الضريبية، ويُقدم حتى لو لم تكن هناك مبيعات: المادة 31 من قانون الإجراءات الضريبية الموحد 206 لسنة 2020.",
+      s3:"من 1 يوليو 2023 لا يُعتد بغير الفواتير الإلكترونية في خصم الضريبة على القيمة المضافة أو ردها: مصلحة الضرائب المصرية.",
+      s4:"آخر مراجعة للأرقام: ديسمبر 2026.",
+      kOut:"ضريبة المخرجات", kIn:"مدخلات قابلة للخصم", kRej:"مدخلات مرفوضة", kNet:"الصافي المستحق", kCredit:"رصيد دائن يُرحّل",
+      kSales:"إجمالي المبيعات", kPurch:"إجمالي المشتريات", kDue:"آخر ميعاد لتقديم الإقرار",
+      thDesc:"البيان", thVal:"القيمة", thRate:"السعر", thTax:"الضريبة", thInv:"فاتورة إلكترونية",
+      yes:"نعم", no:"لا", noInv:"بدون فاتورة", exempt:"معفى", empty:"اكتب بنود المبيعات أو المشتريات لعرض النتيجة.",
+      salesH:"المبيعات", purchH:"المشتريات والمصروفات", footL:"© 2026 محاسب قانوني أحمد مهدي · الإسماعيلية، مصر", footHome:"الموقع"
+    },
+    en:{ brand:"Ahmed Mahdy, Certified Accountant", navHome:"Home", navServices:"Services", navTools:"Tools", navWa:"WhatsApp",
+      eb:"Free tool · runs in your browser", h1:"Monthly VAT return",
+      lead:"Turn your sales and purchases into the VAT due for the month, flag input tax with no valid e-invoice, and see the filing deadline.",
+      secIn:"Month data", subIn:"One line per item. Everything runs in your browser; nothing is uploaded.",
+      lMonth:"Tax period (month)", hMonth:"The monthly return is filed during the following month.",
+      lSales:"Sales and services", hSales:"Description, amount, rate. Rate: 14, 5, 0 or exempt.",
+      lPurch:"Purchases and expenses", hPurch:"Description, amount, rate, valid e-invoice (yes/no). Blank counts as yes.",
+      bPrint:"Print", bWa:"Review your result with the office", secOut:"Result",
+      noteB:"How it is calculated:", noteT:"Output tax on each sales line at its own rate, and input tax only on purchases with a valid e-invoice. Net = output minus input. A negative figure is a credit carried forward. Estimate only; not a substitute for reviewing your documents.",
+      srcH:"Figures and sources", privH:"Privacy", privT:"This site collects nothing and sends nothing to a server. Everything you type stays in your browser.",
+      s1:"General VAT rate 14%; 5% on machinery, equipment and medical devices used in production; zero rate on exports: Law 67/2016, Article 3 as amended by Law 149/2026 (Official Gazette, issue 30 bis A, 28 July 2026).",
+      s2:"The monthly return is filed during the month following the tax period, even with no sales: Article 31, Unified Tax Procedures Law 206/2020.",
+      s3:"From 1 July 2023 only e-invoices count for deducting or refunding VAT: Egyptian Tax Authority.",
+      s4:"Figures last reviewed: December 2026.",
+      kOut:"Output tax", kIn:"Deductible input", kRej:"Rejected input", kNet:"Net due", kCredit:"Credit carried forward",
+      kSales:"Total sales", kPurch:"Total purchases", kDue:"Filing deadline",
+      thDesc:"Item", thVal:"Amount", thRate:"Rate", thTax:"Tax", thInv:"E-invoice",
+      yes:"Yes", no:"No", noInv:"No e-invoice", exempt:"Exempt", empty:"Add sales or purchase lines to see the result.",
+      salesH:"Sales", purchH:"Purchases and expenses", footL:"© 2026 Ahmed Mahdy, Certified Accountant · Ismailia, Egypt", footHome:"Website"
+    }
+  };
+  var lang = (new URLSearchParams(location.search).get("lang") || localStorage.getItem("toollang") || "ar") === "en" ? "en" : "ar";
+  function t(k){ return (T[lang][k] !== undefined ? T[lang][k] : k); }
+  var $ = function(s){ return document.querySelector(s); };
+  var MONTHS = { ar:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
+                 en:["January","February","March","April","May","June","July","August","September","October","November","December"] };
+
+  function money(v){ return (Math.round(v*100)/100).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function rateOf(s){
+    if(s === undefined || s === null) return null;
+    var x = String(s).replace(/[%٪]/g,"").trim();
+    if(!x) return null;
+    if(/^(معفى|معفي|exempt|معفاه)$/i.test(x)) return 0;
+    var n = parseFloat(x.replace(/,/g,""));
+    return isFinite(n) ? n : null;
+  }
+  function parse(txt, isPurch){
+    var out = [];
+    String(txt||"").split(/\n/).forEach(function(line){
+      line = line.trim(); if(!line) return;
+      var p = line.split(/[,;،\t]/).map(function(x){ return x.trim(); });
+      if(p.length < 3) return;
+      var val = parseFloat(String(p[1]).replace(/[,\s]/g,""));
+      var r = rateOf(p[2]);
+      if(!isFinite(val) || r === null) return;
+      var inv = true;
+      if(isPurch && p[3]) inv = !/^(لا|no|0|false|غير)$/i.test(p[3].trim());
+      out.push({ desc:p[0] || "—", val:val, rate:r, inv:inv });
+    });
+    return out;
+  }
+  function dueDate(){
+    var v = $("#month").value; if(!v) return "";
+    var y = parseInt(v.slice(0,4),10), m = parseInt(v.slice(5,7),10);
+    if(!isFinite(y) || !isFinite(m)) return "";
+    var d = new Date(y, m, 0);           // last day of the month after the period
+    return d.getDate() + " " + MONTHS[lang][d.getMonth()] + " " + d.getFullYear();
+  }
+  function row(r, isPurch){
+    var tax = r.val * r.rate / 100;
+    var shown = (r.rate === 0 ? t("exempt") : (r.rate + "%"));
+    var invCell = isPurch ? (r.rate === 0 ? "—" : (r.inv ? t("yes") : '<b style="color:#b3261e">' + t("noInv") + "</b>")) : "—";
+    return "<tr><td>" + r.desc + '</td><td class="n">' + money(r.val) + '</td><td class="n">' + shown + '</td><td class="n">' + money(tax) + "</td><td>" + invCell + "</td></tr>";
+  }
+  function calc(){
+    var sales = parse($("#sales").value, false);
+    var purch = parse($("#purch").value, true);
+    if(!sales.length && !purch.length){ $("#res").innerHTML = ""; $("#detail").innerHTML = '<p class="sub">' + t("empty") + "</p>"; return; }
+    var outTax = 0, inTax = 0, rejTax = 0, totS = 0, totP = 0;
+    sales.forEach(function(r){ outTax += r.val * r.rate / 100; totS += r.val; });
+    purch.forEach(function(r){ totP += r.val; var x = r.val * r.rate / 100; if(r.rate > 0 && r.inv) inTax += x; else rejTax += x; });
+    var net = outTax - inTax;
+    var res = '<div class="big"><span>' + t("kOut") + "</span><b>" + money(outTax) + "</b></div>" +
+              '<div class="big"><span>' + t("kIn") + "</span><b>" + money(inTax) + "</b></div>" +
+              '<div class="big hl"><span>' + (net >= 0 ? t("kNet") : t("kCredit")) + "</span><b>" + money(Math.abs(net)) + "</b></div>" +
+              '<div class="big"><span>' + t("kRej") + "</span><b>" + money(rejTax) + "</b></div>" +
+              '<div class="big"><span>' + t("kSales") + "</span><b>" + money(totS) + "</b></div>" +
+              '<div class="big"><span>' + t("kPurch") + "</span><b>" + money(totP) + "</b></div>";
+    $("#res").innerHTML = res;
+    var head = '<table class="zk"><thead><tr><th>' + t("thDesc") + '</th><th class="n">' + t("thVal") + '</th><th class="n">' + t("thRate") + '</th><th class="n">' + t("thTax") + "</th><th>" + t("thInv") + "</th></tr></thead><tbody>";
+    var html = "<h3 style='margin-top:26px'>" + t("salesH") + "</h3>" + head + sales.map(function(r){ return row(r,false); }).join("") + "</tbody></table>";
+    html += "<h3 style='margin-top:26px'>" + t("purchH") + "</h3>" + head + purch.map(function(r){ return row(r,true); }).join("") + "</tbody></table>";
+    html += '<p class="sub" style="margin-top:14px">' + t("kDue") + ": <b>" + dueDate() + "</b></p>";
+    $("#detail").innerHTML = html;
+  }
+  var SAMPLE = {
+    ar:{ sales:"مبيعات محلية, 200000, 14\nتصدير, 50000, 0", purch:"مشتريات بضاعة, 120000, 14, نعم\nمصروفات نثرية, 20000, 14, لا" },
+    en:{ sales:"Local sales, 200000, 14\nExports, 50000, 0", purch:"Goods purchases, 120000, 14, yes\nPetty expenses, 20000, 14, no" }
+  };
+  function swapSample(){
+    var other = (lang === "ar" ? "en" : "ar");
+    ["sales","purch"].forEach(function(id){
+      var el = $("#"+id); if(!el) return;
+      if(el.value.trim() === SAMPLE[other][id]) el.value = SAMPLE[lang][id];
+    });
+  }
+  function applyText(){
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === "ar" ? "rtl" : "ltr");
+    document.title = t("h1") + " | " + T[lang].brand;
+    document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = t(el.dataset.t); });
+    swapSample();
+    var lb = $("#lang"); if(lb) lb.textContent = (lang === "ar" ? "EN" : "عربي");
+    calc();
+  }
+  ["sales","purch","month"].forEach(function(id){ var el = $("#"+id); if(el) el.addEventListener("input", calc); });
+  $("#pr").addEventListener("click", function(){ window.print(); });
+  var lb = $("#lang");
+  if(lb) lb.addEventListener("click", function(){
+    lang = (lang === "ar" ? "en" : "ar");
+    localStorage.setItem("toollang", lang);
+    var u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u);
+    applyText();
+  });
+  applyText();
+})();
+</script>
+
+<script>(function(){var b=document.getElementById("mnu"),p=document.getElementById("mnup");if(!b||!p)return;function set(o){p.classList.toggle("on",o);b.setAttribute("aria-expanded",o?"true":"false");document.body.classList.toggle("mnu-open",o)}b.addEventListener("click",function(){set(!p.classList.contains("on"))});var x=p.querySelector(".x");if(x)x.addEventListener("click",function(){set(false)});p.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){set(false)})})})();</script>
+</body>
+</html>
