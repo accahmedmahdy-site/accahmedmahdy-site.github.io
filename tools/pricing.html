@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التسعير والخصم | محاسب قانوني أحمد مهدي</title>
+<meta name="description" content="حاسبة التسعير: سعر البيع من التكلفة وهامش الربح المطلوب، وأثر الخصم على الربح الفعلي.">
+<link rel="canonical" href="https://accahmedmahdy-site.github.io/tools/pricing.html">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tools.css">
+<link rel="stylesheet" href="../assets/chrome.css?v=2">
+<style>
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:8px 0}
+.big{border:1px solid var(--ln);border-radius:var(--radius);padding:16px 18px;background:var(--paper)}
+.big.hl{border-color:var(--gold)}
+.big span{display:block;font-size:13px;color:var(--mu);font-weight:600}
+.big b{display:block;font-family:var(--serif);font-size:27px;color:var(--ink);line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums}
+table.zk{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px}
+table.zk th,table.zk td{padding:8px;border-bottom:1px solid var(--ln);font-variant-numeric:tabular-nums;text-align:start}
+table.zk td.n{text-align:end;white-space:nowrap}
+table.zk tr.tot td{font-weight:700;border-top:1px solid var(--gold)}
+textarea.ta{width:100%;min-height:130px;padding:10px;border:1px solid var(--ln);border-radius:8px;font-family:inherit;font-size:14.5px;line-height:1.8}
+@media print{.acts,.bar,footer,.topbar{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap"><div class="tb-g"><span class="tb-hide-s">مكتب الإسماعيلية · خدمة عن بُعد داخل مصر ودولياً</span><span class="tb-hide">السبت إلى الخميس، 9 ص إلى 5 م</span></div><div class="tb-g"><a href="tel:+201015023275" dir="ltr">01015023275</a><a href="https://wa.me/201015023275">واتساب</a><span class="tb-lang"><a class="on" href="../">العربية</a><a href="../en/">English</a></span></div></div></div>
+<nav id="nv" class="site-header"><div class="wrap hdr-in"><a class="brand" href="../"><img class="brand-logo" src="../logo.png" alt="" width="25" height="54"><span class="brand-tx"><strong>محاسب قانوني أحمد مهدي</strong><span>حلول محاسبية متكاملة</span></span></a><div class="nl"><a href="../">الرئيسية</a><a href="../#sv">الخدمات</a><a href="./">الأدوات</a><a href="library.html">المكتبة</a><a href="../books/">الكتب</a><a href="../courses/">الكورسات</a><a href="../articles/">المقالات</a><a href="../nizam/">البرامج</a><a href="../#ct">تواصل</a></div><div class="nr"><a class="find" href="library.html" aria-label="بحث في المكتبة"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></svg><span>ابحث في المكتبة</span></a><a class="bt bo" href="https://wa.me/201015023275">استشارة مجانية</a></div><button class="mnu" id="mnu" type="button" aria-label="فتح قائمة التنقل" aria-controls="mnup" aria-expanded="false"><i></i></button></div></nav>
+<div class="mnup" id="mnup"><button class="x" type="button" aria-label="إغلاق">&times;</button><a href="../">الرئيسية</a><a href="../#sv">الخدمات</a><a href="./">الأدوات</a><a href="library.html">المكتبة</a><a href="../books/">الكتب</a><a href="../courses/">الكورسات</a><a href="../articles/">المقالات</a><a href="../nizam/">البرامج</a><a href="../#ct">تواصل</a><a class="cta" href="https://wa.me/201015023275">استشارة مجانية</a></div>
+
+<main>
+  <section class="hero">
+    <span class="eb">أداة مجانية · تعمل داخل متصفحك</span>
+    <h1>التسعير والخصم</h1>
+    <div class="rule"></div>
+    <p>طلّع سعر البيع من التكلفة والهامش، وشوف الربح الفعلي بعد الخصم.</p>
+  </section>
+  <section class="block">
+    <div class="panel"><div class="grid"><label class="f"><span>التكلفة</span><input type="number" id="cost" step="100" value="0"></label><label class="f"><span>هامش الربح المطلوب % (على سعر البيع)</span><input type="number" id="mk" step="1" value="0"></label><label class="f"><span>الخصم الممنوح للعميل %</span><input type="number" id="disc" step="1" value="0"></label></div></div>
+  </section>
+  <section class="block">
+    <h2 class="sec">النتيجة</h2>
+    <div id="out"></div>
+    <div class="acts"><button class="btn" id="pr" type="button">طباعة</button></div>
+    <p class="note"><strong>تنبيه:</strong> الحساب كله داخل متصفحك، ومفيش أي بيانات بتترفع لأي جهة. النتيجة تقديرية ومراجعتها مع المكتب بتضبطها على حالتك.</p>
+  </section>
+</main>
+
+
+<footer>
+  <span data-t="footL">© 2026 محاسب قانوني أحمد مهدي · الإسماعيلية، مصر</span>
+  <span><a href="../" data-t="footHome">الموقع</a> · <a href="https://wa.me/201015023275">01015023275</a></span>
+</footer>
+
+<script>
+(function(){"use strict";
+var $=function(s){return document.querySelector(s)};
+function num(id){var el=$(id);if(!el)return 0;var v=parseFloat(String(el.value||"").replace(/[,\s]/g,""));return isFinite(v)?v:0}
+function money(n){if(!isFinite(n))n=0;return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function pct(n){if(!isFinite(n))n=0;return (Math.round(n*100)/100).toLocaleString("en-US",{maximumFractionDigits:2})+"%"}
+
+function render(){var cost=num("#cost"),mk=num("#mk"),disc=num("#disc");
+var price=mk<100?cost/(1-mk/100):0; var net=price*(1-disc/100); var profit=net-cost;
+$("#out").innerHTML='<div class="res"><div class="big hl"><span>سعر البيع قبل الخصم</span><b>'+money(price)+'</b></div><div class="big"><span>السعر بعد الخصم</span><b>'+money(net)+'</b></div><div class="big"><span>الربح الفعلي</span><b>'+money(profit)+'</b></div><div class="big"><span>هامش الربح الفعلي</span><b>'+pct(net>0?profit/net*100:0)+'</b></div></div><p class="sub">الهامش محسوب على سعر البيع. لو بتشتغل بالربح على التكلفة (markup) راجع النتيجة على هدفك.</p>';}
+["#cost","#mk","#disc"].forEach(function(s){$(s).addEventListener("input",render)});$("#pr").addEventListener("click",function(){window.print()});render();
+})();
+</script>
+<script>(function(){var b=document.getElementById("mnu"),p=document.getElementById("mnup");if(!b||!p)return;function set(o){p.classList.toggle("on",o);b.setAttribute("aria-expanded",o?"true":"false");document.body.classList.toggle("mnu-open",o)}b.addEventListener("click",function(){set(!p.classList.contains("on"))});var x=p.querySelector(".x");if(x)x.addEventListener("click",function(){set(false)});p.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){set(false)})})})();</script>
+</body>
+</html>
+</body>
+</html>
