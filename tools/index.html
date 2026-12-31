@@ -11,13 +11,13 @@
 <link rel="stylesheet" href="assets/tools.css">
 <link rel="stylesheet" href="../assets/chrome.css?v=2">
 <style>
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px}
-.cards .card{display:block;max-width:520px;background:var(--paper);border:1px solid var(--ln);border-radius:var(--radius);padding:30px 28px;position:relative;transition:border-color .3s}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px;align-items:stretch}
+.cards .card{display:flex;flex-direction:column;max-width:100%;background:var(--paper);border:1px solid var(--ln);border-radius:var(--radius);padding:30px 28px;position:relative;transition:border-color .3s}
 .cards .card:hover{border-color:var(--gold)}
 .cards .card:before{content:"";position:absolute;inset-inline:0;top:0;height:2px;background:var(--gold)}
 .cards .card h2{font-size:24px;margin:6px 0 8px}
 .cards .card p{color:var(--mu);font-size:15px;margin-bottom:18px}
-.cards .card .go{display:inline-flex;gap:8px;align-items:center;font-weight:700;color:#141414;background:var(--gold);border-radius:var(--radius);padding:10px 18px;font-size:14.5px}
+.cards .card .go{margin-top:auto;align-self:flex-start;display:inline-flex;gap:8px;align-items:center;font-weight:700;color:#141414;background:var(--gold);border-radius:var(--radius);padding:10px 18px;font-size:14.5px}
 .cards .card:hover .go{filter:brightness(1.06)}
 </style>
 </head>
