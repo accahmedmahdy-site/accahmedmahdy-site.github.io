@@ -23,6 +23,10 @@ table.zk tr.tot td{font-weight:700;border-top:1px solid var(--gold)}
 textarea.ta{width:100%;min-height:130px;padding:10px;border:1px solid var(--ln);border-radius:8px;font-family:inherit;font-size:14.5px;line-height:1.8}
 @media print{.acts,.bar,footer,.topbar{display:none}}
 </style>
+<style>.dlbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--paper,#fffdf8);border:1px solid var(--ln,#e6ddc9);border-inline-start:4px solid var(--gold,#B08A3E);border-radius:12px;padding:14px 18px;margin:18px 0 4px}
+.dlbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold,#B08A3E);color:#1a1206;font-weight:700;text-decoration:none;border-radius:10px;padding:11px 20px;font-size:15px}
+.dlbar small{color:var(--mu,#6b7a84);font-size:13px;line-height:1.7}
+</style>
 </head>
 <body>
 
@@ -37,8 +41,13 @@ textarea.ta{width:100%;min-height:130px;padding:10px;border:1px solid var(--ln);
     <div class="rule"></div>
     <p>قارن الفائدة البسيطة بالمركبة على نفس المبلغ والنسبة والمدة.</p>
   </section>
+  <div class="dlbar">
+    <a class="dlbtn" href="downloads/interest.html" download>تحميل الأداة (نسخة أوفلاين)</a>
+    <small>ملف HTML واحد يفتح على جهازك بالدبل كليك ويشتغل بدون إنترنت، بدون أي بيانات تطلع من جهازك.</small>
+  </div>
+
   <section class="block">
-    <div class="panel"><div class="grid"><label class="f"><span>المبلغ</span><input type="number" id="p" step="1000" value="0"></label><label class="f"><span>النسبة السنوية %</span><input type="number" id="r" step="0.25" value="0"></label><label class="f"><span>عدد السنوات</span><input type="number" id="y" step="1" value="1"></label></div></div>
+    <div class="panel"><div class="grid"><label class="f"><span>المبلغ</span><input type="number" id="p" step="1000" value="0"></label><label class="f"><span>النسبة السنوية %</span><input type="number" id="r" step="0.25" value="0"></label><label class="f"><span>عدد السنوات</span><input type="number" id="y" step="1" value="1"></label><label class="f"><span>التركيب</span><select id="comp"><option value="1">سنوي</option><option value="2">نصف سنوي</option><option value="4">ربع سنوي</option><option value="12">شهري</option></select></label></div></div>
   </section>
   <section class="block">
     <h2 class="sec">النتيجة</h2>
@@ -61,12 +70,12 @@ function num(id){var el=$(id);if(!el)return 0;var v=parseFloat(String(el.value||
 function money(n){if(!isFinite(n))n=0;return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function pct(n){if(!isFinite(n))n=0;return (Math.round(n*100)/100).toLocaleString("en-US",{maximumFractionDigits:2})+"%"}
 
-function render(){var p=num("#p"),r=num("#r"),y=num("#y"),comp=$("#comp").value;
+function render(){var p=num("#p"),r=num("#r"),y=num("#y"),n=parseInt(($("#comp")||{value:"1"}).value,10)||1;
 var simple=p*r/100*y, total=p+simple;
-var comp_t=p*Math.pow(1+r/100,y), comp_i=comp_t-p;
-var eff=Math.pow(1+r/100,1)-1;
-$("#out").innerHTML='<div class="res"><div class="big"><span>فائدة بسيطة</span><b>'+money(simple)+'</b></div><div class="big"><span>الإجمالي (بسيطة)</span><b>'+money(total)+'</b></div><div class="big hl"><span>فائدة مركبة</span><b>'+money(comp_i)+'</b></div><div class="big"><span>الإجمالي (مركبة)</span><b>'+money(comp_t)+'</b></div><div class="big"><span>الفرق بين الطريقتين</span><b>'+money(comp_i-simple)+'</b></div></div><p class="sub">المركب هنا سنوي. لو التركيب شهري أو ربع سنوي، اقسم النسبة على عدد المرات واضرب المدة.</p>';}
-["#p","#r","#y"].forEach(function(s){$(s).addEventListener("input",render)});$("#pr").addEventListener("click",function(){window.print()});render();
+var comp_t=p*Math.pow(1+(r/100)/n,y*n), comp_i=comp_t-p;
+var eff=Math.pow(1+(r/100)/n,n)-1;
+$("#out").innerHTML='<div class="res"><div class="big"><span>فائدة بسيطة</span><b>'+money(simple)+'</b></div><div class="big"><span>الإجمالي (بسيطة)</span><b>'+money(total)+'</b></div><div class="big hl"><span>فائدة مركبة</span><b>'+money(comp_i)+'</b></div><div class="big"><span>الإجمالي (مركبة)</span><b>'+money(comp_t)+'</b></div><div class="big"><span>الفرق بين الطريقتين</span><b>'+money(comp_i-simple)+'</b></div></div><p class="sub">التركيب حسب اللي مختاره فوق: النسبة بتتقسم على عدد مرات التركيب في السنة والمدة بتتضرب في نفس العدد. المعدل السنوي الفعلي = (1 + النسبة ÷ عدد المرات) ^ عدد المرات − 1.</p>';}
+["#p","#r","#y","#comp"].forEach(function(s){var el=$(s);if(el)el.addEventListener("input",render);if(el&&s==="#comp")el.addEventListener("change",render)});var pr=$("#pr");if(pr)pr.addEventListener("click",function(){window.print()});render();
 })();
 </script>
 <script>(function(){var b=document.getElementById("mnu"),p=document.getElementById("mnup");if(!b||!p)return;function set(o){p.classList.toggle("on",o);b.setAttribute("aria-expanded",o?"true":"false");document.body.classList.toggle("mnu-open",o)}b.addEventListener("click",function(){set(!p.classList.contains("on"))});var x=p.querySelector(".x");if(x)x.addEventListener("click",function(){set(false)});p.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){set(false)})})})();</script>
