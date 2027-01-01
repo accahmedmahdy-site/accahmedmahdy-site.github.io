@@ -28,7 +28,28 @@
  }
  function dirOf(p) { var i = p.lastIndexOf('/'); return i < 0 ? '' : p.slice(0, i); }
 
- var EMBEDDED = {"updated":"2027-01-01","note":"youtube_id فاضي = مفيش زرار. حط الـid بس وهو يظهر لوحده.","tools":[{"slug":"deadlines","file":"tools/deadlines.html","title":"مواعيد الإقرارات الضريبية","youtube_id":"","key":"deadlines"},{"slug":"salary","file":"tools/salary.html","title":"حاسبة المرتب والتأمينات","youtube_id":"","key":"salary"},{"slug":"project","file":"tools/project.html","title":"تقييم المشروعات الاستثمارية","youtube_id":"","key":"project"},{"slug":"depreciation","file":"tools/depreciation.html","title":"جداول الإهلاك","youtube_id":"","key":"depreciation"},{"slug":"taxes","file":"tools/taxes.html","title":"حاسبات الضرائب","youtube_id":"","key":"taxes"},{"slug":"library","file":"tools/library.html","title":"بحث المكتبة المحاسبية","youtube_id":"","key":"library"},{"slug":"invoice","file":"tools/invoice.html","title":"فحص الفواتير الإلكترونية","youtube_id":"","key":"invoice"},{"slug":"zakat","file":"tools/zakat.html","title":"حاسبة الزكاة","youtube_id":"","key":"zakat"},{"slug":"audit-sim","file":"tools/audit-sim.html","title":"محاكي المراجعة","youtube_id":"","key":"audit-sim"},{"slug":"taqfeet","file":"tools/taqfeet.html","title":"تفقيط المبلغ","youtube_id":"","key":"taqfeet"},{"slug":"loan","file":"tools/loan.html","title":"حاسبة القروض","youtube_id":"","key":"loan"},{"slug":"breakeven","file":"tools/breakeven.html","title":"نقطة التعادل","youtube_id":"","key":"breakeven"},{"slug":"journal","file":"tools/journal.html","title":"مساعد القيود","youtube_id":"","key":"journal"},{"slug":"aging","file":"tools/aging.html","title":"أعمار الديون","youtube_id":"","key":"aging"},{"slug":"landed-cost","file":"tools/landed-cost.html","title":"تكلفة الشحنة","youtube_id":"","key":"landed-cost"},{"slug":"materiality","file":"tools/materiality.html","title":"الأهمية النسبية","youtube_id":"","key":"materiality"},{"slug":"ratios","file":"tools/ratios.html","title":"تحليل النسب المالية","youtube_id":"","key":"ratios"},{"slug":"feasibility","file":"tools/feasibility.html","title":"مؤشرات دراسة الجدوى","youtube_id":"","key":"feasibility"},{"slug":"pricing","file":"tools/pricing.html","title":"التسعير والخصم","youtube_id":"","key":"pricing"},{"slug":"sampling","file":"tools/sampling.html","title":"عينات المراجعة","youtube_id":"","key":"sampling"},{"slug":"compare-offers","file":"tools/compare-offers.html","title":"مقارنة عرضين","youtube_id":"","key":"compare-offers"},{"slug":"journal-check","file":"tools/journal-check.html","title":"فحص قيود اليومية","youtube_id":"","key":"journal-check"},{"slug":"benford","file":"tools/benford.html","title":"تحليل بنفورد","youtube_id":"","key":"benford"},{"slug":"reconcile","file":"tools/reconcile.html","title":"مطابقة ملفين","youtube_id":"","key":"reconcile"},{"slug":"clean-data","file":"tools/clean-data.html","title":"تنظيف البيانات","youtube_id":"","key":"clean-data"},{"slug":"vendors","file":"tools/vendors.html","title":"فحص الموردين","youtube_id":"","key":"vendors"},{"slug":"trial-balance","file":"tools/trial-balance.html","title":"تحليل الميزان","youtube_id":"","key":"trial-balance"},{"slug":"audit-opinion","file":"tools/audit-opinion.html","title":"مساعد رأي المراجع","youtube_id":"","key":"audit-opinion"},{"slug":"interest","file":"tools/interest.html","title":"الفائدة","youtube_id":"","key":"interest"},{"slug":"percent-change","file":"tools/percent-change.html","title":"نسبة التغير","youtube_id":"","key":"percent-change"},{"slug":"vat-return","file":"tools/vat-return.html","title":"إقرار القيمة المضافة الشهري","youtube_id":"","key":"vat-return"}],"extensions":[{"id":"tax-portal","file":"tools/tax-portal.html","title":"أدوات المهدي — بوابة الضرائب","youtube_id":"Vb53t8_L9zA","match":"بوابة الضرائب"},{"id":"eta-invoices","file":"nizam/eta-invoices.html","title":"أدوات المهدي — تنزيل الفواتير الإلكترونية","youtube_id":"","match":"تنزيل الفواتير"}],"programs":[{"key":"erp-overview","title":"نظرة عامة على نظام الصفوة","match":"","youtube_id":""},{"key":"erp-ocr","title":"صورة الفاتورة تبقى قيد","match":"صورة الفاتورة","youtube_id":"CEnCyUkbcrY"},{"key":"erp-aging","title":"أرصدة العملاء وأعمار الديون","match":"أعمار الديون","youtube_id":""},{"key":"erp-deadlines","title":"مواعيد ضريبية لكل عميل","match":"مواعيد ضريبية","youtube_id":""},{"key":"erp-log","title":"سجل تغييرات","match":"سجل تغييرات","youtube_id":"poONZXa2eqU"},{"key":"erp-invoice","title":"فاتورة عربية كاملة","match":"فاتورة عربية","youtube_id":"jW9Z77FYNl4"},{"key":"erp-expenses","title":"مرتبات ومصروفات","match":"مرتبات","youtube_id":""},{"key":"erp-vat","title":"إقرار القيمة المضافة","match":"القيمة المضافة","youtube_id":""},{"key":"erp-reports","title":"تقارير","match":"","youtube_id":""},{"key":"erp-portal","title":"بوابة عميل","match":"بوابة عميل","youtube_id":""}]};
+ // الفيديو بيظهر بس لو ميعاد النشر عدّى وفعلًا بقى متاح (مش private)
+ function isPublic(id) {
+ return new Promise(function (res) {
+ var done = false, im = new Image();
+ var t = setTimeout(function () { if (!done) { done = true; res(false); } }, 4000);
+ im.onload = function () { if (!done) { done = true; clearTimeout(t); res(true); } };
+ im.onerror = function () { if (!done) { done = true; clearTimeout(t); res(false); } };
+ im.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg?cb=' + Date.now();
+ });
+ }
+ function gate(e) {
+ if (!e || !e.youtube_id) return Promise.resolve(false);
+ if (DEMO) return Promise.resolve(true);
+ if (e.publishAt) {
+ var at = Date.parse(e.publishAt);
+ if (!isNaN(at) && Date.now() < at) return Promise.resolve(false);
+ return isPublic(e.youtube_id);
+ }
+ return Promise.resolve(true);
+ }
+
+ var EMBEDDED = {"updated":"2027-01-01","note":"youtube_id فاضي = مفيش زرار. حط الـid بس وهو يظهر لوحده.","tools":[{"slug":"deadlines","file":"tools/deadlines.html","title":"مواعيد الإقرارات الضريبية","youtube_id":"","key":"deadlines"},{"slug":"salary","file":"tools/salary.html","title":"حاسبة المرتب والتأمينات","youtube_id":"","key":"salary"},{"slug":"project","file":"tools/project.html","title":"تقييم المشروعات الاستثمارية","youtube_id":"","key":"project"},{"slug":"depreciation","file":"tools/depreciation.html","title":"جداول الإهلاك","youtube_id":"","key":"depreciation"},{"slug":"taxes","file":"tools/taxes.html","title":"حاسبات الضرائب","youtube_id":"","key":"taxes"},{"slug":"library","file":"tools/library.html","title":"بحث المكتبة المحاسبية","youtube_id":"","key":"library"},{"slug":"invoice","file":"tools/invoice.html","title":"فحص الفواتير الإلكترونية","youtube_id":"","key":"invoice"},{"slug":"zakat","file":"tools/zakat.html","title":"حاسبة الزكاة","youtube_id":"","key":"zakat"},{"slug":"audit-sim","file":"tools/audit-sim.html","title":"محاكي المراجعة","youtube_id":"","key":"audit-sim"},{"slug":"taqfeet","file":"tools/taqfeet.html","title":"تفقيط المبلغ","youtube_id":"","key":"taqfeet"},{"slug":"loan","file":"tools/loan.html","title":"حاسبة القروض","youtube_id":"","key":"loan"},{"slug":"breakeven","file":"tools/breakeven.html","title":"نقطة التعادل","youtube_id":"","key":"breakeven"},{"slug":"journal","file":"tools/journal.html","title":"مساعد القيود","youtube_id":"","key":"journal"},{"slug":"aging","file":"tools/aging.html","title":"أعمار الديون","youtube_id":"","key":"aging"},{"slug":"landed-cost","file":"tools/landed-cost.html","title":"تكلفة الشحنة","youtube_id":"","key":"landed-cost"},{"slug":"materiality","file":"tools/materiality.html","title":"الأهمية النسبية","youtube_id":"","key":"materiality"},{"slug":"ratios","file":"tools/ratios.html","title":"تحليل النسب المالية","youtube_id":"","key":"ratios"},{"slug":"feasibility","file":"tools/feasibility.html","title":"مؤشرات دراسة الجدوى","youtube_id":"","key":"feasibility"},{"slug":"pricing","file":"tools/pricing.html","title":"التسعير والخصم","youtube_id":"","key":"pricing"},{"slug":"sampling","file":"tools/sampling.html","title":"عينات المراجعة","youtube_id":"","key":"sampling"},{"slug":"compare-offers","file":"tools/compare-offers.html","title":"مقارنة عرضين","youtube_id":"","key":"compare-offers"},{"slug":"journal-check","file":"tools/journal-check.html","title":"فحص قيود اليومية","youtube_id":"","key":"journal-check"},{"slug":"benford","file":"tools/benford.html","title":"تحليل بنفورد","youtube_id":"","key":"benford"},{"slug":"reconcile","file":"tools/reconcile.html","title":"مطابقة ملفين","youtube_id":"","key":"reconcile"},{"slug":"clean-data","file":"tools/clean-data.html","title":"تنظيف البيانات","youtube_id":"","key":"clean-data"},{"slug":"vendors","file":"tools/vendors.html","title":"فحص الموردين","youtube_id":"","key":"vendors"},{"slug":"trial-balance","file":"tools/trial-balance.html","title":"تحليل الميزان","youtube_id":"","key":"trial-balance"},{"slug":"audit-opinion","file":"tools/audit-opinion.html","title":"مساعد رأي المراجع","youtube_id":"","key":"audit-opinion"},{"slug":"interest","file":"tools/interest.html","title":"الفائدة","youtube_id":"","key":"interest"},{"slug":"percent-change","file":"tools/percent-change.html","title":"نسبة التغير","youtube_id":"","key":"percent-change"},{"slug":"vat-return","file":"tools/vat-return.html","title":"إقرار القيمة المضافة الشهري","youtube_id":"","key":"vat-return"}],"extensions":[{"id":"tax-portal","file":"tools/tax-portal.html","title":"أدوات المهدي — بوابة الضرائب","youtube_id":"Vb53t8_L9zA","match":"بوابة الضرائب"},{"id":"eta-invoices","file":"nizam/eta-invoices.html","title":"أدوات المهدي — تنزيل الفواتير الإلكترونية","youtube_id":"","match":"تنزيل الفواتير"}],"programs":[{"key":"erp-overview","title":"نظرة عامة على نظام الصفوة","match":"","youtube_id":""},{"key":"erp-ocr","title":"صورة الفاتورة تبقى قيد","match":"صورة الفاتورة","youtube_id":"CEnCyUkbcrY","publishAt":"2027-01-02T18:00:00+02:00"},{"key":"erp-aging","title":"أرصدة العملاء وأعمار الديون","match":"أعمار الديون","youtube_id":""},{"key":"erp-deadlines","title":"مواعيد ضريبية لكل عميل","match":"مواعيد ضريبية","youtube_id":""},{"key":"erp-log","title":"سجل تغييرات","match":"سجل تغييرات","youtube_id":"poONZXa2eqU","publishAt":"2027-01-03T18:00:00+02:00"},{"key":"erp-invoice","title":"فاتورة عربية كاملة","match":"فاتورة عربية","youtube_id":"jW9Z77FYNl4","publishAt":"2027-01-04T18:00:00+02:00"},{"key":"erp-expenses","title":"مرتبات ومصروفات","match":"مرتبات","youtube_id":""},{"key":"erp-vat","title":"إقرار القيمة المضافة","match":"القيمة المضافة","youtube_id":""},{"key":"erp-reports","title":"تقارير","match":"","youtube_id":""},{"key":"erp-portal","title":"بوابة عميل","match":"بوابة عميل","youtube_id":""}]};
  (window.fetch ? fetch(JSON_URL, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return EMBEDDED; }) : Promise.resolve(EMBEDDED)).then(function (data) {
  style();
  var here = location.pathname.replace(/\/$/, '/index.html');
@@ -55,7 +76,7 @@
  if (!match) return;
  if (!match.youtube_id && !DEMO) return;
  if (card.querySelector('.watch')) return;
- card.appendChild(btn(match.youtube_id));
+ gate(match).then(function (ok) { if (ok && !card.querySelector('.watch')) card.appendChild(btn(match.youtube_id)); });
  });
  }
 
@@ -68,10 +89,13 @@
  if (page.indexOf('en/') === 0 && all[j].file.replace(/^.*\//, '').replace(/\.html$/, '') === pageSlug) { entry = all[j]; break; }
  }
  if (entry && (entry.youtube_id || DEMO)) {
+ gate(entry).then(function (ok) {
+ if (!ok) return;
  var hero = document.querySelector('.hero p') || document.querySelector('.ph p');
  if (hero && !document.querySelector('.hero .watch, .ph .watch')) {
  hero.parentNode.insertBefore(btn(entry.youtube_id, null, 'hero-w'), hero.nextSibling);
  }
+ });
  }
 
  // 3) أقسام البرامج في /nizam/ — بالمطابقة على نص العنوان (match)
@@ -88,7 +112,7 @@
  if (m && txt.indexOf(m) >= 0) { p = progs[k]; break; }
  }
  if (!p || (!p.youtube_id && !DEMO) || cd.querySelector('.watch')) return;
- cd.appendChild(btn(p.youtube_id));
+ gate(p).then(function (ok) { if (ok && !cd.querySelector('.watch')) cd.appendChild(btn(p.youtube_id)); });
  });
  }
 
@@ -102,7 +126,7 @@
  var box = hs[i].parentElement && hs[i].parentElement.parentElement;
  var dl = box && box.querySelector('a[download]');
  if (dl && dl.parentNode && !dl.parentNode.querySelector('.watch')) {
- dl.parentNode.appendChild(btn(ex.youtube_id));
+ gate(ex).then(function (ok) { if (ok && dl.parentNode && !dl.parentNode.querySelector('.watch')) dl.parentNode.appendChild(btn(ex.youtube_id)); });
  }
  break;
  }
