@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تفقيط المبالغ | محاسب قانوني أحمد مهدي</title>
-<meta name="description" content="تفقيط المبلغ بالجنيه والقرش كتابةً، جاهز للشيكات والإيصالات، بدون أي رفع بيانات.">
+<meta name="description" content="تفقيط المبلغ كتابةً بأي عملة عربية أو أجنبية، بالعربي والإنجليزي، جاهز للشيكات والإيصالات، بدون أي رفع بيانات.">
 <link rel="canonical" href="https://accahmedmahdy-site.github.io/tools/taqfeet.html">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -27,33 +27,42 @@ textarea.ta{width:100%;min-height:130px;padding:10px;border:1px solid var(--ln);
 .dlbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold,#B08A3E);color:#1a1206;font-weight:700;text-decoration:none;border-radius:10px;padding:11px 20px;font-size:15px}
 .dlbar small{color:var(--mu,#6b7a84);font-size:13px;line-height:1.7}
 </style>
-</head>
+<style>
+.res .big.wide{grid-column:1/-1}
+.res .big b.w{font-family:var(--sans);font-size:20px;line-height:1.95;font-weight:700}
+.res .big b[dir=ltr]{font-family:var(--sans)}
+.res .big b{font-size:24px}
+.res .big b[dir=ltr]{white-space:nowrap}
+@media(max-width:520px){.res .big b.w{font-size:17.5px;line-height:2}.res .big b{font-size:21px}}
+</style></head>
 <body>
 
-<div class="topbar"><div class="wrap"><div class="tb-g"><span class="tb-hide-s">مكتب الإسماعيلية · خدمة عن بُعد داخل مصر ودولياً</span><span class="tb-hide">السبت إلى الخميس، 9 ص إلى 5 م</span></div><div class="tb-g"><a href="tel:+201015023275" dir="ltr">01015023275</a><a href="https://wa.me/201015023275">واتساب</a><span class="tb-lang"><a class="on" href="../">العربية</a><a href="../en/">English</a></span></div></div></div>
-<nav id="nv" class="site-header"><div class="wrap hdr-in"><a class="brand" href="../"><img class="brand-logo" src="../logo.png" alt="" width="25" height="54"><span class="brand-tx"><strong>محاسب قانوني أحمد مهدي</strong><span>حلول محاسبية متكاملة</span></span></a><div class="nl"><a href="../">الرئيسية</a><a href="../#sv">الخدمات</a><a href="./">الأدوات</a><a href="library.html">المكتبة</a><a href="../books/">الكتب</a><a href="../courses/">الكورسات</a><a href="../articles/">المقالات</a><a href="../nizam/">البرامج</a><a href="../#ct">تواصل</a></div><div class="nr"><a class="find" href="library.html" aria-label="بحث في المكتبة"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></svg><span>ابحث في المكتبة</span></a><a class="bt bo" href="https://wa.me/201015023275">استشارة مجانية</a></div><button class="mnu" id="mnu" type="button" aria-label="فتح قائمة التنقل" aria-controls="mnup" aria-expanded="false"><i></i></button></div></nav>
-<div class="mnup" id="mnup"><button class="x" type="button" aria-label="إغلاق">&times;</button><a href="../">الرئيسية</a><a href="../#sv">الخدمات</a><a href="./">الأدوات</a><a href="library.html">المكتبة</a><a href="../books/">الكتب</a><a href="../courses/">الكورسات</a><a href="../articles/">المقالات</a><a href="../nizam/">البرامج</a><a href="../#ct">تواصل</a><a class="cta" href="https://wa.me/201015023275">استشارة مجانية</a></div>
+<div class="topbar"><div class="wrap"><div class="tb-g"><span class="tb-hide-s" data-t="tb1">مكتب الإسماعيلية · خدمة عن بُعد داخل مصر ودولياً</span><span class="tb-hide" data-t="tb2">السبت إلى الخميس، 9 ص إلى 5 م</span></div><div class="tb-g"><a href="tel:+201015023275" dir="ltr">01015023275</a><a href="https://wa.me/201015023275" data-t="wa">واتساب</a><span class="tb-lang"><a class="on" id="lgar" href="?lang=ar">العربية</a><a id="lgen" href="?lang=en">English</a></span></div></div></div>
+<nav id="nv" class="site-header"><div class="wrap hdr-in"><a class="brand" href="../"><img class="brand-logo" src="../logo.png" alt="" width="25" height="54"><span class="brand-tx"><strong data-t="brand">محاسب قانوني أحمد مهدي</strong><span data-t="brandSub">حلول محاسبية متكاملة</span></span></a><div class="nl"><a href="../" data-t="navHome">الرئيسية</a><a href="../#sv" data-t="navServices">الخدمات</a><a href="./" data-t="navTools">الأدوات</a><a href="library.html" data-t="navLib">المكتبة</a><a href="../books/" data-t="navBooks">الكتب</a><a href="../courses/" data-t="navCourses">الكورسات</a><a href="../articles/" data-t="navArticles">المقالات</a><a href="../nizam/" data-t="navSoftware">البرامج</a><a href="../#ct" data-t="navContact">تواصل</a></div><div class="nr"><a class="find" href="library.html" aria-label="بحث في المكتبة"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></svg><span data-t="find">ابحث في المكتبة</span></a><button class="lang" id="lang" type="button">EN</button><a class="bt bo" href="https://wa.me/201015023275" data-t="cta">استشارة مجانية</a></div><button class="mnu" id="mnu" type="button" aria-label="فتح قائمة التنقل" aria-controls="mnup" aria-expanded="false"><i></i></button></div></nav>
+<div class="mnup" id="mnup"><button class="x" type="button" aria-label="إغلاق">&times;</button><a href="../" data-t="navHome">الرئيسية</a><a href="../#sv" data-t="navServices">الخدمات</a><a href="./" data-t="navTools">الأدوات</a><a href="library.html" data-t="navLib">المكتبة</a><a href="../books/" data-t="navBooks">الكتب</a><a href="../courses/" data-t="navCourses">الكورسات</a><a href="../articles/" data-t="navArticles">المقالات</a><a href="../nizam/" data-t="navSoftware">البرامج</a><a href="../#ct" data-t="navContact">تواصل</a><a class="cta" href="https://wa.me/201015023275" data-t="cta">استشارة مجانية</a></div>
 
 <main>
   <section class="hero">
-    <span class="eb">أداة مجانية · تعمل داخل متصفحك</span>
-    <h1>تفقيط المبلغ</h1>
+    <span class="eb" data-t="eb">أداة مجانية · تعمل داخل متصفحك</span>
+    <h1 data-t="h1">تفقيط المبلغ</h1>
     <div class="rule"></div>
-    <p>اكتب المبلغ رقمًا، وتطلع الصياغة جاهزة للشيك أو الإيصال.</p>
+    <p data-t="lead">اكتب المبلغ واختر العملة، وتطلع الصياغة جاهزة للشيك أو الإيصال — بالعربي أو بالإنجليزي حسب لغة الصفحة.</p>
   </section>
   <div class="dlbar">
-    <a class="dlbtn" href="downloads/taqfeet.html" download>تحميل الأداة (نسخة أوفلاين)</a>
-    <small>ملف HTML واحد يفتح على جهازك بالدبل كليك ويشتغل بدون إنترنت، بدون أي بيانات تطلع من جهازك.</small>
+    <a class="dlbtn" href="downloads/taqfeet.html" download data-t="dl">تحميل الأداة (نسخة أوفلاين)</a>
+    <small data-t="dlS">ملف HTML واحد يفتح على جهازك بالدبل كليك ويشتغل بدون إنترنت.</small>
   </div>
-
   <section class="block">
-    <div class="panel"><div class="grid"><label class="f"><span>المبلغ بالجنيه</span><input type="number" id="amt" inputmode="decimal" min="0" step="0.25" value="0"></label></div></div>
+    <div class="panel"><div class="grid">
+      <label class="f"><span data-t="curL">العملة</span><select id="cur" aria-label="العملة"></select></label>
+      <label class="f"><span data-t="amtL">المبلغ</span><input type="number" id="amt" inputmode="decimal" min="0" step="0.01" value="1250.5" dir="ltr"></label>
+    </div><p class="sub" data-t="hint">الكسور بتتظبط على عملة البلد: قرش، هللة، فلس، مليم… والعملات اللي كسورها ثلاثة أرقام (دينار كويتي وبحريني وأردني وعراقي وليبي وتونسي، وريال عماني) بتتحسب بالألف، والأوقية الموريتانية بتتقسم خمسة.</p></div>
   </section>
   <section class="block">
-    <h2 class="sec">النتيجة</h2>
+    <h2 class="sec" data-t="resH">النتيجة</h2>
     <div id="out"></div>
-    <div class="acts"><button class="btn" id="pr" type="button">طباعة</button></div>
-    <p class="note"><strong>تنبيه:</strong> الحساب كله داخل متصفحك، ومفيش أي بيانات بتترفع لأي جهة. النتيجة تقديرية ومراجعتها مع المكتب بتضبطها على حالتك.</p>
+    <div class="acts"><button class="btn" id="cp" type="button" data-t="copy">نسخ الصياغة</button><button class="btn ghost" id="pr" type="button" data-t="print">طباعة</button></div>
+    <p class="note" data-th="note"><strong>تنبيه:</strong> الحساب كله داخل متصفحك، ومفيش أي بيانات بتترفع لأي جهة. راجع الصياغة قبل الشيك.</p>
   </section>
 </main>
 
@@ -64,26 +73,451 @@ textarea.ta{width:100%;min-height:130px;padding:10px;border:1px solid var(--ln);
 </footer>
 
 <script>
-(function(){"use strict";
-var $=function(s){return document.querySelector(s)};
-function num(id){var el=$(id);if(!el)return 0;var v=parseFloat(String(el.value||"").replace(/[,\s]/g,""));return isFinite(v)?v:0}
-function money(n){if(!isFinite(n))n=0;return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
-function pct(n){if(!isFinite(n))n=0;return (Math.round(n*100)/100).toLocaleString("en-US",{maximumFractionDigits:2})+"%"}
+/* محرك التفقيط — عربي وإنجليزي، 32 عملة */
+var TQ = (function () {
+  "use strict";
 
-var ones=["","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة","عشرة","أحد عشر","اثنا عشر","ثلاثة عشر","أربعة عشر","خمسة عشر","ستة عشر","سبعة عشر","ثمانية عشر","تسعة عشر"];
-var tens=["","","عشرون","ثلاثون","أربعون","خمسون","ستون","سبعون","ثمانون","تسعون"];
-var hund=["","مئة","مئتان","ثلاثمئة","أربعمئة","خمسمئة","ستمئة","سبعمئة","ثمانمئة","تسعمئة"];
-function g3(n){var out=[],h=Math.floor(n/100),r=n%100;if(h)out.push(hund[h]);if(r){if(r<20)out.push(ones[r]);else{var o=r%10,t=Math.floor(r/10);if(o)out.push(ones[o]);out.push(tens[t]);}}return out.join(" و");}
-function words(n){if(n===0)return "صفر";var parts=[],sc=[[1e9,"مليار","ملياران","مليارات","مليارًا"],[1e6,"مليون","مليونان","ملايين","مليونًا"],[1e3,"ألف","ألفان","آلاف","ألفًا"]];for(var i=0;i<sc.length;i++){var v=sc[i][0],s=Math.floor(n/v);n=n%v;if(!s)continue;if(s===1)parts.push(sc[i][1]);else if(s===2)parts.push(sc[i][2]);else parts.push(g3(s)+" "+(s<=10?sc[i][3]:sc[i][4]));}if(n)parts.push(g3(n));return parts.join(" و");}
-function render(){var v=num("#amt");if(v<0)v=0;var int=Math.floor(v),fr=Math.round((v-int)*100);if(fr===100){int++;fr=0}
-var s="فقط "+words(int)+" جنيهًا مصريًا";if(fr)s+=" و"+words(fr)+" قرشًا";s+=" لا غير";
-$("#out").innerHTML='<div class="res"><div class="big hl"><span>المبلغ كتابةً</span><b style="font-size:20px;line-height:1.8">'+s+'</b></div><div class="big"><span>المبلغ رقمًا</span><b>'+money(v)+'</b></div></div>';}
-$("#amt").addEventListener("input",render);$("#pr").addEventListener("click",function(){window.print()});render();
+  /* ---------- الأرقام العربية ---------- */
+  var HUND = ['', 'مئة', 'مئتان', 'ثلاثمئة', 'أربعمئة', 'خمسمئة', 'ستمئة', 'سبعمئة', 'ثمانمئة', 'تسعمئة'];
+  var TENS = ['', '', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
+  var NUM_M = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة', 'عشرة'];
+  var NUM_F = ['', 'واحدة', 'اثنتان', 'ثلاث', 'أربع', 'خمس', 'ست', 'سبع', 'ثمان', 'تسع', 'عشر'];
+
+  // n: 1..10 — g: جنس المعدود (m/f). 3-10 تخالف المعدود.
+  function unitWord(n, g) {
+    return g === 'm' ? NUM_M[n] : NUM_F[n];
+  }
+  // n: 11..19
+  function teenWord(n, g) {
+    if (n === 11) return g === 'm' ? 'أحد عشر' : 'إحدى عشرة';
+    if (n === 12) return g === 'm' ? 'اثنا عشر' : 'اثنتا عشرة';
+    var u = n - 10;
+    return unitWord(u, g) + (g === 'm' ? ' عشر' : ' عشرة');
+  }
+  // n: 1..999 — construct: صيغة الإضافة (مئتا قبل المعدود)
+  function arNum(n, g, construct) {
+    var out = [], h = Math.floor(n / 100), r = n % 100;
+    if (h) out.push(h === 2 ? (construct && r === 0 ? 'مئتا' : 'مئتان') : HUND[h]);
+    if (r) {
+      if (r <= 10) out.push(unitWord(r, g));
+      else if (r < 20) out.push(teenWord(r, g));
+      else {
+        var u = r % 10, t = Math.floor(r / 10), s = [];
+        if (u) s.push(unitWord(u, g));
+        s.push(TENS[t]);
+        out.push(s.join(' و'));
+      }
+    }
+    return out.join(' و');
+  }
+
+  var SCALES = [
+    { v: 1e12, s: 'تريليون', d: 'تريليونان', dc: 'تريليونا', p: 'تريليونات' },
+    { v: 1e9, s: 'مليار', d: 'ملياران', dc: 'مليارا', p: 'مليارات' },
+    { v: 1e6, s: 'مليون', d: 'مليونان', dc: 'مليونا', p: 'ملايين' },
+    { v: 1e3, s: 'ألف', d: 'ألفان', dc: 'ألفا', p: 'آلاف' }
+  ];
+  // مجموعة مضاعفات (آلاف/ملايين...) — c: 1..999
+  function scaleWords(c, sc, last) {
+    if (c === 1) return sc.s;
+    if (c === 2) return last ? sc.dc : sc.d;
+    if (c <= 10) return arNum(c, 'm') + ' ' + sc.p;
+    if (c < 100) return arNum(c, 'm') + ' ' + sc.s;
+    return arNum(c, 'm', true) + ' ' + sc.s;
+  }
+
+  // صيغة اسم العملة حسب العدد (1..999)
+  function curForm(c, cur) {
+    var one = cur.base + (cur.g === 'm' ? ' واحد' : ' واحدة');
+    if (c === 1) return one;
+    if (c === 2) return cur.dual;
+    if (c <= 10) return cur.pl;
+    if (c < 100) return cur.acc;
+    var t = c % 100;
+    if (t === 0) return cur.base;
+    if (t === 1) return one;
+    if (t === 2) return cur.dual;
+    if (t <= 10) return cur.pl;
+    return cur.acc;
+  }
+  // المجموعة الأخيرة (1..999) مع اسم العملة
+  function unitsPhrase(c, cur) {
+    if (c === 1 || c === 2) return curForm(c, cur);
+    if (c <= 10) return arNum(c, cur.g) + ' ' + cur.pl;
+    if (c < 100) return arNum(c, cur.g) + ' ' + cur.acc;
+    if (c % 100 === 0) return arNum(c, cur.g, true) + ' ' + cur.base;
+    var h = Math.floor(c / 100), r = c % 100;
+    var pre = (h === 2 ? 'مئتان' : HUND[h]);
+    return pre + ' و' + unitsPhrase(r, cur);
+  }
+  function arAmount(n, cur) {
+    if (!n) return 'صفر ' + cur.base;
+    var rest = n, segs = [];
+    for (var i = 0; i < SCALES.length; i++) {
+      var sc = SCALES[i], c = Math.floor(rest / sc.v);
+      rest = rest % sc.v;
+      if (c) segs.push({ c: c, sc: sc });
+    }
+    var parts = [];
+    for (var j = 0; j < segs.length; j++) {
+      parts.push(scaleWords(segs[j].c, segs[j].sc, j === segs.length - 1 && rest === 0));
+    }
+    if (rest) { parts.push(unitsPhrase(rest, cur)); return parts.join(' و'); }
+    return parts.join(' و') + ' ' + cur.base;
+  }
+
+  /* ---------- English ---------- */
+  var E1 = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  var E10 = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  var ESC = [{ v: 1e12, s: 'trillion' }, { v: 1e9, s: 'billion' }, { v: 1e6, s: 'million' }, { v: 1e3, s: 'thousand' }];
+  function enUnder1000(n) {
+    var out = [], h = Math.floor(n / 100), r = n % 100;
+    if (h) out.push(E1[h] + ' hundred');
+    if (r) {
+      var w = r < 20 ? E1[r] : (E10[Math.floor(r / 10)] + (r % 10 ? '-' + E1[r % 10] : ''));
+      out.push((h ? 'and ' : '') + w);
+    }
+    return out.join(' ');
+  }
+  function enWords(n) {
+    if (!n) return 'zero';
+    var rest = n, parts = [];
+    for (var i = 0; i < ESC.length; i++) {
+      var c = Math.floor(rest / ESC[i].v);
+      rest = rest % ESC[i].v;
+      if (c) parts.push(enUnder1000(c) + ' ' + ESC[i].s);
+    }
+    if (rest) parts.push(enUnder1000(rest));
+    return parts.join(' ');
+  }
+  function enPlural(word, pl, n) { return n === 1 ? word : pl; }
+
+  /* ---------- العملات ---------- */
+  function C(code, dec, ar, en) { return { code: code, dec: dec, div: dec === 3 ? 1000 : 100, ar: ar, en: en }; }
+  function A(base, dual, pl, acc, g) { return { base: base, dual: dual, pl: pl, acc: acc, g: g }; }
+  function S(base, dual, pl, acc, g) { return { base: base, dual: dual, pl: pl, acc: acc, g: g }; }
+
+  var CURRENCIES = [
+    { code: 'EGP', dec: 2, group: 'ar', nameAr: 'جنيه مصري', nameEn: 'Egyptian pound',
+      ar: A('جنيه مصري', 'جنيهان مصريان', 'جنيهات مصرية', 'جنيهًا مصريًا', 'm'),
+      subAr: S('قرش', 'قرشان', 'قروش', 'قرشًا', 'm'),
+      en: { one: 'Egyptian pound', pl: 'Egyptian pounds', s1: 'piastre', sp: 'piastres' } },
+    { code: 'SAR', dec: 2, group: 'ar', nameAr: 'ريال سعودي', nameEn: 'Saudi riyal',
+      ar: A('ريال سعودي', 'ريالان سعوديان', 'ريالات سعودية', 'ريالًا سعوديًا', 'm'),
+      subAr: S('هللة', 'هللتان', 'هللات', 'هللةً', 'f'),
+      en: { one: 'Saudi riyal', pl: 'Saudi riyals', s1: 'halala', sp: 'halalas' } },
+    { code: 'AED', dec: 2, group: 'ar', nameAr: 'درهم إماراتي', nameEn: 'UAE dirham',
+      ar: A('درهم إماراتي', 'درهمان إماراتيان', 'دراهم إماراتية', 'درهمًا إماراتيًا', 'm'),
+      subAr: S('فلس', 'فلسان', 'فلوس', 'فلسًا', 'm'),
+      en: { one: 'UAE dirham', pl: 'UAE dirhams', s1: 'fils', sp: 'fils' } },
+    { code: 'KWD', dec: 3, group: 'ar', nameAr: 'دينار كويتي', nameEn: 'Kuwaiti dinar',
+      ar: A('دينار كويتي', 'ديناران كويتيان', 'دنانير كويتية', 'دينارًا كويتيًا', 'm'),
+      subAr: S('فلس', 'فلسان', 'فلوس', 'فلسًا', 'm'),
+      en: { one: 'Kuwaiti dinar', pl: 'Kuwaiti dinars', s1: 'fils', sp: 'fils' } },
+    { code: 'QAR', dec: 2, group: 'ar', nameAr: 'ريال قطري', nameEn: 'Qatari riyal',
+      ar: A('ريال قطري', 'ريالان قطريان', 'ريالات قطرية', 'ريالًا قطريًا', 'm'),
+      subAr: S('درهم', 'درهمان', 'دراهم', 'درهمًا', 'm'),
+      en: { one: 'Qatari riyal', pl: 'Qatari riyals', s1: 'dirham', sp: 'dirhams' } },
+    { code: 'BHD', dec: 3, group: 'ar', nameAr: 'دينار بحريني', nameEn: 'Bahraini dinar',
+      ar: A('دينار بحريني', 'ديناران بحرينيان', 'دنانير بحرينية', 'دينارًا بحرينيًا', 'm'),
+      subAr: S('فلس', 'فلسان', 'فلوس', 'فلسًا', 'm'),
+      en: { one: 'Bahraini dinar', pl: 'Bahraini dinars', s1: 'fils', sp: 'fils' } },
+    { code: 'OMR', dec: 3, group: 'ar', nameAr: 'ريال عماني', nameEn: 'Omani rial',
+      ar: A('ريال عماني', 'ريالان عمانيان', 'ريالات عمانية', 'ريالًا عمانيًا', 'm'),
+      subAr: S('بيسة', 'بيستان', 'بيسات', 'بيسةً', 'f'),
+      en: { one: 'Omani rial', pl: 'Omani rials', s1: 'baisa', sp: 'baisas' } },
+    { code: 'JOD', dec: 3, group: 'ar', nameAr: 'دينار أردني', nameEn: 'Jordanian dinar',
+      ar: A('دينار أردني', 'ديناران أردنيان', 'دنانير أردنية', 'دينارًا أردنيًا', 'm'),
+      subAr: S('فلس', 'فلسان', 'فلوس', 'فلسًا', 'm'),
+      en: { one: 'Jordanian dinar', pl: 'Jordanian dinars', s1: 'fils', sp: 'fils' } },
+    { code: 'IQD', dec: 3, group: 'ar', nameAr: 'دينار عراقي', nameEn: 'Iraqi dinar',
+      ar: A('دينار عراقي', 'ديناران عراقيان', 'دنانير عراقية', 'دينارًا عراقيًا', 'm'),
+      subAr: S('فلس', 'فلسان', 'فلوس', 'فلسًا', 'm'),
+      en: { one: 'Iraqi dinar', pl: 'Iraqi dinars', s1: 'fils', sp: 'fils' } },
+    { code: 'LYD', dec: 3, group: 'ar', nameAr: 'دينار ليبي', nameEn: 'Libyan dinar',
+      ar: A('دينار ليبي', 'ديناران ليبيان', 'دنانير ليبية', 'دينارًا ليبيًا', 'm'),
+      subAr: S('درهم', 'درهمان', 'دراهم', 'درهمًا', 'm'),
+      en: { one: 'Libyan dinar', pl: 'Libyan dinars', s1: 'dirham', sp: 'dirhams' } },
+    { code: 'TND', dec: 3, group: 'ar', nameAr: 'دينار تونسي', nameEn: 'Tunisian dinar',
+      ar: A('دينار تونسي', 'ديناران تونسيان', 'دنانير تونسية', 'دينارًا تونسيًا', 'm'),
+      subAr: S('مليم', 'مليمان', 'مليمات', 'مليمًا', 'm'),
+      en: { one: 'Tunisian dinar', pl: 'Tunisian dinars', s1: 'millime', sp: 'millimes' } },
+    { code: 'DZD', dec: 2, group: 'ar', nameAr: 'دينار جزائري', nameEn: 'Algerian dinar',
+      ar: A('دينار جزائري', 'ديناران جزائريان', 'دنانير جزائرية', 'دينارًا جزائريًا', 'm'),
+      subAr: S('سنتيم', 'سنتيمان', 'سنتيمات', 'سنتيمًا', 'm'),
+      en: { one: 'Algerian dinar', pl: 'Algerian dinars', s1: 'centime', sp: 'centimes' } },
+    { code: 'MAD', dec: 2, group: 'ar', nameAr: 'درهم مغربي', nameEn: 'Moroccan dirham',
+      ar: A('درهم مغربي', 'درهمان مغربيان', 'دراهم مغربية', 'درهمًا مغربيًا', 'm'),
+      subAr: S('سنتيم', 'سنتيمان', 'سنتيمات', 'سنتيمًا', 'm'),
+      en: { one: 'Moroccan dirham', pl: 'Moroccan dirhams', s1: 'centime', sp: 'centimes' } },
+    { code: 'SDG', dec: 2, group: 'ar', nameAr: 'جنيه سوداني', nameEn: 'Sudanese pound',
+      ar: A('جنيه سوداني', 'جنيهان سودانيان', 'جنيهات سودانية', 'جنيهًا سودانيًا', 'm'),
+      subAr: S('قرش', 'قرشان', 'قروش', 'قرشًا', 'm'),
+      en: { one: 'Sudanese pound', pl: 'Sudanese pounds', s1: 'piastre', sp: 'piastres' } },
+    { code: 'SOS', dec: 2, group: 'ar', nameAr: 'شلن صومالي', nameEn: 'Somali shilling',
+      ar: A('شلن صومالي', 'شلنان صوماليان', 'شلنات صومالية', 'شلنًا صوماليًا', 'm'),
+      subAr: S('سنت', 'سنتان', 'سنتات', 'سنتًا', 'm'),
+      en: { one: 'Somali shilling', pl: 'Somali shillings', s1: 'cent', sp: 'cents' } },
+    { code: 'MRU', dec: 2, div: 5, group: 'ar', nameAr: 'أوقية موريتانية', nameEn: 'Mauritanian ouguiya',
+      ar: A('أوقية موريتانية', 'أوقيتان موريتانيتان', 'أوقيات موريتانية', 'أوقيةً موريتانيةً', 'f'),
+      subAr: S('خمس', 'خمسان', 'أخماس', 'خمسًا', 'm'),
+      en: { one: 'Mauritanian ouguiya', pl: 'Mauritanian ouguiyas', s1: 'khoums', sp: 'khoums' } },
+    { code: 'KMF', dec: 2, group: 'ar', nameAr: 'فرنك قمري', nameEn: 'Comorian franc',
+      ar: A('فرنك قمري', 'فرنكان قمريان', 'فرنكات قمرية', 'فرنكًا قمريًا', 'm'),
+      subAr: S('سنتيم', 'سنتيمان', 'سنتيمات', 'سنتيمًا', 'm'),
+      en: { one: 'Comorian franc', pl: 'Comorian francs', s1: 'centime', sp: 'centimes' } },
+    { code: 'DJF', dec: 2, group: 'ar', nameAr: 'فرنك جيبوتي', nameEn: 'Djiboutian franc',
+      ar: A('فرنك جيبوتي', 'فرنكان جيبوتيان', 'فرنكات جيبوتية', 'فرنكًا جيبوتيًا', 'm'),
+      subAr: S('سنتيم', 'سنتيمان', 'سنتيمات', 'سنتيمًا', 'm'),
+      en: { one: 'Djiboutian franc', pl: 'Djiboutian francs', s1: 'centime', sp: 'centimes' } },
+    { code: 'LBP', dec: 2, group: 'ar', nameAr: 'ليرة لبنانية', nameEn: 'Lebanese pound',
+      ar: A('ليرة لبنانية', 'ليرتان لبنانيتان', 'ليرات لبنانية', 'ليرةً لبنانيةً', 'f'),
+      subAr: S('قرش', 'قرشان', 'قروش', 'قرشًا', 'm'),
+      en: { one: 'Lebanese pound', pl: 'Lebanese pounds', s1: 'piastre', sp: 'piastres' } },
+    { code: 'SYP', dec: 2, group: 'ar', nameAr: 'ليرة سورية', nameEn: 'Syrian pound',
+      ar: A('ليرة سورية', 'ليرتان سوريتان', 'ليرات سورية', 'ليرةً سوريةً', 'f'),
+      subAr: S('قرش', 'قرشان', 'قروش', 'قرشًا', 'm'),
+      en: { one: 'Syrian pound', pl: 'Syrian pounds', s1: 'piastre', sp: 'piastres' } },
+    { code: 'YER', dec: 2, group: 'ar', nameAr: 'ريال يمني', nameEn: 'Yemeni rial',
+      ar: A('ريال يمني', 'ريالان يمنيان', 'ريالات يمنية', 'ريالًا يمنيًا', 'm'),
+      subAr: S('فلس', 'فلسان', 'فلوس', 'فلسًا', 'm'),
+      en: { one: 'Yemeni rial', pl: 'Yemeni rials', s1: 'fils', sp: 'fils' } },
+
+    { code: 'USD', dec: 2, group: 'fx', nameAr: 'دولار أمريكي', nameEn: 'US dollar',
+      ar: A('دولار أمريكي', 'دولاران أمريكيان', 'دولارات أمريكية', 'دولارًا أمريكيًا', 'm'),
+      subAr: S('سنت', 'سنتان', 'سنتات', 'سنتًا', 'm'),
+      en: { one: 'US dollar', pl: 'US dollars', s1: 'cent', sp: 'cents' } },
+    { code: 'EUR', dec: 2, group: 'fx', nameAr: 'يورو', nameEn: 'euro',
+      ar: A('يورو', 'يوروان', 'يورو', 'يورو', 'm'),
+      subAr: S('سنت', 'سنتان', 'سنتات', 'سنتًا', 'm'),
+      en: { one: 'euro', pl: 'euros', s1: 'cent', sp: 'cents' } },
+    { code: 'GBP', dec: 2, group: 'fx', nameAr: 'جنيه إسترليني', nameEn: 'British pound',
+      ar: A('جنيه إسترليني', 'جنيهان إسترلينيان', 'جنيهات إسترلينية', 'جنيهًا إسترلينيًا', 'm'),
+      subAr: S('بنس', 'بنسان', 'بنس', 'بنسًا', 'm'),
+      en: { one: 'British pound', pl: 'British pounds', s1: 'penny', sp: 'pence' } },
+    { code: 'CHF', dec: 2, group: 'fx', nameAr: 'فرنك سويسري', nameEn: 'Swiss franc',
+      ar: A('فرنك سويسري', 'فرنكان سويسريان', 'فرنكات سويسرية', 'فرنكًا سويسريًا', 'm'),
+      subAr: S('سنتيم', 'سنتيمان', 'سنتيمات', 'سنتيمًا', 'm'),
+      en: { one: 'Swiss franc', pl: 'Swiss francs', s1: 'centime', sp: 'centimes' } },
+    { code: 'TRY', dec: 2, group: 'fx', nameAr: 'ليرة تركية', nameEn: 'Turkish lira',
+      ar: A('ليرة تركية', 'ليرتان تركيتان', 'ليرات تركية', 'ليرةً تركيةً', 'f'),
+      subAr: S('كوروش', 'كوروشان', 'كوروشات', 'كوروشًا', 'm'),
+      en: { one: 'Turkish lira', pl: 'Turkish liras', s1: 'kuruş', sp: 'kuruş' } },
+    { code: 'CAD', dec: 2, group: 'fx', nameAr: 'دولار كندي', nameEn: 'Canadian dollar',
+      ar: A('دولار كندي', 'دولاران كنديان', 'دولارات كندية', 'دولارًا كنديًا', 'm'),
+      subAr: S('سنت', 'سنتان', 'سنتات', 'سنتًا', 'm'),
+      en: { one: 'Canadian dollar', pl: 'Canadian dollars', s1: 'cent', sp: 'cents' } },
+    { code: 'AUD', dec: 2, group: 'fx', nameAr: 'دولار أسترالي', nameEn: 'Australian dollar',
+      ar: A('دولار أسترالي', 'دولاران أستراليان', 'دولارات أسترالية', 'دولارًا أستراليًا', 'm'),
+      subAr: S('سنت', 'سنتان', 'سنتات', 'سنتًا', 'm'),
+      en: { one: 'Australian dollar', pl: 'Australian dollars', s1: 'cent', sp: 'cents' } },
+    { code: 'JPY', dec: 2, group: 'fx', nameAr: 'ين ياباني', nameEn: 'Japanese yen',
+      ar: A('ين ياباني', 'ينان يابانيان', 'ين ياباني', 'ينًا يابانيًا', 'm'),
+      subAr: S('سن', 'سنان', 'سن', 'سنًا', 'm'),
+      en: { one: 'Japanese yen', pl: 'Japanese yen', s1: 'sen', sp: 'sen' } },
+    { code: 'CNY', dec: 2, group: 'fx', nameAr: 'يوان صيني', nameEn: 'Chinese yuan',
+      ar: A('يوان صيني', 'يوانان صينيان', 'يوانات صينية', 'يوانًا صينيًا', 'm'),
+      subAr: S('فن', 'فنان', 'فن', 'فنًا', 'm'),
+      en: { one: 'Chinese yuan', pl: 'Chinese yuan', s1: 'fen', sp: 'fen' } },
+    { code: 'INR', dec: 2, group: 'fx', nameAr: 'روبية هندية', nameEn: 'Indian rupee',
+      ar: A('روبية هندية', 'روبيتان هنديتان', 'روبيات هندية', 'روبيةً هنديةً', 'f'),
+      subAr: S('بيسة', 'بيستان', 'بيسات', 'بيسةً', 'f'),
+      en: { one: 'Indian rupee', pl: 'Indian rupees', s1: 'paisa', sp: 'paise' } },
+    { code: 'PKR', dec: 2, group: 'fx', nameAr: 'روبية باكستانية', nameEn: 'Pakistani rupee',
+      ar: A('روبية باكستانية', 'روبيتان باكستانيتان', 'روبيات باكستانية', 'روبيةً باكستانيةً', 'f'),
+      subAr: S('بيسة', 'بيستان', 'بيسات', 'بيسةً', 'f'),
+      en: { one: 'Pakistani rupee', pl: 'Pakistani rupees', s1: 'paisa', sp: 'paise' } }
+  ];
+  var BY = {};
+  for (var ci = 0; ci < CURRENCIES.length; ci++) BY[CURRENCIES[ci].code] = CURRENCIES[ci];
+
+  /* ---------- المبلغ ---------- */
+  var MAX = 999999999999;
+  function split(amount, cur) {
+    var v = Math.abs(Number(amount) || 0);
+    if (v > MAX) v = MAX;
+    var div = cur.div || (cur.dec === 3 ? 1000 : 100);
+    v = Math.round(v * div) / div;
+    var whole = Math.floor(v + 1e-9);
+    var frac = Math.round((v - whole) * div);
+    if (frac >= div) { whole += 1; frac = 0; }
+    return { whole: whole, frac: frac, value: whole + frac / div };
+  }
+  function arabic(amount, code) {
+    var cur = BY[code] || BY.EGP, p = split(amount, cur);
+    var s = 'فقط ' + arAmount(p.whole, cur.ar);
+    if (p.frac) s += ' و' + arAmount(p.frac, cur.subAr);
+    return s + ' لا غير';
+  }
+  function english(amount, code) {
+    var cur = BY[code] || BY.EGP, p = split(amount, cur);
+    var s = enWords(p.whole) + ' ' + enPlural(cur.en.one, cur.en.pl, p.whole);
+    if (p.frac) s += ' and ' + enWords(p.frac) + ' ' + enPlural(cur.en.s1, cur.en.sp, p.frac);
+    s += ' only';
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function digits(amount, code) {
+    var cur = BY[code] || BY.EGP, p = split(amount, cur);
+    var d = cur.dec || 2;
+    return p.value.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  return { currencies: CURRENCIES, byCode: BY, arabic: arabic, english: english, digits: digits,
+           arAmount: arAmount, enWords: enWords, split: split, curForm: curForm, arNum: arNum };
 })();
+if (typeof module !== 'undefined' && module.exports) module.exports = TQ;
+
+(function () {
+  "use strict";
+  var T = {
+    ar: {
+      title: "تفقيط المبالغ | محاسب قانوني أحمد مهدي",
+      h1: "تفقيط المبلغ",
+      lead: "اكتب المبلغ واختر العملة، وتطلع الصياغة جاهزة للشيك أو الإيصال — بالعربي أو بالإنجليزي حسب لغة الصفحة.",
+      eb: "أداة مجانية · تعمل داخل متصفحك",
+      curL: "العملة",
+      amtL: "المبلغ",
+      grpAr: "عملات عربية",
+      grpFx: "عملات أجنبية",
+      resH: "النتيجة",
+      words: "المبلغ كتابةً",
+      digits: "المبلغ رقمًا",
+      curName: "العملة",
+      copy: "نسخ الصياغة",
+      copied: "اتنسخت",
+      print: "طباعة",
+      hint: "الكسور بتتظبط على عملة البلد: قرش، هللة، فلس، مليم… والعملات اللي كسورها ثلاثة أرقام (دينار كويتي وبحريني وأردني وعراقي وليبي وتونسي، وريال عماني) بتتحسب بالألف، والأوقية الموريتانية بتتقسيم خمسة.",
+      note: "<strong>تنبيه:</strong> الحساب كله داخل متصفحك، ومفيش أي بيانات بتترفع لأي جهة. راجع الصياغة قبل الشيك.",
+      dl: "تحميل الأداة (نسخة أوفلاين)",
+      dlS: "ملف HTML واحد يفتح على جهازك بالدبل كليك ويشتغل بدون إنترنت.",
+      max: "أقصى مبلغ 999,999,999,999",
+      tb1: "مكتب الإسماعيلية · خدمة عن بُعد داخل مصر ودولياً",
+      tb2: "السبت إلى الخميس، 9 ص إلى 5 م",
+      wa: "واتساب",
+      brand: "محاسب قانوني أحمد مهدي",
+      brandSub: "حلول محاسبية متكاملة",
+      navHome: "الرئيسية", navServices: "الخدمات", navTools: "الأدوات", navLib: "المكتبة",
+      navBooks: "الكتب", navCourses: "الكورسات", navArticles: "المقالات",
+      navSoftware: "البرامج", navContact: "تواصل", find: "ابحث في المكتبة",
+      cta: "استشارة مجانية",
+      footL: "© 2026 محاسب قانوني أحمد مهدي · الإسماعيلية، مصر", footHome: "الموقع",
+    },
+    en: {
+      title: "Amount in words | Ahmed Mahdy, Certified Accountant",
+      h1: "Amount in words",
+      lead: "Enter the amount and pick the currency: the wording comes out ready for a cheque or a receipt, in Arabic or English to match the page.",
+      eb: "Free tool · runs in your browser",
+      curL: "Currency",
+      amtL: "Amount",
+      grpAr: "Arab currencies",
+      grpFx: "Other currencies",
+      resH: "Result",
+      words: "Amount in words",
+      digits: "Amount in figures",
+      curName: "Currency",
+      copy: "Copy the wording",
+      copied: "Copied",
+      print: "Print",
+      hint: "Fractions follow each currency: piastres, halalas, fils, millimes. Currencies with three decimals (Kuwaiti, Bahraini, Jordanian, Iraqi, Libyan and Tunisian dinars, and the Omani rial) are counted in thousandths; the Mauritanian ouguiya divides into five khoums.",
+      note: "<strong>Note:</strong> everything runs in your browser and nothing is sent anywhere. Check the wording before you write the cheque.",
+      dl: "Download the offline tool",
+      dlS: "One HTML file that opens on your device with a double click and works without internet.",
+      max: "Maximum amount is 999,999,999,999",
+      tb1: "Ismailia office · remote service in Egypt and worldwide",
+      tb2: "Saturday to Thursday, 9 am to 5 pm",
+      wa: "WhatsApp",
+      brand: "Ahmed Mahdy, Certified Accountant",
+      brandSub: "Complete accounting solutions",
+      navHome: "Home", navServices: "Services", navTools: "Tools", navLib: "Library",
+      navBooks: "Books", navCourses: "Courses", navArticles: "Articles",
+      navSoftware: "Software", navContact: "Contact", find: "Search the library",
+      cta: "Free consultation",
+      footL: "© 2026 Ahmed Mahdy, Certified Accountant · Ismailia, Egypt", footHome: "Website",
+    }
+  };
+  var lang = (new URLSearchParams(location.search).get("lang") || localStorage.getItem("toollang") || "ar") === "en" ? "en" : "ar";
+  var L = T[lang];
+  var $ = function (s) { return document.querySelector(s); };
+  var curEl = $("#cur"), amtEl = $("#amt"), outEl = $("#out");
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+  function buildCurrencies() {
+    var groups = [{ k: "ar", label: L.grpAr }, { k: "fx", label: L.grpFx }];
+    var html = "";
+    groups.forEach(function (g) {
+      html += '<optgroup label="' + g.label + '">';
+      TQ.currencies.forEach(function (c) {
+        if (c.group !== g.k) return;
+        html += '<option value="' + c.code + '">' + (lang === "ar" ? c.nameAr : c.nameEn) + " (" + c.code + ")</option>";
+      });
+      html += "</optgroup>";
+    });
+    curEl.innerHTML = html;
+    curEl.value = localStorage.getItem("taqfeetcur") || "EGP";
+    if (!TQ.byCode[curEl.value]) curEl.value = "EGP";
+  }
+
+  function render() {
+    var code = curEl.value || "EGP";
+    var raw = parseFloat(String(amtEl.value || "").replace(/[,\s]/g, ""));
+    if (!isFinite(raw) || raw < 0) raw = 0;
+    var words = lang === "ar" ? TQ.arabic(raw, code) : TQ.english(raw, code);
+    var c = TQ.byCode[code];
+    var big = raw > 999999999999;
+    outEl.innerHTML =
+      '<div class="res">' +
+      '<div class="big hl wide"><span>' + L.words + "</span><b class=\"w\">" + esc(words) + "</b></div>" +
+      '<div class="big"><span>' + L.digits + '</span><b dir="ltr">' + TQ.digits(raw, code) + " " + code + "</b></div>" +
+      '<div class="big"><span>' + L.curName + "</span><b style=\"font-size:19px\">" + esc(lang === "ar" ? c.nameAr : c.nameEn) + " (" + code + ")</b></div>" +
+      "</div>" + (big ? '<p class="note">' + L.max + "</p>" : "");
+    outEl.dataset.words = words;
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === "ar" ? "rtl" : "ltr");
+    document.title = L.title;
+    document.querySelectorAll("[data-t]").forEach(function (el) {
+      if (L[el.dataset.t]) el.textContent = L[el.dataset.t];
+    });
+    document.querySelectorAll("[data-th]").forEach(function (el) {
+      if (L[el.dataset.th]) el.innerHTML = L[el.dataset.th];
+    });
+    var btn = document.getElementById("lang");
+    if (btn) btn.textContent = (lang === "ar" ? "EN" : "عربي");
+    var a1 = document.getElementById("lgar"), a2 = document.getElementById("lgen");
+    if (a1 && a2) { a1.classList.toggle("on", lang === "ar"); a2.classList.toggle("on", lang === "en"); }
+    buildCurrencies();
+    render();
+  }
+
+  var langBtn = document.getElementById("lang");
+  if (langBtn) langBtn.addEventListener("click", function () {
+    lang = (lang === "ar" ? "en" : "ar");
+    L = T[lang];
+    localStorage.setItem("toollang", lang);
+    var u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u);
+    applyLang();
+  });
+
+  curEl.addEventListener("change", function () { localStorage.setItem("taqfeetcur", curEl.value); render(); });
+  amtEl.addEventListener("input", render);
+
+  var cp = document.getElementById("cp");
+  if (cp) cp.addEventListener("click", function () {
+    var txt = outEl.dataset.words || "";
+    var done = function () { var o = cp.textContent; cp.textContent = L.copied; setTimeout(function () { cp.textContent = o; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, done); }
+    else { var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta); done(); }
+  });
+  var pr = document.getElementById("pr");
+  if (pr) pr.addEventListener("click", function () { window.print(); });
+
+  applyLang();
+})();
+
 </script>
 <script>(function(){var b=document.getElementById("mnu"),p=document.getElementById("mnup");if(!b||!p)return;function set(o){p.classList.toggle("on",o);b.setAttribute("aria-expanded",o?"true":"false");document.body.classList.toggle("mnu-open",o)}b.addEventListener("click",function(){set(!p.classList.contains("on"))});var x=p.querySelector(".x");if(x)x.addEventListener("click",function(){set(false)});p.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){set(false)})})})();</script>
 <script src="../assets/videos.js" defer></script>
-</body>
-</html>
 </body>
 </html>
